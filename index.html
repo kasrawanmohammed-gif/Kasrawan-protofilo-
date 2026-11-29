@@ -1,0 +1,2562 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kasrawan Mohammed Askander — Science Educator, Web Builder &amp; EdTech Innovator</title>
+    <meta
+      name="description"
+      content="Portfolio of Kasrawan Mohammed Askander (كەسرەوان محمد اسكندەر) — Science &amp; Physics Educator, Web &amp; App Builder, Digital Content Creator &amp; Designer, and EdTech &amp; AI Innovator in Erbil."
+    />
+    <meta property="og:title" content="Kasrawan Mohammed Askander — Portfolio" />
+    <meta
+      property="og:description"
+      content="Science &amp; Physics Educator, Web &amp; App Builder, Digital Content Creator &amp; Designer, and EdTech &amp; AI Innovator based in Erbil, Kurdistan Region."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Typography: Plus Jakarta Sans, DM Sans, Noto Sans Arabic (Sorani Kurdish & Arabic), JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+              arabic: ['"Noto Sans Arabic"', '"DM Sans"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        color-scheme: light;
+        --canvas-bg: #f8fafc;
+        --canvas-radial-1: rgba(37, 99, 235, 0.08);
+        --canvas-radial-2: rgba(5, 150, 105, 0.06);
+        --glass-bg: rgba(255, 255, 255, 0.86);
+        --glass-border: rgba(15, 23, 42, 0.1);
+        --header-bg: rgba(248, 250, 252, 0.88);
+        --divider-color: rgba(15, 23, 42, 0.1);
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --canvas-bg: #060911;
+        --canvas-radial-1: rgba(37, 99, 235, 0.14);
+        --canvas-radial-2: rgba(16, 185, 129, 0.09);
+        --glass-bg: rgba(15, 23, 42, 0.58);
+        --glass-border: rgba(148, 163, 184, 0.15);
+        --header-bg: rgba(6, 9, 17, 0.84);
+        --divider-color: rgba(148, 163, 184, 0.13);
+      }
+
+      body {
+        background-color: var(--canvas-bg);
+        font-family: 'DM Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+        transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      html[dir='rtl'] body,
+      html[dir='rtl'] h1,
+      html[dir='rtl'] h2,
+      html[dir='rtl'] h3,
+      html[dir='rtl'] h4 {
+        font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
+
+      h1, h2, h3, .font-display {
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      }
+
+      .font-arabic {
+        font-family: 'Noto Sans Arabic', 'DM Sans', sans-serif;
+      }
+
+      .font-mono-tabular {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      .ambient-canvas {
+        background-image:
+          radial-gradient(ellipse 65% 45% at 15% 0%, var(--canvas-radial-1), transparent 70%),
+          radial-gradient(ellipse 50% 40% at 85% 12%, var(--canvas-radial-2), transparent 70%);
+      }
+
+      .glass-surface {
+        background: var(--glass-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--glass-border);
+      }
+
+      .glass-header {
+        background: var(--header-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--divider-color);
+      }
+
+      .hairline-divider {
+        border-color: var(--divider-color);
+      }
+
+      .nav-link {
+        position: relative;
+        transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 1.5px;
+        background: linear-gradient(90deg, #3b82f6, #10b981);
+        transform: scaleX(0);
+        transform-origin: start center;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-link:hover::after,
+      .nav-link.is-active::after {
+        transform: scaleX(1);
+      }
+
+      .interactive-card {
+        transition:
+          transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .interactive-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(59, 130, 246, 0.42);
+      }
+
+      .filter-item.is-hidden {
+        display: none;
+      }
+
+      :focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body id="top" class="ambient-canvas min-h-screen text-slate-900 dark:text-slate-200 selection:bg-blue-500/25">
+    <!-- TOP BAR: Clean 1-Row, 3-Zone Contract -->
+    <header class="glass-header sticky top-0 z-40 w-full">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
+        <!-- Zone 1: Single-line Brand Wordmark -->
+        <a
+          href="#top"
+          data-i18n="brand.name"
+          class="font-display text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+        >
+          Kasrawan M. Askander
+        </a>
+
+        <!-- Zone 2: 5 Concise Single-Line Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+          <a href="#about" data-i18n="nav.about" class="nav-link whitespace-nowrap shrink-0 hover:text-slate-950 dark:hover:text-slate-100">About</a>
+          <a href="#projects" data-i18n="nav.projects" class="nav-link whitespace-nowrap shrink-0 hover:text-slate-950 dark:hover:text-slate-100">Projects</a>
+          <a href="#certificates" data-i18n="nav.certificates" class="nav-link whitespace-nowrap shrink-0 hover:text-slate-950 dark:hover:text-slate-100">Certificates</a>
+          <a href="#experience" data-i18n="nav.experience" class="nav-link whitespace-nowrap shrink-0 hover:text-slate-950 dark:hover:text-slate-100">Experience</a>
+          <a href="#contact" data-i18n="nav.contact" class="nav-link whitespace-nowrap shrink-0 hover:text-slate-950 dark:hover:text-slate-100">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Language Switcher (EN | KU | AR), Theme Toggle & Mobile Menu Button -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- 3-Language Switcher -->
+          <div
+            role="group"
+            aria-label="Language switcher"
+            class="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 p-0.5"
+          >
+            <button
+              type="button"
+              data-lang="en"
+              class="lang-btn rounded-md px-2 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 bg-blue-600 text-white"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              data-lang="ku"
+              class="lang-btn rounded-md px-2 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+            >
+              KU
+            </button>
+            <button
+              type="button"
+              data-lang="ar"
+              class="lang-btn rounded-md px-2 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+            >
+              AR
+            </button>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Switch to light mode"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+
+          <!-- Primary CTA (Desktop) -->
+          <a
+            href="#contact"
+            data-i18n="nav.cta"
+            class="hidden sm:inline-flex items-center justify-center rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
+          >
+            Get in Touch
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="inline-flex lg:hidden items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 p-2 text-slate-700 dark:text-slate-200 min-h-[40px] min-w-[40px]"
+          >
+            <svg id="menu-icon-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t hairline-divider bg-white/95 dark:bg-slate-950/95 px-4 py-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+          <a href="#about" data-i18n="nav.about" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+          <a href="#projects" data-i18n="nav.projects" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">Projects</a>
+          <a href="#certificates" data-i18n="nav.certificates" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">Certificates</a>
+          <a href="#experience" data-i18n="nav.experience" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">Experience</a>
+          <a href="#skills" data-i18n="nav.skills" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900">Skills</a>
+          <a href="#contact" data-i18n="nav.cta" class="mobile-nav-link mt-2 inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-500">Get in Touch</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION: Split-Screen + Full-Width Proof Strip -->
+      <section class="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-18 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+          <!-- Left Column: Typographic Hierarchy -->
+          <div class="flex flex-col justify-center lg:col-span-7">
+            <p data-i18n="hero.kicker" class="text-xs sm:text-sm font-medium tracking-wide text-slate-600 dark:text-slate-400">
+              Lawan City (Kasnazan), Erbil, Kurdistan Region · B.Sc. General Physics
+            </p>
+
+            <h1 data-i18n="hero.name" class="mt-3 font-display text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1] text-balance">
+              Kasrawan Mohammed Askander
+            </h1>
+
+            <p dir="rtl" lang="ckb" class="font-arabic mt-2.5 text-lg sm:text-xl font-semibold text-emerald-700 dark:text-emerald-400">
+              كەسرەوان محمد اسكندەر
+            </p>
+
+            <p data-i18n="hero.roles" class="mt-4 text-sm sm:text-base font-medium leading-relaxed text-blue-600 dark:text-blue-400">
+              Science &amp; Physics Educator · Web &amp; App Builder · Digital Content Creator &amp; Designer · EdTech &amp; AI Innovator
+            </p>
+
+            <p data-i18n="hero.bio" class="mt-5 max-w-2xl text-base leading-relaxed text-slate-700 dark:text-slate-300">
+              Bridging bilingual science education (Kurdish and English) with website and application development, modern digital design, media production, and artificial intelligence to simplify complex scientific ideas and build practical learning systems.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+              <a
+                href="#projects"
+                class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+              >
+                <span data-i18n="hero.ctaPrimary">Explore Projects</span>
+              </a>
+              <a
+                href="#certificates"
+                class="inline-flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/50 px-5 py-3 text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-emerald-600 dark:hover:border-emerald-500 transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+              >
+                <span data-i18n="hero.ctaCerts">Certificates &amp; Awards</span>
+              </a>
+              <a
+                href="https://youtube.com/@curiosity1179?si=LAnG6ADLLPMy7-m1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-2 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0"
+              >
+                <span data-i18n="hero.ctaYoutube">Zanxwazi YouTube</span>
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7m0 0v7m0-7L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Profile Portrait Card (Click to open Lightbox) -->
+          <div class="lg:col-span-5 flex">
+            <button
+              type="button"
+              data-lightbox-src="/assets/aistudio/IMG_20261128_141406_4b2f108f.png"
+              data-lightbox-title-key="media.heroPortraitTitle"
+              data-lightbox-caption-key="media.heroPortraitCaption"
+              class="group relative w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-start min-h-[340px] lg:h-full focus-visible:outline-2"
+            >
+              <img
+                src="/assets/aistudio/IMG_20261128_141406_4b2f108f.png"
+                alt="Kasrawan Mohammed Askander portrait in suit with academic certificates"
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                <p data-i18n="media.heroTag" class="text-xs font-medium text-emerald-400">
+                  Educator · Web &amp; App Builder · Erbil
+                </p>
+                <p data-i18n="media.heroPortraitCaption" class="mt-1 text-sm font-medium text-slate-100">
+                  Science &amp; Physics Specialist — Click to enlarge portrait
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Full-Width 4-Column Credentials Strip Below Hero Split -->
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="glass-surface rounded-xl px-5 py-4">
+            <p class="font-mono-tabular text-2xl font-semibold tracking-tight text-slate-950 dark:text-slate-50">2022</p>
+            <p data-i18n="kpi.degreeTitle" class="mt-1 text-sm font-medium text-slate-800 dark:text-slate-200">B.Sc. General Physics</p>
+            <p data-i18n="kpi.degreeSub" class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Salahaddin University · College of Science</p>
+          </div>
+          <div class="glass-surface rounded-xl px-5 py-4">
+            <p class="font-mono-tabular text-2xl font-semibold tracking-tight text-emerald-600 dark:text-emerald-400">90 / 100</p>
+            <p data-i18n="kpi.evalTitle" class="mt-1 text-sm font-medium text-slate-800 dark:text-slate-200">Teacher Evaluation ("Excellent")</p>
+            <p data-i18n="kpi.evalSub" class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Nova Private School · 2025–2026</p>
+          </div>
+          <div class="glass-surface rounded-xl px-5 py-4">
+            <p class="font-mono-tabular text-2xl font-semibold tracking-tight text-blue-600 dark:text-blue-400">25 / wk</p>
+            <p data-i18n="kpi.loadTitle" class="mt-1 text-sm font-medium text-slate-800 dark:text-slate-200">Grades 5–9 Science Load</p>
+            <p data-i18n="kpi.loadSub" class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">English Curriculum · Majesty, Nova &amp; Nirozh</p>
+          </div>
+          <div class="glass-surface rounded-xl px-5 py-4">
+            <p class="font-mono-tabular text-2xl font-semibold tracking-tight text-slate-950 dark:text-slate-50">KU · EN · AR</p>
+            <p data-i18n="kpi.langTitle" class="mt-1 text-sm font-medium text-slate-800 dark:text-slate-200">Multilingual Delivery</p>
+            <p data-i18n="kpi.langSub" class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Science Instruction, Apps &amp; Media</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 01: ABOUT, CLASSROOM SHOWCASE & EDUCATION -->
+      <section id="about" class="border-t hairline-divider py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <!-- About Narrative & Coordinates -->
+            <div class="lg:col-span-7">
+              <p data-i18n="about.kicker" class="text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400">01. About &amp; Academic Profile</p>
+              <h2 data-i18n="about.heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
+                Bridging Bilingual Science Pedagogy with Web Engineering, Design &amp; AI
+              </h2>
+              <p data-i18n="about.p1" class="mt-5 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                A Science and Physics teacher, web and application builder, digital media designer, and technology innovator based in Erbil, holding a B.Sc. in General Physics from Salahaddin University – College of Science (2022).
+              </p>
+              <p data-i18n="about.p2" class="mt-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                Dedicated to combining Kurdish and English science instruction with interactive software systems, modern visual media, and practical AI tools to simplify complex physics principles for students and schools.
+              </p>
+
+              <!-- Coordinates -->
+              <dl class="mt-8 grid grid-cols-1 gap-5 border-t hairline-divider pt-6 sm:grid-cols-3">
+                <div>
+                  <dt data-i18n="about.locLabel" class="text-xs font-medium text-slate-500 dark:text-slate-400">Location</dt>
+                  <dd data-i18n="about.locVal" class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">Lawan City (Kasnazan), Erbil, Iraq</dd>
+                </div>
+                <div>
+                  <dt data-i18n="about.phoneLabel" class="text-xs font-medium text-slate-500 dark:text-slate-400">Direct Phone</dt>
+                  <dd dir="ltr" class="mt-1 font-mono-tabular text-sm font-medium text-slate-900 dark:text-slate-100">+964 750 563 0692</dd>
+                </div>
+                <div>
+                  <dt data-i18n="about.emailLabel" class="text-xs font-medium text-slate-500 dark:text-slate-400">Primary Email</dt>
+                  <dd dir="ltr" class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100 break-all">kasrawanmohammed@gmail.com</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Education & Courses Card -->
+            <div class="lg:col-span-5">
+              <div class="glass-surface rounded-2xl p-6 sm:p-7">
+                <p data-i18n="edu.kicker" class="text-xs font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">Academic Foundation &amp; Training</p>
+                <h3 data-i18n="edu.heading" class="mt-2 font-display text-xl font-semibold text-slate-950 dark:text-slate-50">
+                  Education &amp; Courses
+                </h3>
+
+                <div class="mt-6 divide-y hairline-divider">
+                  <div class="pb-5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h4 data-i18n="edu.bscTitle" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100">
+                        B.Sc. in General Physics
+                      </h4>
+                      <span class="font-mono-tabular text-xs font-medium text-blue-600 dark:text-blue-400 shrink-0">2022</span>
+                    </div>
+                    <p data-i18n="edu.bscOrg" class="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                      Salahaddin University — College of Science, Erbil
+                    </p>
+                  </div>
+
+                  <div class="py-5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h4 data-i18n="edu.engTitle" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100">
+                        English Language Training
+                      </h4>
+                      <span data-i18n="edu.engTag" class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">Fluency &amp; Accent</span>
+                    </div>
+                    <p data-i18n="edu.engDesc" class="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                      AJ Hoge (Effortless English System) &amp; Muhammed Mahdi's Course (American Accent)
+                    </p>
+                  </div>
+
+                  <div class="pt-5">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h4 data-i18n="edu.teachTitle" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100">
+                        Teacher Training Course
+                      </h4>
+                      <span data-i18n="edu.teachTag" class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">Pedagogy</span>
+                    </div>
+                    <p data-i18n="edu.teachDesc" class="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                      Classroom management and student engagement strategies.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teaching, Classroom & Leadership Photo Showcase (3 Authentic Attached Photos) -->
+          <div class="mt-12">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+              <h3 data-i18n="showcase.heading" class="font-display text-lg font-semibold text-slate-950 dark:text-slate-50">
+                Teaching, Keynote &amp; Curriculum Practice
+              </h3>
+              <span data-i18n="showcase.hint" class="text-xs text-slate-500 dark:text-slate-400">
+                Click any photo to view full screen
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+              <!-- Classroom Smartboard Photo -->
+              <button
+                type="button"
+                data-lightbox-src="/assets/aistudio/IMG_20261003_200646_7b2624fa.jpg"
+                data-lightbox-title-key="showcase.classroomTitle"
+                data-lightbox-caption-key="showcase.classroomDesc"
+                class="group glass-surface interactive-card overflow-hidden rounded-2xl text-start"
+              >
+                <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-900">
+                  <img
+                    src="/assets/aistudio/IMG_20261003_200646_7b2624fa.jpg"
+                    alt="Teaching Physics Work and Power at smartboard in Majesty School & Kindergarten"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div class="p-4">
+                  <p data-i18n="showcase.classroomTitle" class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    Majesty School Smartboard Instruction
+                  </p>
+                  <p data-i18n="showcase.classroomDesc" class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    Explaining Physics Work &amp; Power (W = F × d, P = W / t) using interactive K-W-L smartboard lessons.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Podium Photo -->
+              <button
+                type="button"
+                data-lightbox-src="/assets/aistudio/IMG_20260428_130212_063_b5fb2eed.jpg"
+                data-lightbox-title-key="showcase.podiumTitle"
+                data-lightbox-caption-key="showcase.podiumDesc"
+                class="group glass-surface interactive-card overflow-hidden rounded-2xl text-start"
+              >
+                <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-900">
+                  <img
+                    src="/assets/aistudio/IMG_20260428_130212_063_b5fb2eed.jpg"
+                    alt="Kasrawan Mohammed Askander speaking at podium"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div class="p-4">
+                  <p data-i18n="showcase.podiumTitle" class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    Academic Presentation &amp; Leadership
+                  </p>
+                  <p data-i18n="showcase.podiumDesc" class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    Delivering science talks, student orientation sessions, and educational technology workshops.
+                  </p>
+                </div>
+              </button>
+
+              <!-- Planning Portrait Photo -->
+              <button
+                type="button"
+                data-lightbox-src="/assets/aistudio/file_00000000280071f4ad43658afbf7b43e_d57e5d22.png"
+                data-lightbox-title-key="showcase.planningTitle"
+                data-lightbox-caption-key="showcase.planningDesc"
+                class="group glass-surface interactive-card overflow-hidden rounded-2xl text-start"
+              >
+                <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-900">
+                  <img
+                    src="/assets/aistudio/file_00000000280071f4ad43658afbf7b43e_d57e5d22.png"
+                    alt="Kasrawan Mohammed Askander planning curriculum and digital projects"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div class="p-4">
+                  <p data-i18n="showcase.planningTitle" class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    Curriculum &amp; System Architecture
+                  </p>
+                  <p data-i18n="showcase.planningDesc" class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    Designing bilingual lesson structures, digital tools, and assessment workflows for schools and clients.
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: FEATURED PROJECTS & INITIATIVES -->
+      <section id="projects" class="border-t hairline-divider py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p data-i18n="projects.kicker" class="text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400">02. Featured Projects &amp; Initiatives</p>
+              <h2 data-i18n="projects.heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
+                Educational Apps, AI Systems &amp; Science Media
+              </h2>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div
+              role="group"
+              aria-label="Filter projects"
+              class="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-1.5"
+            >
+              <button
+                type="button"
+                data-project-filter="all"
+                data-i18n="projects.filterAll"
+                class="project-filter-btn rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                data-project-filter="web-apps"
+                data-i18n="projects.filterWeb"
+                class="project-filter-btn rounded-lg px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                Web &amp; Apps
+              </button>
+              <button
+                type="button"
+                data-project-filter="edtech-ai"
+                data-i18n="projects.filterEdtech"
+                class="project-filter-btn rounded-lg px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                EdTech &amp; AI
+              </button>
+              <button
+                type="button"
+                data-project-filter="media-content"
+                data-i18n="projects.filterMedia"
+                class="project-filter-btn rounded-lg px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                Media &amp; Content
+              </button>
+            </div>
+          </div>
+
+          <div id="projects-grid" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <!-- PROJECT 1: Grade 9 Hub -->
+            <article
+              data-categories="web-apps edtech-ai"
+              class="project-card filter-item glass-surface interactive-card flex flex-col overflow-hidden rounded-2xl"
+            >
+              <!-- Grade 9 Hub Visual Showcase Header: Logo + 2 Real App UI Screenshots -->
+              <div class="border-b hairline-divider bg-slate-100/80 dark:bg-slate-900/70 p-4">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <button
+                      type="button"
+                      data-lightbox-src="/assets/aistudio/letter-9-education-logo-book-concept-training-career-sign-university-academy-graduation-logo-template-design-vector_3d279672.jpg"
+                      data-lightbox-title-key="projects.p1LogoTitle"
+                      data-lightbox-caption-key="projects.p1LogoCaption"
+                      class="h-12 w-12 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white shrink-0"
+                    >
+                      <img
+                        src="/assets/aistudio/letter-9-education-logo-book-concept-training-career-sign-university-academy-graduation-logo-template-design-vector_3d279672.jpg"
+                        alt="Grade 9 Hub emblem"
+                        referrerpolicy="no-referrer"
+                        class="h-full w-full object-cover"
+                      />
+                    </button>
+                    <div class="min-w-0">
+                      <p data-i18n="projects.p1Kicker" class="text-xs font-medium text-blue-600 dark:text-blue-400 truncate">
+                        Web &amp; Mobile Ecosystem · Student &amp; Teacher Portals
+                      </p>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 truncate">grade9hub.vercel.app</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    data-lightbox-src="/assets/aistudio/Screenshot_2026-11-25-09-57-26-700_com.android.chrome_45f25dab.jpg"
+                    data-lightbox-title-key="projects.p1Screen1Title"
+                    data-lightbox-caption-key="projects.p1Screen1Caption"
+                    class="group relative aspect-[9/11] overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950"
+                  >
+                    <img
+                      src="/assets/aistudio/Screenshot_2026-11-25-09-57-26-700_com.android.chrome_45f25dab.jpg"
+                      alt="Grade 9 Hub welcome screen"
+                      referrerpolicy="no-referrer"
+                      class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                    <span data-i18n="projects.viewShot" class="absolute bottom-2 inset-x-2 rounded-md bg-slate-950/85 px-2 py-1 text-[11px] font-medium text-slate-100 text-center">
+                      Welcome UI
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-lightbox-src="/assets/aistudio/Screenshot_2026-11-23-21-58-36-710_com.android.chrome_21268d38.jpg"
+                    data-lightbox-title-key="projects.p1Screen2Title"
+                    data-lightbox-caption-key="projects.p1Screen2Caption"
+                    class="group relative aspect-[9/11] overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950"
+                  >
+                    <img
+                      src="/assets/aistudio/Screenshot_2026-11-23-21-58-36-710_com.android.chrome_21268d38.jpg"
+                      alt="Grade 9 Hub navigation drawer and Science AI Studio"
+                      referrerpolicy="no-referrer"
+                      class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                    <span data-i18n="projects.viewShot2" class="absolute bottom-2 inset-x-2 rounded-md bg-slate-950/85 px-2 py-1 text-[11px] font-medium text-slate-100 text-center">
+                      Navigation &amp; AI Studio
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-1 flex-col p-6">
+                <h3 data-i18n="projects.p1Title" class="font-display text-xl font-semibold text-slate-950 dark:text-slate-50">
+                  Grade 9 Hub (Educational &amp; Teacher Monitoring System)
+                </h3>
+                <p data-i18n="projects.p1Desc" class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  Built, structured, and designed an integrated educational ecosystem (web and mobile experience) uniting a Student Hub with Teacher Monitoring analytics. Features bilingual lesson summaries, explanatory videos, interactive physics simulations, instant-feedback quizzes, past exam question banks, Science AI Studio, leaderboards, and student community.
+                </p>
+
+                <div class="mt-auto pt-5 flex items-center justify-between border-t hairline-divider mt-6">
+                  <span data-i18n="projects.p1Meta" class="text-xs text-slate-500 dark:text-slate-400">Student Hub · Teacher Portal · Science AI Studio</span>
+                  <button
+                    type="button"
+                    data-open-project="grade9"
+                    data-i18n="projects.detailsBtn"
+                    class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 py-1.5 px-2"
+                  >
+                    System Breakdown
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 2: Renma AI (ڕێنما) -->
+            <article
+              data-categories="edtech-ai"
+              class="project-card filter-item glass-surface interactive-card flex flex-col overflow-hidden rounded-2xl"
+            >
+              <div class="relative aspect-video w-full overflow-hidden border-b hairline-divider bg-slate-950">
+                <img
+                  id="renma-logo-img"
+                  src="/src/assets/images/project_renma_ai_1795960483911.jpg"
+                  alt="Renma AI workflow visualization"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover opacity-85"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20"></div>
+                <!-- Renma AI Eagle + Neural "R" Emblem Overlay -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                  <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-blue-400/40 bg-slate-950/80 backdrop-blur-md shadow-lg">
+                    <svg class="h-12 w-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Renma AI Eagle and Neural R Emblem">
+                      <path d="M12 22C18 16 25 14 32 14C39 14 46 16 52 22L44 26L38 22H26L20 26L12 22Z" stroke="#34D399" stroke-width="2.2" stroke-linejoin="round" />
+                      <path d="M22 48V24H35C40.5 24 44 27.2 44 31.8C44 35.8 41.2 38.6 36.8 39.4L44.5 48M22 39H34" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                      <circle cx="22" cy="24" r="2.2" fill="#34D399" />
+                      <circle cx="44" cy="48" r="2.2" fill="#34D399" />
+                      <circle cx="32" cy="14" r="2.2" fill="#60A5FA" />
+                    </svg>
+                  </div>
+                  <p class="mt-3 font-display text-lg font-bold tracking-wide text-white">RENMA AI · ڕێنما</p>
+                  <p dir="rtl" lang="ckb" class="font-arabic text-xs text-emerald-300 mt-0.5">زیرەکی دەستکرد بۆ پەروەردە و فێرکردن</p>
+                </div>
+
+                <!-- Optional Local Logo Upload Trigger (for 1000049809.png) -->
+                <label class="absolute right-3 top-3 cursor-pointer rounded-lg border border-slate-700 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:border-blue-400 transition-colors">
+                  <span data-i18n="projects.attachLogo">Attach Logo</span>
+                  <input type="file" accept="image/*" class="hidden" data-upload-target="renma-logo-img" />
+                </label>
+              </div>
+
+              <div class="flex flex-1 flex-col p-6">
+                <p data-i18n="projects.p2Kicker" class="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                  EdTech &amp; AI · Founder &amp; Project Manager
+                </p>
+                <div class="mt-2 flex items-baseline gap-3">
+                  <h3 data-i18n="projects.p2Title" class="font-display text-xl font-semibold text-slate-950 dark:text-slate-50">Renma AI (ڕێنما)</h3>
+                </div>
+                <p data-i18n="projects.p2Desc" class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  Technology initiative applying artificial intelligence tools to streamline educational workflows, content creation, and smart problem-solving for educators and learners—aligning modern AI tooling with real classroom and bilingual preparation needs.
+                </p>
+
+                <div class="mt-auto pt-5 flex items-center justify-between border-t hairline-divider mt-6">
+                  <span data-i18n="projects.p2Meta" class="text-xs text-slate-500 dark:text-slate-400">AI Workflows · Educator Tools</span>
+                  <button
+                    type="button"
+                    data-open-project="renma"
+                    data-i18n="projects.detailsBtn"
+                    class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 py-1.5 px-2"
+                  >
+                    Initiative Details
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 3: Zanxwazi (Curiosity) Science Platform -->
+            <article
+              data-categories="media-content edtech-ai"
+              class="project-card filter-item glass-surface interactive-card flex flex-col overflow-hidden rounded-2xl"
+            >
+              <button
+                type="button"
+                data-lightbox-src="/src/assets/images/project_zanxwazi_media_1795960485492.jpg"
+                data-lightbox-title-key="projects.p3Title"
+                data-lightbox-caption-key="projects.p3Desc"
+                class="relative aspect-video w-full overflow-hidden border-b hairline-divider bg-slate-900"
+              >
+                <img
+                  src="/src/assets/images/project_zanxwazi_media_1795960485492.jpg"
+                  alt="Zanxwazi Curiosity science video studio"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover"
+                />
+              </button>
+
+              <div class="flex flex-1 flex-col p-6">
+                <p data-i18n="projects.p3Kicker" class="text-xs font-medium text-blue-600 dark:text-blue-400">
+                  Media &amp; Content · Manager &amp; Content Creator
+                </p>
+                <h3 data-i18n="projects.p3Title" class="mt-2 font-display text-xl font-semibold text-slate-950 dark:text-slate-50">
+                  Zanxwazi (Curiosity) Science Platform
+                </h3>
+                <p data-i18n="projects.p3Desc" class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  Bilingual educational science media platform presenting physics and general science concepts in clear, engaging formats for students and science enthusiasts.
+                </p>
+
+                <div dir="ltr" class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
+                  <a
+                    href="https://youtube.com/@curiosity1179?si=LAnG6ADLLPMy7-m1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-medium text-emerald-600 dark:text-emerald-400 hover:underline"
+                  >
+                    YouTube (@curiosity1179)
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a href="mailto:curiositykurdi@gmail.com" class="font-medium text-blue-600 dark:text-blue-400 hover:underline">
+                    curiositykurdi@gmail.com
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <span>Facebook: Kasrawan M. Askander</span>
+                </div>
+
+                <div class="mt-auto pt-5 flex items-center justify-between border-t hairline-divider mt-6">
+                  <span data-i18n="projects.p3Meta" class="text-xs text-slate-500 dark:text-slate-400">Bilingual Science Media</span>
+                  <button
+                    type="button"
+                    data-open-project="zanxwazi"
+                    data-i18n="projects.detailsBtn"
+                    class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 py-1.5 px-2"
+                  >
+                    Platform Overview
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 4: Websites, Interactive Tools, Digital Content & Ad Campaigns -->
+            <article
+              data-categories="web-apps media-content"
+              class="project-card filter-item glass-surface interactive-card flex flex-col overflow-hidden rounded-2xl"
+            >
+              <div class="relative aspect-video w-full overflow-hidden border-b hairline-divider bg-slate-950">
+                <svg class="h-full w-full" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modular web systems, motion waveforms, and ad analytics">
+                  <defs>
+                    <linearGradient id="suiteGrad" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.3" />
+                      <stop offset="55%" stop-color="#0F172A" stop-opacity="0.96" />
+                      <stop offset="100%" stop-color="#064E3B" stop-opacity="0.28" />
+                    </linearGradient>
+                    <linearGradient id="suiteStroke" x1="40" y1="180" x2="600" y2="180" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#3B82F6" />
+                      <stop offset="100%" stop-color="#10B981" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#suiteGrad)" />
+                  <g stroke="rgba(148,163,184,0.08)" stroke-width="1">
+                    <line x1="160" y1="0" x2="160" y2="360" />
+                    <line x1="320" y1="0" x2="320" y2="360" />
+                    <line x1="480" y1="0" x2="480" y2="360" />
+                    <line x1="0" y1="120" x2="640" y2="120" />
+                    <line x1="0" y1="240" x2="640" y2="240" />
+                  </g>
+                  <rect x="44" y="42" width="248" height="156" rx="12" fill="rgba(15,23,42,0.88)" stroke="rgba(59,130,246,0.38)" stroke-width="1.2" />
+                  <rect x="64" y="64" width="100" height="10" rx="4" fill="#3B82F6" />
+                  <rect x="64" y="88" width="180" height="7" rx="3" fill="#64748B" fill-opacity="0.5" />
+                  <rect x="64" y="132" width="96" height="44" rx="8" fill="rgba(59,130,246,0.14)" stroke="rgba(59,130,246,0.32)" />
+                  <rect x="172" y="132" width="100" height="44" rx="8" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.32)" />
+                  <rect x="318" y="42" width="278" height="276" rx="12" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" />
+                  <rect x="342" y="64" width="112" height="9" rx="4" fill="#10B981" />
+                  <path d="M342 182 C376 112, 412 112, 446 182 C480 252, 516 252, 550 182" stroke="url(#suiteStroke)" stroke-width="2.5" stroke-linecap="round" />
+                  <rect x="44" y="216" width="248" height="102" rx="12" fill="rgba(15,23,42,0.88)" stroke="rgba(16,185,129,0.32)" stroke-width="1.2" />
+                  <rect x="64" y="260" width="208" height="12" rx="4" fill="rgba(59,130,246,0.22)" />
+                  <rect x="64" y="260" width="148" height="12" rx="4" fill="url(#suiteStroke)" />
+                </svg>
+              </div>
+
+              <div class="flex flex-1 flex-col p-6">
+                <p data-i18n="projects.p4Kicker" class="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                  Web, Apps &amp; Media · Freelance &amp; Agency Delivery
+                </p>
+                <h3 data-i18n="projects.p4Title" class="mt-2 font-display text-xl font-semibold text-slate-950 dark:text-slate-50">
+                  Websites, Interactive Tools, Digital Content &amp; Ad Campaigns
+                </h3>
+                <p data-i18n="projects.p4Desc" class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  Built websites, applications, and interactive educational/digital tools alongside bilingual (Kurdish/English) video production, motion graphics, brand visual assets, video translation/localization, and targeted digital and e-commerce advertising campaigns.
+                </p>
+
+                <div class="mt-auto pt-5 flex items-center justify-between border-t hairline-divider mt-6">
+                  <span data-i18n="projects.p4Meta" class="text-xs text-slate-500 dark:text-slate-400">Web · Motion · Localization · Ads</span>
+                  <button
+                    type="button"
+                    data-open-project="digital-suite"
+                    data-i18n="projects.detailsBtn"
+                    class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 py-1.5 px-2"
+                  >
+                    Scope &amp; Deliverables
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: CERTIFICATES & APPRECIATIONS GALLERY -->
+      <section id="certificates" class="border-t hairline-divider py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl">
+            <p data-i18n="certs.kicker" class="text-xs font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">03. Certificates &amp; Official Appreciations</p>
+            <h2 data-i18n="certs.heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
+              Verified School Evaluations, Honors &amp; Appreciation Letters
+            </h2>
+            <p data-i18n="certs.sub" class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Click any certificate or evaluation document to open the full-resolution lightbox viewer, or attach an updated scan directly in your browser.
+            </p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <!-- Certificate 1: Majesty School & Kindergarten -->
+            <article class="glass-surface interactive-card flex flex-col overflow-hidden rounded-2xl">
+              <div class="relative aspect-[4/3] w-full overflow-hidden border-b hairline-divider bg-slate-200 dark:bg-slate-900">
+                <button
+                  type="button"
+                  data-lightbox-src="/assets/aistudio/IMG_20261017_153743_af7580cb.jpg"
+                  data-lightbox-title-key="certs.c1Title"
+                  data-lightbox-caption-key="certs.c1Desc"
+                  class="block h-full w-full"
+                >
+                  <img
+                    id="cert-img-majesty"
+                    src="/assets/aistudio/IMG_20261017_153743_af7580cb.jpg"
+                    alt="Majesty School and Kindergarten Certificate of Appreciation 2026-2027"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                  />
+                </button>
+                <label class="absolute right-3 top-3 cursor-pointer rounded-lg border border-slate-700 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-slate-100 hover:border-blue-400 transition-colors">
+                  <span data-i18n="certs.replaceBtn">Replace Scan</span>
+                  <input type="file" accept="image/*" class="hidden" data-upload-target="cert-img-majesty" />
+                </label>
+              </div>
+              <div class="p-6">
+                <p data-i18n="certs.c1Meta" class="font-mono-tabular text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                  2026–2027 Academic Year · Principal Mina Dara Sadiq
+                </p>
+                <h3 data-i18n="certs.c1Title" class="mt-1.5 font-display text-lg font-semibold text-slate-950 dark:text-slate-50">
+                  Majesty School &amp; Kindergarten — Certificate of Appreciation
+                </h3>
+                <p data-i18n="certs.c1Desc" class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  Awarded for dedication, effort, and advancement of science education and student learning during the 2026–2027 academic year, signed by Principal Mina Dara Sadiq.
+                </p>
+              </div>
+            </article>
+
+            <!-- Certificate 2: Nova Private School First Semester Evaluation -->
+            <article class="glass-surface interactive-card flex flex-col overflow-hidden rounded-2xl">
+              <div class="relative aspect-[4/3] w-full overflow-hidden border-b hairline-divider bg-slate-200 dark:bg-slate-900">
+                <button
+                  type="button"
+                  data-lightbox-src="/assets/aistudio/IMG_20260525_165857_2a599142.jpg"
+                  data-lightbox-title-key="certs.c2Title"
+                  data-lightbox-caption-key="certs.c2Desc"
+                  class="block h-full w-full"
+                >
+                  <img
+                    id="cert-img-nova-eval"
+                    src="/assets/aistudio/IMG_20260525_165857_2a599142.jpg"
+                    alt="Nova Private School First Semester Teacher Evaluation Score 90 Excellent"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                  />
+                </button>
+                <label class="absolute right-3 top-3 cursor-pointer rounded-lg border border-slate-700 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-slate-100 hover:border-blue-400 transition-colors">
+                  <span data-i18n="certs.replaceBtn">Replace Scan</span>
+                  <input type="file" accept="image/*" class="hidden" data-upload-target="cert-img-nova-eval" />
+                </label>
+              </div>
+              <div class="p-6">
+                <p data-i18n="certs.c2Meta" class="font-mono-tabular text-xs font-medium text-blue-600 dark:text-blue-400">
+                  2025–2026 · Score: 90 ("Excellent") · 25 Periods/Week · Grades 5–9
+                </p>
+                <h3 data-i18n="certs.c2Title" class="mt-1.5 font-display text-lg font-semibold text-slate-950 dark:text-slate-50">
+                  Nova Private School — First Semester Teacher Evaluation
+                </h3>
+                <p data-i18n="certs.c2Desc" class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  Official evaluation as Physics Specialist teaching Grades 5–9 across 25 periods/week with a score of 90 ("Excellent"), recognizing clear explanations of complex concepts and student engagement.
+                </p>
+              </div>
+            </article>
+
+            <!-- Certificate 3: Nova Private School Certificate of Achievement -->
+            <article class="glass-surface interactive-card flex flex-col overflow-hidden rounded-2xl">
+              <div class="relative aspect-[4/3] w-full overflow-hidden border-b hairline-divider bg-slate-200 dark:bg-slate-900">
+                <button
+                  type="button"
+                  data-lightbox-src="/assets/aistudio/35_b6117fe3-9ac5-4f21-9ba1-0d29acef5868_d1eed5c2.jpg"
+                  data-lightbox-title-key="certs.c3Title"
+                  data-lightbox-caption-key="certs.c3Desc"
+                  class="block h-full w-full"
+                >
+                  <img
+                    id="cert-img-nova-award"
+                    src="/assets/aistudio/35_b6117fe3-9ac5-4f21-9ba1-0d29acef5868_d1eed5c2.jpg"
+                    alt="Nova Private School Certificate of Achievement presentation June 1 2026"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover object-top"
+                  />
+                </button>
+                <label class="absolute right-3 top-3 cursor-pointer rounded-lg border border-slate-700 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-slate-100 hover:border-blue-400 transition-colors">
+                  <span data-i18n="certs.replaceBtn">Replace Scan</span>
+                  <input type="file" accept="image/*" class="hidden" data-upload-target="cert-img-nova-award" />
+                </label>
+              </div>
+              <div class="p-6">
+                <p data-i18n="certs.c3Meta" class="font-mono-tabular text-xs font-medium text-blue-600 dark:text-blue-400">
+                  June 1, 2026 · Director Chiman Adnan Adil
+                </p>
+                <h3 data-i18n="certs.c3Title" class="mt-1.5 font-display text-lg font-semibold text-slate-950 dark:text-slate-50">
+                  Nova Private School — Certificate of Achievement
+                </h3>
+                <p data-i18n="certs.c3Desc" class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  Presented on Result Day (June 1, 2026) and signed by Director Chiman Adnan Adil for valuable efforts, dedication, and outstanding contribution during the 2025–2026 academic year.
+                </p>
+              </div>
+            </article>
+
+            <!-- Certificate 4: Nirozh Private School Letter of Appreciation -->
+            <article class="glass-surface interactive-card flex flex-col overflow-hidden rounded-2xl">
+              <div class="relative aspect-[4/3] w-full overflow-hidden border-b hairline-divider bg-slate-200 dark:bg-slate-900">
+                <button
+                  type="button"
+                  data-lightbox-src="/assets/aistudio/Screenshot_2026-05-21-11-18-53-962_com.facebook.katana-edit_bc2ad3df.jpg"
+                  data-lightbox-title-key="certs.c4Title"
+                  data-lightbox-caption-key="certs.c4Desc"
+                  class="block h-full w-full"
+                >
+                  <img
+                    id="cert-img-nirozh"
+                    src="/assets/aistudio/Screenshot_2026-05-21-11-18-53-962_com.facebook.katana-edit_bc2ad3df.jpg"
+                    alt="Nirozh Private School Letter of Appreciation January 27 2025"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                  />
+                </button>
+                <label class="absolute right-3 top-3 cursor-pointer rounded-lg border border-slate-700 bg-slate-950/85 px-2.5 py-1 text-[11px] font-medium text-slate-100 hover:border-blue-400 transition-colors">
+                  <span data-i18n="certs.replaceBtn">Replace Scan</span>
+                  <input type="file" accept="image/*" class="hidden" data-upload-target="cert-img-nirozh" />
+                </label>
+              </div>
+              <div class="p-6">
+                <p data-i18n="certs.c4Meta" class="font-mono-tabular text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                  January 27, 2025 · Principal Sarwa Saleh Majid
+                </p>
+                <h3 data-i18n="certs.c4Title" class="mt-1.5 font-display text-lg font-semibold text-slate-950 dark:text-slate-50">
+                  Nirozh Private School — Letter of Appreciation
+                </h3>
+                <p data-i18n="certs.c4Desc" class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  Official Letter of Appreciation recognizing Physics &amp; Math teaching excellence and active participation in school committees and development programs, signed by Principal Sarwa Saleh Majid.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: EXPERIENCE & CAREER TIMELINE -->
+      <section id="experience" class="border-t hairline-divider py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p data-i18n="exp.kicker" class="text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400">04. Experience &amp; Recognition</p>
+              <h2 data-i18n="exp.heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
+                Academic Instruction &amp; Digital Production History
+              </h2>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Filter experience roles"
+              class="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-1.5"
+            >
+              <button
+                type="button"
+                data-exp-filter="all"
+                data-i18n="exp.filterAll"
+                class="exp-filter-btn rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0"
+              >
+                All Roles
+              </button>
+              <button
+                type="button"
+                data-exp-filter="teaching"
+                data-i18n="exp.filterTeaching"
+                class="exp-filter-btn rounded-lg px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                Teaching &amp; Education
+              </button>
+              <button
+                type="button"
+                data-exp-filter="digital"
+                data-i18n="exp.filterDigital"
+                class="exp-filter-btn rounded-lg px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0"
+              >
+                Web, Media &amp; Advertising
+              </button>
+            </div>
+          </div>
+
+          <div id="experience-list" class="mt-10 divide-y hairline-divider border-t border-b hairline-divider">
+            <!-- Role 1: Majesty Private School -->
+            <article data-exp-group="teaching" class="exp-item filter-item grid grid-cols-1 gap-4 py-6 md:grid-cols-12 md:gap-8">
+              <div class="md:col-span-4">
+                <p class="font-mono-tabular text-xs font-medium text-blue-600 dark:text-blue-400">2026</p>
+                <h3 data-i18n="exp.r1Title" class="mt-1 font-display text-lg font-semibold text-slate-950 dark:text-slate-50">Science Teacher</h3>
+                <p data-i18n="exp.r1Org" class="mt-0.5 text-sm font-medium text-slate-600 dark:text-slate-300">Majesty Private School</p>
+              </div>
+              <div class="md:col-span-8">
+                <p data-i18n="exp.r1Desc" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                  English-curriculum science instruction supported by interactive simulations and visual demonstrations; recognized with a Certificate of Appreciation for the 2026–2027 academic year.
+                </p>
+              </div>
+            </article>
+
+            <!-- Role 2: Nova Private School -->
+            <article data-exp-group="teaching" class="exp-item filter-item grid grid-cols-1 gap-4 py-6 md:grid-cols-12 md:gap-8">
+              <div class="md:col-span-4">
+                <p data-i18n="exp.r2Date" class="font-mono-tabular text-xs font-medium text-blue-600 dark:text-blue-400">2025 – Until June 2026</p>
+                <h3 data-i18n="exp.r2Title" class="mt-1 font-display text-lg font-semibold text-slate-950 dark:text-slate-50">Science Teacher</h3>
+                <p data-i18n="exp.r2Org" class="mt-0.5 text-sm font-medium text-slate-600 dark:text-slate-300">Nova Private School (English Curriculum)</p>
+              </div>
+              <div class="md:col-span-8">
+                <p data-i18n="exp.r2Desc" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                  Taught primary and junior high school science (Grades 5–9 across 25 periods/week), scored 90 ("Excellent") in the first-semester teacher evaluation, and received a Certificate of Achievement (June 1, 2026).
+                </p>
+              </div>
+            </article>
+
+            <!-- Role 3: Nirozh Private School -->
+            <article data-exp-group="teaching" class="exp-item filter-item grid grid-cols-1 gap-4 py-6 md:grid-cols-12 md:gap-8">
+              <div class="md:col-span-4">
+                <p class="font-mono-tabular text-xs font-medium text-blue-600 dark:text-blue-400">2023 – 2024</p>
+                <h3 data-i18n="exp.r3Title" class="mt-1 font-display text-lg font-semibold text-slate-950 dark:text-slate-50">Physics and Math Teacher</h3>
+                <p data-i18n="exp.r3Org" class="mt-0.5 text-sm font-medium text-slate-600 dark:text-slate-300">Nirozh Private School (English Curriculum)</p>
+              </div>
+              <div class="md:col-span-8">
+                <p data-i18n="exp.r3Desc" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                  Taught Physics and Mathematics to primary and high school students, actively contributing to school committees and programs; received a Letter of Appreciation (Jan 27, 2025).
+                </p>
+              </div>
+            </article>
+
+            <!-- Role 4: Home Teacher -->
+            <article data-exp-group="teaching" class="exp-item filter-item grid grid-cols-1 gap-4 py-6 md:grid-cols-12 md:gap-8">
+              <div class="md:col-span-4">
+                <p data-i18n="exp.r4Date" class="font-mono-tabular text-xs font-medium text-emerald-600 dark:text-emerald-400">Private Instruction</p>
+                <h3 data-i18n="exp.r4Title" class="mt-1 font-display text-lg font-semibold text-slate-950 dark:text-slate-50">Home Teacher</h3>
+                <p data-i18n="exp.r4Org" class="mt-0.5 text-sm font-medium text-slate-600 dark:text-slate-300">Science &amp; English Private Tutoring</p>
+              </div>
+              <div class="md:col-span-8">
+                <p data-i18n="exp.r4Desc" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                  Private tutoring in Science and English, helping students strengthen conceptual understanding, exam readiness, and bilingual scientific fluency.
+                </p>
+              </div>
+            </article>
+
+            <!-- Role 5: Web, Media & Advertising -->
+            <article data-exp-group="digital" class="exp-item filter-item grid grid-cols-1 gap-4 py-6 md:grid-cols-12 md:gap-8">
+              <div class="md:col-span-4">
+                <p data-i18n="exp.r5Date" class="font-mono-tabular text-xs font-medium text-blue-600 dark:text-blue-400">Freelance · Media · Retail</p>
+                <h3 data-i18n="exp.r5Title" class="mt-1 font-display text-lg font-semibold text-slate-950 dark:text-slate-50">
+                  Web &amp; App Builder, Digital Content Creator, Social Media Manager, Translator &amp; Advertising Manager
+                </h3>
+              </div>
+              <div class="md:col-span-8">
+                <p data-i18n="exp.r5Desc" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                  Built websites and applications, produced bilingual content, graphics, motion graphics, video localization/translation, and managed e-commerce and social media ad campaigns.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: SKILLS & LANGUAGES -->
+      <section id="skills" class="border-t hairline-divider py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl">
+            <p data-i18n="skills.kicker" class="text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400">05. Skills &amp; Languages</p>
+            <h2 data-i18n="skills.heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
+              Core Capabilities Across Education, Software &amp; Media
+            </h2>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <!-- Education & Science -->
+            <div class="glass-surface rounded-2xl p-6">
+              <h3 data-i18n="skills.c1Title" class="font-display text-lg font-semibold text-slate-950 dark:text-slate-50">Education &amp; Science</h3>
+              <p data-i18n="skills.c1Sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400">Pedagogy, curriculum delivery &amp; bilingual science</p>
+              <ul class="mt-5 divide-y hairline-divider text-sm text-slate-800 dark:text-slate-200">
+                <li data-i18n="skills.c1i1" class="py-3">English-Curriculum Science &amp; Physics Instruction</li>
+                <li data-i18n="skills.c1i2" class="py-3">Interactive Simulations &amp; Assessment Design</li>
+                <li data-i18n="skills.c1i3" class="py-3">Bilingual Scientific Translation (Kurdish / English)</li>
+                <li data-i18n="skills.c1i4" class="pt-3">Classroom Management &amp; Student Engagement</li>
+              </ul>
+            </div>
+
+            <!-- Web, Apps, Digital, Media & AI -->
+            <div class="glass-surface rounded-2xl p-6">
+              <h3 data-i18n="skills.c2Title" class="font-display text-lg font-semibold text-slate-950 dark:text-slate-50">Web, Apps, Digital, Media &amp; AI</h3>
+              <p data-i18n="skills.c2Sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400">Development, design &amp; digital growth</p>
+              <ul class="mt-5 divide-y hairline-divider text-sm text-slate-800 dark:text-slate-200">
+                <li data-i18n="skills.c2i1" class="py-2.5">Website &amp; Application Building</li>
+                <li data-i18n="skills.c2i2" class="py-2.5">HTML &amp; UI/UX System Planning</li>
+                <li data-i18n="skills.c2i3" class="py-2.5">Content Creation &amp; Graphic Design</li>
+                <li data-i18n="skills.c2i4" class="py-2.5">Motion Graphics &amp; Video Editing</li>
+                <li data-i18n="skills.c2i5" class="py-2.5">AI Tools &amp; AI Audio/Music Generation</li>
+                <li data-i18n="skills.c2i6" class="py-2.5">Social Media &amp; Digital Advertising Management</li>
+                <li data-i18n="skills.c2i7" class="pt-2.5">Microsoft Office, Project Management Tools &amp; CV Maker</li>
+              </ul>
+            </div>
+
+            <!-- Languages -->
+            <div class="glass-surface rounded-2xl p-6">
+              <h3 data-i18n="skills.c3Title" class="font-display text-lg font-semibold text-slate-950 dark:text-slate-50">Languages</h3>
+              <p data-i18n="skills.c3Sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400">Multilingual instruction &amp; localization</p>
+
+              <div class="mt-6 space-y-6">
+                <div>
+                  <div class="flex items-baseline justify-between gap-4">
+                    <span data-i18n="skills.langKu" class="text-sm font-semibold text-slate-900 dark:text-slate-100">Kurdish</span>
+                    <span data-i18n="skills.langKuLevel" class="font-mono-tabular text-xs font-medium text-emerald-600 dark:text-emerald-400">Native · C2</span>
+                  </div>
+                  <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                    <div class="h-full w-full rounded-full bg-emerald-500"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-baseline justify-between gap-4">
+                    <span data-i18n="skills.langEn" class="text-sm font-semibold text-slate-900 dark:text-slate-100">English</span>
+                    <span data-i18n="skills.langEnLevel" class="font-mono-tabular text-xs font-medium text-blue-600 dark:text-blue-400">Upper Intermediate · B1–B2</span>
+                  </div>
+                  <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                    <div class="h-full w-[76%] rounded-full bg-blue-500"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-baseline justify-between gap-4">
+                    <span data-i18n="skills.langAr" class="text-sm font-semibold text-slate-900 dark:text-slate-100">Arabic</span>
+                    <span data-i18n="skills.langArLevel" class="font-mono-tabular text-xs font-medium text-slate-500 dark:text-slate-400">Elementary · A1</span>
+                  </div>
+                  <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                    <div class="h-full w-[30%] rounded-full bg-slate-500"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: CONTACT & DIRECT CONNECT -->
+      <section id="contact" class="border-t hairline-divider py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <!-- Direct Contacts -->
+            <div class="lg:col-span-5">
+              <p data-i18n="contact.kicker" class="text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400">06. Contact &amp; Direct Links</p>
+              <h2 data-i18n="contact.heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
+                Connect for Teaching, EdTech Systems &amp; Digital Production
+              </h2>
+              <p data-i18n="contact.sub" class="mt-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                Reach out directly via email, phone, or the inquiry form below for school positions, custom web &amp; learning platforms, or bilingual content projects.
+              </p>
+
+              <div class="mt-8 space-y-3">
+                <div class="glass-surface flex items-center justify-between gap-3 rounded-xl px-4 py-3.5">
+                  <div class="min-w-0">
+                    <p data-i18n="contact.emailLabel" class="text-xs text-slate-500 dark:text-slate-400">Personal Email</p>
+                    <a dir="ltr" href="mailto:kasrawanmohammed@gmail.com" class="block truncate text-sm font-medium text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400">
+                      kasrawanmohammed@gmail.com
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="kasrawanmohammed@gmail.com"
+                    data-i18n="contact.copy"
+                    class="copy-btn rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors whitespace-nowrap shrink-0 min-h-[36px]"
+                  >
+                    Copy
+                  </button>
+                </div>
+
+                <div class="glass-surface flex items-center justify-between gap-3 rounded-xl px-4 py-3.5">
+                  <div class="min-w-0">
+                    <p data-i18n="contact.phoneLabel" class="text-xs text-slate-500 dark:text-slate-400">Phone / WhatsApp</p>
+                    <a dir="ltr" href="tel:+9647505630692" class="block font-mono-tabular text-sm font-medium text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400">
+                      +964 750 563 0692
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="+964 750 563 0692"
+                    data-i18n="contact.copy"
+                    class="copy-btn rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors whitespace-nowrap shrink-0 min-h-[36px]"
+                  >
+                    Copy
+                  </button>
+                </div>
+
+                <div class="glass-surface flex items-center justify-between gap-3 rounded-xl px-4 py-3.5">
+                  <div class="min-w-0">
+                    <p data-i18n="contact.platformEmailLabel" class="text-xs text-slate-500 dark:text-slate-400">Platform Email (Curiosity / Zanxwazi)</p>
+                    <a dir="ltr" href="mailto:curiositykurdi@gmail.com" class="block truncate text-sm font-medium text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400">
+                      curiositykurdi@gmail.com
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="curiositykurdi@gmail.com"
+                    data-i18n="contact.copy"
+                    class="copy-btn rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors whitespace-nowrap shrink-0 min-h-[36px]"
+                  >
+                    Copy
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
+                  <a
+                    href="https://youtube.com/@curiosity1179?si=LAnG6ADLLPMy7-m1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-surface flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-emerald-500 transition-colors"
+                  >
+                    <span data-i18n="contact.ytBtn">YouTube · Curiosity</span>
+                    <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7m0 0v7m0-7L10 14" />
+                    </svg>
+                  </a>
+
+                  <button
+                    type="button"
+                    data-copy="Kasrawan M. Askander"
+                    class="copy-btn glass-surface flex items-center justify-between rounded-xl px-4 py-3 text-start text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-colors"
+                  >
+                    <span class="truncate">FB · Kasrawan M. Askander</span>
+                    <span data-i18n="contact.copy" class="ms-2 text-xs text-slate-500 dark:text-slate-400 shrink-0">Copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="lg:col-span-7">
+              <form id="contact-form" class="glass-surface rounded-2xl p-6 sm:p-8" novalidate>
+                <h3 data-i18n="form.title" class="font-display text-xl font-semibold text-slate-950 dark:text-slate-50">Send a Direct Message</h3>
+                <p data-i18n="form.sub" class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                  Complete the fields below to prepare an inquiry to kasrawanmohammed@gmail.com.
+                </p>
+
+                <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="sender-name" data-i18n="form.nameLabel" class="block text-xs font-medium text-slate-700 dark:text-slate-300">Full Name</label>
+                    <input
+                      id="sender-name"
+                      name="name"
+                      type="text"
+                      required
+                      data-i18n-placeholder="form.namePlaceholder"
+                      placeholder="Your name or institution"
+                      class="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="sender-email" data-i18n="form.emailLabel" class="block text-xs font-medium text-slate-700 dark:text-slate-300">Email Address</label>
+                    <input
+                      id="sender-email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="you@example.com"
+                      dir="ltr"
+                      class="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div class="mt-5">
+                  <label for="inquiry-type" data-i18n="form.topicLabel" class="block text-xs font-medium text-slate-700 dark:text-slate-300">Inquiry Category</label>
+                  <select
+                    id="inquiry-type"
+                    name="topic"
+                    class="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
+                  >
+                    <option value="School / Science & Physics Teaching Role" data-i18n="form.opt1">School / Science &amp; Physics Teaching Role</option>
+                    <option value="EdTech, Website or App Development" data-i18n="form.opt2">EdTech, Website or App Development</option>
+                    <option value="Bilingual Science Content, Motion Graphics or Ads" data-i18n="form.opt3">Bilingual Science Content, Motion Graphics or Ads</option>
+                    <option value="General Collaboration" data-i18n="form.opt4">General Collaboration</option>
+                  </select>
+                </div>
+
+                <div class="mt-5">
+                  <label for="sender-message" data-i18n="form.msgLabel" class="block text-xs font-medium text-slate-700 dark:text-slate-300">Message</label>
+                  <textarea
+                    id="sender-message"
+                    name="message"
+                    rows="4"
+                    required
+                    data-i18n-placeholder="form.msgPlaceholder"
+                    placeholder="Share your school, project timeline, or collaboration details..."
+                    class="mt-1.5 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+                  ></textarea>
+                </div>
+
+                <div id="form-feedback" class="hidden mt-4 rounded-lg border px-4 py-3 text-xs sm:text-sm" role="status" aria-live="polite"></div>
+
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="submit"
+                    data-i18n="form.submit"
+                    class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+                  >
+                    Prepare &amp; Send Message
+                  </button>
+
+                  <a
+                    href="mailto:kasrawanmohammed@gmail.com"
+                    data-i18n="form.mailto"
+                    class="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                  >
+                    Or open email app directly
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t hairline-divider py-8">
+      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <p data-i18n="footer.copy" class="text-xs text-slate-500 dark:text-slate-400">
+          &copy; 2026 Kasrawan Mohammed Askander · Lawan City, Erbil, Kurdistan Region
+        </p>
+        <div class="flex flex-wrap items-center gap-6 text-xs text-slate-500 dark:text-slate-400">
+          <a href="#about" data-i18n="nav.about" class="hover:text-slate-900 dark:hover:text-slate-200">About</a>
+          <a href="#projects" data-i18n="nav.projects" class="hover:text-slate-900 dark:hover:text-slate-200">Projects</a>
+          <a href="#certificates" data-i18n="nav.certificates" class="hover:text-slate-900 dark:hover:text-slate-200">Certificates</a>
+          <a href="#contact" data-i18n="nav.contact" class="hover:text-slate-900 dark:hover:text-slate-200">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+    >
+      <div class="glass-surface relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Close modal"
+          class="absolute end-5 top-5 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-500"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <p id="modal-kicker" class="pe-12 text-xs font-medium text-blue-600 dark:text-blue-400"></p>
+        <h3 id="modal-title" class="mt-2 pe-12 font-display text-2xl font-bold text-slate-950 dark:text-slate-50"></h3>
+        <p id="modal-summary" class="mt-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300"></p>
+        <div id="modal-highlights" class="mt-6 space-y-3 border-t hairline-divider pt-5"></div>
+        <div id="modal-actions" class="mt-7 flex flex-wrap items-center gap-3 border-t hairline-divider pt-5"></div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Image & Certificate Lightbox Modal -->
+    <div
+      id="lightbox-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+    >
+      <div class="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl">
+        <div class="flex items-center justify-between gap-4 border-b border-slate-800 px-5 py-3.5">
+          <div class="min-w-0">
+            <h3 id="lightbox-title" class="truncate font-display text-sm sm:text-base font-semibold text-slate-100"></h3>
+            <p id="lightbox-caption" class="truncate text-xs text-slate-400 mt-0.5"></p>
+          </div>
+          <button
+            id="lightbox-close-btn"
+            type="button"
+            aria-label="Close image viewer"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 hover:border-blue-500 shrink-0"
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="flex flex-1 items-center justify-center overflow-auto bg-black/50 p-4">
+          <img
+            id="lightbox-img"
+            src=""
+            alt=""
+            referrerpolicy="no-referrer"
+            class="max-h-[75vh] w-auto rounded-lg object-contain"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessible Copy Confirmation Toast -->
+    <div
+      id="copy-toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-5 end-5 z-50 hidden rounded-lg border border-emerald-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-emerald-300 shadow-lg"
+    ></div>
+
+    <!-- Vite CSS Entry -->
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Vanilla JavaScript: Multilingual I18N (EN/KU/AR), Theme Toggle, Filters, Lightbox, Clipboard & Form -->
+    <script>
+      (function () {
+        'use strict';
+
+        var TRANSLATIONS = {
+          en: {
+            dir: 'ltr',
+            langAttr: 'en',
+            'brand.name': 'Kasrawan M. Askander',
+            'nav.about': 'About',
+            'nav.projects': 'Projects',
+            'nav.certificates': 'Certificates',
+            'nav.experience': 'Experience',
+            'nav.skills': 'Skills',
+            'nav.contact': 'Contact',
+            'nav.cta': 'Get in Touch',
+            'hero.kicker': 'Lawan City (Kasnazan), Erbil, Kurdistan Region · B.Sc. General Physics',
+            'hero.name': 'Kasrawan Mohammed Askander',
+            'hero.roles': 'Science & Physics Educator · Web & App Builder · Digital Content Creator & Designer · EdTech & AI Innovator',
+            'hero.bio': 'Bridging bilingual science education (Kurdish and English) with website and application development, modern digital design, media production, and artificial intelligence to simplify complex scientific ideas and build practical learning systems.',
+            'hero.ctaPrimary': 'Explore Projects',
+            'hero.ctaCerts': 'Certificates & Awards',
+            'hero.ctaYoutube': 'Zanxwazi YouTube',
+            'media.heroTag': 'Educator · Web & App Builder · Erbil',
+            'media.heroPortraitTitle': 'Kasrawan Mohammed Askander — Studio Portrait',
+            'media.heroPortraitCaption': 'Science & Physics Specialist — Click to enlarge portrait',
+            'kpi.degreeTitle': 'B.Sc. General Physics',
+            'kpi.degreeSub': 'Salahaddin University · College of Science',
+            'kpi.evalTitle': 'Teacher Evaluation ("Excellent")',
+            'kpi.evalSub': 'Nova Private School · 2025–2026',
+            'kpi.loadTitle': 'Grades 5–9 Science Load',
+            'kpi.loadSub': 'English Curriculum · Majesty, Nova & Nirozh',
+            'kpi.langTitle': 'Multilingual Delivery',
+            'kpi.langSub': 'Science Instruction, Apps & Media',
+            'about.kicker': '01. About & Academic Profile',
+            'about.heading': 'Bridging Bilingual Science Pedagogy with Web Engineering, Design & AI',
+            'about.p1': 'A Science and Physics teacher, web and application builder, digital media designer, and technology innovator based in Erbil, holding a B.Sc. in General Physics from Salahaddin University – College of Science (2022).',
+            'about.p2': 'Dedicated to combining Kurdish and English science instruction with interactive software systems, modern visual media, and practical AI tools to simplify complex physics principles for students and schools.',
+            'about.locLabel': 'Location',
+            'about.locVal': 'Lawan City (Kasnazan), Erbil, Iraq',
+            'about.phoneLabel': 'Direct Phone',
+            'about.emailLabel': 'Primary Email',
+            'edu.kicker': 'Academic Foundation & Training',
+            'edu.heading': 'Education & Courses',
+            'edu.bscTitle': 'B.Sc. in General Physics',
+            'edu.bscOrg': 'Salahaddin University — College of Science, Erbil',
+            'edu.engTitle': 'English Language Training',
+            'edu.engTag': 'Fluency & Accent',
+            'edu.engDesc': "AJ Hoge (Effortless English System) & Muhammed Mahdi's Course (American Accent)",
+            'edu.teachTitle': 'Teacher Training Course',
+            'edu.teachTag': 'Pedagogy',
+            'edu.teachDesc': 'Classroom management and student engagement strategies.',
+            'showcase.heading': 'Teaching, Keynote & Curriculum Practice',
+            'showcase.hint': 'Click any photo to view full screen',
+            'showcase.classroomTitle': 'Majesty School Smartboard Instruction',
+            'showcase.classroomDesc': 'Explaining Physics Work & Power (W = F × d, P = W / t) using interactive K-W-L smartboard lessons.',
+            'showcase.podiumTitle': 'Academic Presentation & Leadership',
+            'showcase.podiumDesc': 'Delivering science talks, student orientation sessions, and educational technology workshops.',
+            'showcase.planningTitle': 'Curriculum & System Architecture',
+            'showcase.planningDesc': 'Designing bilingual lesson structures, digital tools, and assessment workflows for schools and clients.',
+            'projects.kicker': '02. Featured Projects & Initiatives',
+            'projects.heading': 'Educational Apps, AI Systems & Science Media',
+            'projects.filterAll': 'All',
+            'projects.filterWeb': 'Web & Apps',
+            'projects.filterEdtech': 'EdTech & AI',
+            'projects.filterMedia': 'Media & Content',
+            'projects.viewShot': 'Welcome UI',
+            'projects.viewShot2': 'Navigation & AI Studio',
+            'projects.attachLogo': 'Attach Logo',
+            'projects.detailsBtn': 'View Details',
+            'projects.p1LogoTitle': 'Grade 9 Hub Brand Logo',
+            'projects.p1LogoCaption': 'Official Grade 9 Hub identity mark.',
+            'projects.p1Screen1Title': 'Grade 9 Hub — Welcome & Sign-In Interface',
+            'projects.p1Screen1Caption': 'The official science learning hub for Grade 9 students — web and mobile experience.',
+            'projects.p1Screen2Title': 'Grade 9 Hub — Navigation Drawer & Science AI Studio',
+            'projects.p1Screen2Caption': 'Home, Student Community, Competition/Leaderboard, Multiple Choice, Textbooks & Study Q&A, Ask Your Teacher, Science AI Studio.',
+            'projects.p1Kicker': 'Web & Mobile Ecosystem · Student & Teacher Portals',
+            'projects.p1Title': 'Grade 9 Hub (Educational & Teacher Monitoring System)',
+            'projects.p1Desc': 'Built, structured, and designed an integrated educational ecosystem (web and mobile experience) uniting a Student Hub with Teacher Monitoring analytics. Features bilingual lesson summaries, explanatory videos, interactive physics simulations, instant-feedback quizzes, past exam question banks, Science AI Studio, leaderboards, and student community.',
+            'projects.p1Meta': 'Student Hub · Teacher Portal · Science AI Studio',
+            'projects.p2Kicker': 'EdTech & AI · Founder & Project Manager',
+            'projects.p2Title': 'Renma AI (ڕێنما)',
+            'projects.p2Desc': 'Technology initiative applying artificial intelligence tools to streamline educational workflows, content creation, and smart problem-solving for educators and learners.',
+            'projects.p2Meta': 'AI Workflows · Educator Tools',
+            'projects.p3Kicker': 'Media & Content · Manager & Content Creator',
+            'projects.p3Title': 'Zanxwazi (Curiosity) Science Platform',
+            'projects.p3Desc': 'Bilingual educational science media platform presenting physics and general science concepts in clear, engaging formats for students and science enthusiasts.',
+            'projects.p3Meta': 'Bilingual Science Media',
+            'projects.p4Kicker': 'Web, Apps & Media · Freelance & Agency Delivery',
+            'projects.p4Title': 'Websites, Interactive Tools, Digital Content & Ad Campaigns',
+            'projects.p4Desc': 'Built websites, applications, and interactive educational/digital tools alongside bilingual (Kurdish/English) video production, motion graphics, brand visual assets, video translation/localization, and targeted digital and e-commerce advertising campaigns.',
+            'projects.p4Meta': 'Web · Motion · Localization · Ads',
+            'certs.kicker': '03. Certificates & Official Appreciations',
+            'certs.heading': 'Verified School Evaluations, Honors & Appreciation Letters',
+            'certs.sub': 'Click any certificate or evaluation document to open the full-resolution lightbox viewer, or attach an updated scan directly in your browser.',
+            'certs.replaceBtn': 'Replace Scan',
+            'certs.c1Meta': '2026–2027 Academic Year · Principal Mina Dara Sadiq',
+            'certs.c1Title': 'Majesty School & Kindergarten — Certificate of Appreciation',
+            'certs.c1Desc': 'Awarded for dedication, effort, and advancement of science education and student learning during the 2026–2027 academic year, signed by Principal Mina Dara Sadiq.',
+            'certs.c2Meta': '2025–2026 · Score: 90 ("Excellent") · 25 Periods/Week · Grades 5–9',
+            'certs.c2Title': 'Nova Private School — First Semester Teacher Evaluation',
+            'certs.c2Desc': 'Official evaluation as Physics Specialist teaching Grades 5–9 across 25 periods/week with a score of 90 ("Excellent"), recognizing clear explanations of complex concepts and student engagement.',
+            'certs.c3Meta': 'June 1, 2026 · Director Chiman Adnan Adil',
+            'certs.c3Title': 'Nova Private School — Certificate of Achievement',
+            'certs.c3Desc': 'Presented on Result Day (June 1, 2026) and signed by Director Chiman Adnan Adil for valuable efforts, dedication, and outstanding contribution during the 2025–2026 academic year.',
+            'certs.c4Meta': 'January 27, 2025 · Principal Sarwa Saleh Majid',
+            'certs.c4Title': 'Nirozh Private School — Letter of Appreciation',
+            'certs.c4Desc': 'Official Letter of Appreciation recognizing Physics & Math teaching excellence and active participation in school committees and development programs, signed by Principal Sarwa Saleh Majid.',
+            'exp.kicker': '04. Experience & Recognition',
+            'exp.heading': 'Academic Instruction & Digital Production History',
+            'exp.filterAll': 'All Roles',
+            'exp.filterTeaching': 'Teaching & Education',
+            'exp.filterDigital': 'Web, Media & Advertising',
+            'exp.r1Title': 'Science Teacher',
+            'exp.r1Org': 'Majesty Private School',
+            'exp.r1Desc': 'English-curriculum science instruction supported by interactive simulations and visual demonstrations; recognized with a Certificate of Appreciation for the 2026–2027 academic year.',
+            'exp.r2Date': '2025 – Until June 2026',
+            'exp.r2Title': 'Science Teacher',
+            'exp.r2Org': 'Nova Private School (English Curriculum)',
+            'exp.r2Desc': 'Taught primary and junior high school science (Grades 5–9 across 25 periods/week), scored 90 ("Excellent") in the first-semester teacher evaluation, and received a Certificate of Achievement (June 1, 2026).',
+            'exp.r3Title': 'Physics and Math Teacher',
+            'exp.r3Org': 'Nirozh Private School (English Curriculum)',
+            'exp.r3Desc': 'Taught Physics and Mathematics to primary and high school students, actively contributing to school committees and programs; received a Letter of Appreciation (Jan 27, 2025).',
+            'exp.r4Date': 'Private Instruction',
+            'exp.r4Title': 'Home Teacher',
+            'exp.r4Org': 'Science & English Private Tutoring',
+            'exp.r4Desc': 'Private tutoring in Science and English, helping students strengthen conceptual understanding, exam readiness, and bilingual scientific fluency.',
+            'exp.r5Date': 'Freelance · Media · Retail',
+            'exp.r5Title': 'Web & App Builder, Digital Content Creator, Social Media Manager, Translator & Advertising Manager',
+            'exp.r5Desc': 'Built websites and applications, produced bilingual content, graphics, motion graphics, video localization/translation, and managed e-commerce and social media ad campaigns.',
+            'skills.kicker': '05. Skills & Languages',
+            'skills.heading': 'Core Capabilities Across Education, Software & Media',
+            'skills.c1Title': 'Education & Science',
+            'skills.c1Sub': 'Pedagogy, curriculum delivery & bilingual science',
+            'skills.c1i1': 'English-Curriculum Science & Physics Instruction',
+            'skills.c1i2': 'Interactive Simulations & Assessment Design',
+            'skills.c1i3': 'Bilingual Scientific Translation (Kurdish / English)',
+            'skills.c1i4': 'Classroom Management & Student Engagement',
+            'skills.c2Title': 'Web, Apps, Digital, Media & AI',
+            'skills.c2Sub': 'Development, design & digital growth',
+            'skills.c2i1': 'Website & Application Building',
+            'skills.c2i2': 'HTML & UI/UX System Planning',
+            'skills.c2i3': 'Content Creation & Graphic Design',
+            'skills.c2i4': 'Motion Graphics & Video Editing',
+            'skills.c2i5': 'AI Tools & AI Audio/Music Generation',
+            'skills.c2i6': 'Social Media & Digital Advertising Management',
+            'skills.c2i7': 'Microsoft Office, Project Management Tools & CV Maker',
+            'skills.c3Title': 'Languages',
+            'skills.c3Sub': 'Multilingual instruction & localization',
+            'skills.langKu': 'Kurdish',
+            'skills.langKuLevel': 'Native · C2',
+            'skills.langEn': 'English',
+            'skills.langEnLevel': 'Upper Intermediate · B1–B2',
+            'skills.langAr': 'Arabic',
+            'skills.langArLevel': 'Elementary · A1',
+            'contact.kicker': '06. Contact & Direct Links',
+            'contact.heading': 'Connect for Teaching, EdTech Systems & Digital Production',
+            'contact.sub': 'Reach out directly via email, phone, or the inquiry form below for school positions, custom web & learning platforms, or bilingual content projects.',
+            'contact.emailLabel': 'Personal Email',
+            'contact.phoneLabel': 'Phone / WhatsApp',
+            'contact.platformEmailLabel': 'Platform Email (Curiosity / Zanxwazi)',
+            'contact.copy': 'Copy',
+            'contact.copied': 'Copied',
+            'contact.ytBtn': 'YouTube · Curiosity',
+            'form.title': 'Send a Direct Message',
+            'form.sub': 'Complete the fields below to prepare an inquiry to kasrawanmohammed@gmail.com.',
+            'form.nameLabel': 'Full Name',
+            'form.namePlaceholder': 'Your name or institution',
+            'form.emailLabel': 'Email Address',
+            'form.topicLabel': 'Inquiry Category',
+            'form.opt1': 'School / Science & Physics Teaching Role',
+            'form.opt2': 'EdTech, Website or App Development',
+            'form.opt3': 'Bilingual Science Content, Motion Graphics or Ads',
+            'form.opt4': 'General Collaboration',
+            'form.msgLabel': 'Message',
+            'form.msgPlaceholder': 'Share your school, project timeline, or collaboration details...',
+            'form.submit': 'Prepare & Send Message',
+            'form.mailto': 'Or open email app directly',
+            'form.errEmpty': 'Please fill in your name, email address, and message before sending.',
+            'form.errEmail': 'Please enter a valid email address.',
+            'form.success': 'Inquiry prepared. Opening your email client to send directly to kasrawanmohammed@gmail.com.',
+            'footer.copy': '© 2026 Kasrawan Mohammed Askander · Lawan City, Erbil, Kurdistan Region',
+          },
+
+          ku: {
+            dir: 'rtl',
+            langAttr: 'ckb',
+            'brand.name': 'کەسرەوان محمد اسکندەر',
+            'nav.about': 'دەربارە',
+            'nav.projects': 'پڕۆژەکان',
+            'nav.certificates': 'بڕوانامەکان',
+            'nav.experience': 'ئەزموون',
+            'nav.skills': 'لێهاتوویی',
+            'nav.contact': 'پەیوەندی',
+            'nav.cta': 'پەیوەندیم پێوە بکە',
+            'hero.kicker': 'شاری لاوان (کەسنەزان)، هەولێر، هەرێمی کوردستان · بەکالۆریۆس لە فیزیای گشتی',
+            'hero.name': 'کەسرەوان محمد اسکندەر',
+            'hero.roles': 'مامۆستای زانست و فیزیا · دروستکەری وێبسایت و ئەپ · دروستکەری ناوەڕۆکی دیجیتاڵی و دیزاینەر · داهێنەر لە EdTech و AI',
+            'hero.bio': 'بەیەکەوەگرێدانی فێرکردنی زانست بە دوو زمان (کوردی و ئینگلیزی) لەگەڵ گەشەپێدانی وێبسایت و ئەپلیکەیشن، دیزاینی دیجیتاڵی مۆدێرن، بەرهەمهێنانی میدیا و زیرەکی دەستکرد بۆ سادەکردنەوەی بیرۆکە ئاڵۆزە زانستییەکان و دروستکردنی سیستەمی فێرکاری پراکتیکی.',
+            'hero.ctaPrimary': 'بینینی پڕۆژەکان',
+            'hero.ctaCerts': 'بڕوانامە و ڕێزلێنان',
+            'hero.ctaYoutube': 'کەناڵی یوتیوبی زانخوازی',
+            'media.heroTag': 'مامۆستا · دروستکەری وێب و ئەپ · هەولێر',
+            'media.heroPortraitTitle': 'کەسرەوان محمد اسکندەر — وێنەی پرۆفایل',
+            'media.heroPortraitCaption': 'پسپۆڕی زانست و فیزیا — کلیک بکە بۆ گەورەکردنی وێنە',
+            'kpi.degreeTitle': 'بەکالۆریۆس لە فیزیای گشتی',
+            'kpi.degreeSub': 'زانکۆی سەلاحەدین · کۆلێژی زانست',
+            'kpi.evalTitle': 'هەڵسەنگاندنی مامۆستا ("نایاب")',
+            'kpi.evalSub': 'قوتابخانەی نۆڤای ناحکومی · ٢٠٢٥–٢٠٢٦',
+            'kpi.loadTitle': '٢٥ بەشە وانەی هەفتانە (پۆلی ٥–٩)',
+            'kpi.loadSub': 'پڕۆگرامی ئینگلیزی · ماجستی، نۆڤا و نیرۆژ',
+            'kpi.langTitle': 'فێرکردنی فرەزمانە',
+            'kpi.langSub': 'وانەوتنەوەی زانست، ئەپ و میدیا',
+            'about.kicker': '٠١. دەربارە و پاشخانی ئەکادیمی',
+            'about.heading': 'بەیەکەوەبەستنی فێرکاری زانستی دووزمانە بە ئەندازیاری وێب، دیزاین و زیرەکی دەستکرد',
+            'about.p1': 'مامۆستای زانست و فیزیا، دروستکەری وێبسایت و ئەپلیکەیشن، دیزاینەری میدیای دیجیتاڵی و داهێنەری تەکنەلۆژیام لە شاری هەولێر، خاوەنی بڕوانامەی بەکالۆریۆس لە فیزیای گشتی لە زانکۆی سەلاحەدین – کۆلێژی زانست (٢٠٢٢).',
+            'about.p2': 'کار دەکەم بۆ کۆکردنەوەی فێرکردنی زانست بە کوردی و ئینگلیزی لەگەڵ سیستەمی نەرمەکاڵای کارلێککار، میدیای بینراوی مۆدێرن و ئامرازەکانی زیرەکی دەستکرد بۆ سادەکردنەوەی چەمکەکانی فیزیا.',
+            'about.locLabel': 'ناونیشان',
+            'about.locVal': 'شاری لاوان (کەسنەزان)، هەولێر، عێراق',
+            'about.phoneLabel': 'ژمارەی تەلەفۆن',
+            'about.emailLabel': 'ئیمەیڵی سەرەکی',
+            'edu.kicker': 'خوێندن و خولە پیشەییەکان',
+            'edu.heading': 'بڕوانامە و ڕاهێنانەکان',
+            'edu.bscTitle': 'بەکالۆریۆس لە فیزیای گشتی',
+            'edu.bscOrg': 'زانکۆی سەلاحەدین — کۆلێژی زانست، هەولێر',
+            'edu.engTitle': 'ڕاهێنانی زمانی ئینگلیزی',
+            'edu.engTag': 'ڕەوانی و ئەکسێنت',
+            'edu.engDesc': 'سیستەمی AJ Hoge (Effortless English) و خولی محمد مەهدی (ئەکسێنتی ئەمریکی)',
+            'edu.teachTitle': 'خولی ڕاهێنانی مامۆستایان',
+            'edu.teachTag': 'پەروەردە',
+            'edu.teachDesc': 'بەڕێوەبردنی پۆل و ستراتیژییەکانی بەشداریکردن و هاندانی قوتابیان.',
+            'showcase.heading': 'وانەوتنەوە، وتاردان و ئامادەکاری پڕۆگرام',
+            'showcase.hint': 'کلیک لەسەر هەر وێنەیەک بکە بۆ بینینی بە تەواوی شاشە',
+            'showcase.classroomTitle': 'وانەوتنەوە لەسەر سمارتبۆرد لە ماجستی',
+            'showcase.classroomDesc': 'ڕوونکردنەوەی کار و توانا لە فیزیادا (W = F × d, P = W / t) بە شێوازی کارلێککار لە قوتابخانەی ماجستی.',
+            'showcase.podiumTitle': 'پێشکەشکردنی ئەکادیمی و سەرکردایەتی',
+            'showcase.podiumDesc': 'پێشکەشکردنی سیمیناری زانستی، ڕێنمایی قوتابیان و وۆرکشۆپی تەکنەلۆژیای فێرکاری.',
+            'showcase.planningTitle': 'نەخشەسازی پڕۆگرام و سیستەم',
+            'showcase.planningDesc': 'داڕشتنی پلان و پێکهاتەی وانەی دووزمانە و ئامرازی دیجیتاڵی بۆ قوتابخانەکان.',
+            'projects.kicker': '٠٢. پڕۆژە و دەستپێشخەرییە دیارەکان',
+            'projects.heading': 'ئەپلیکەیشنی فێرکاری، سیستەمی AI و میدیای زانستی',
+            'projects.filterAll': 'هەموویان',
+            'projects.filterWeb': 'وێب و ئەپ',
+            'projects.filterEdtech': 'فێرکاری و AI',
+            'projects.filterMedia': 'میدیا و ناوەڕۆک',
+            'projects.viewShot': 'ڕووکاری سەرەتا',
+            'projects.viewShot2': 'لیست و ستۆدیۆی AI',
+            'projects.attachLogo': 'دانانی لۆگۆ',
+            'projects.detailsBtn': 'وردەکاری پڕۆژە',
+            'projects.p1LogoTitle': 'لۆگۆی Grade 9 Hub',
+            'projects.p1LogoCaption': 'هێمای فەرمی پلاتفۆرمی Grade 9 Hub.',
+            'projects.p1Screen1Title': 'Grade 9 Hub — شاشەی سەرەتا و چوونەژوورەوە',
+            'projects.p1Screen1Caption': 'ناوەندی فەرمی فێربوونی زانست بۆ قوتابیانی پۆلی نۆیەم — ئەزموونی وێب و مۆبایل.',
+            'projects.p1Screen2Title': 'Grade 9 Hub — لیستی سەرەکی و ستۆدیۆی زیرەکی دەستکرد',
+            'projects.p1Screen2Caption': 'سەرەتا، کۆمەڵگای قوتابیان، پێشبڕکێ، هەڵبژاردن، کتێب و پرسیار، پرسیار لە مامۆستا، Science AI Studio.',
+            'projects.p1Kicker': 'سیستەمی وێب و مۆبایل · پۆرتاڵی قوتابی و مامۆستا',
+            'projects.p1Title': 'Grade 9 Hub (سیستەمی فێرکاری و چاودێریکردنی مامۆستا)',
+            'projects.p1Desc': 'دروستکردن و دیزاینکردنی سیستەمێکی تەواوی فێرکاری (وێب و مۆبایل) کە پلاتفۆرمی قوتابی و ئامرازەکانی چاودێری مامۆستا بەیەکەوە دەبەستێتەوە؛ لەوانە پوختەی وانەی دووزمانە، ڤیدیۆی ڕوونکردنەوە، سیمیولەیشنی فیزیا، تاقیکردنەوەی خێرا، بانکی پرسیاری وزارەتی و ستۆدیۆی زیرەکی دەستکرد.',
+            'projects.p1Meta': 'ناوەندی قوتابی · پۆرتاڵی مامۆستا · Science AI Studio',
+            'projects.p2Kicker': 'EdTech و AI · دامەزرێنەر و بەڕێوەبەری پڕۆژە',
+            'projects.p2Title': 'Renma AI (ڕێنما)',
+            'projects.p2Desc': 'دەستپێشخەرییەکی تەکنەلۆژییە بۆ بەکارهێنانی ئامرازەکانی زیرەکی دەستکرد لە ئاسانکردنی کارەکانی فێرکردن، دروستکردنی ناوەڕۆک و چارەسەرکردنی کێشەکان بە شێوەیەکی زیرەکانە بۆ مامۆستایان و قوتابیان.',
+            'projects.p2Meta': 'ڕێڕەوی کاری AI · ئامرازی مامۆستایان',
+            'projects.p3Kicker': 'میدیا و ناوەڕۆک · بەڕێوەبەر و دروستکەری ناوەڕۆک',
+            'projects.p3Title': 'پلاتفۆرمی زانستی زانخوازی (Curiosity)',
+            'projects.p3Desc': 'پلاتفۆرمێکی میدیایی زانستی دووزمانەیە کە چەمکەکانی فیزیا و زانستی گشتی بە شێوازێکی ڕوون و سەرنجڕاکێش پێشکەش دەکات.',
+            'projects.p3Meta': 'میدیای زانستی دووزمانە',
+            'projects.p4Kicker': 'وێب، ئەپ و میدیا · پڕۆژەی سەربەخۆ و ئاژانس',
+            'projects.p4Title': 'وێبسایت، ئامرازی کارلێککار، ناوەڕۆکی دیجیتاڵی و کەمپەینی ڕیکلام',
+            'projects.p4Desc': 'دروستکردنی وێبسایت، ئەپلیکەیشن و ئامرازی دیجیتاڵی لەگەڵ بەرهەمهێنانی ڤیدیۆی دووزمانە (کوردی/ئینگلیزی)، مۆشن گرافیک، دیزاینی براند، وەرگێڕانی ڤیدیۆ و بەڕێوەبردنی کەمپەینی ڕیکلامی ئیکۆمێرس.',
+            'projects.p4Meta': 'وێب · مۆشن · وەرگێڕان · ڕیکلام',
+            'certs.kicker': '٠٣. بڕوانامە و سوپاس و پێزانینە فەرمییەکان',
+            'certs.heading': 'هەڵسەنگاندنی قوتابخانەکان، خەڵات و نووسراوەکانی ڕێزلێنان',
+            'certs.sub': 'کلیک لەسەر هەر بڕوانامەیەک بکە بۆ بینینی بە قەبارەی تەواو، یان سکانێکی نوێ بخەرە شوێنی.',
+            'certs.replaceBtn': 'گۆڕینی وێنە',
+            'certs.c1Meta': 'ساڵی خوێندنی ٢٠٢٦–٢٠٢٧ · بەڕێوەبەر مینا دارا صادق',
+            'certs.c1Title': 'باخچە و قوتابخانەی ماجستی — بڕوانامەی ڕێزلێنان',
+            'certs.c1Desc': 'بەخشراوە لە پای دڵسۆزی و هەوڵ و ماندووبوون لە پێشخستنی پڕۆسەی پەروەردە و فێرکردنی زانست لە ساڵی خوێندنی ٢٠٢٦–٢٠٢٧، بە واژۆی بەڕێوەبەر مینا دارا صادق.',
+            'certs.c2Meta': '٢٠٢٥–٢٠٢٦ · نمرە: ٩٠ ("نایاب") · ٢٥ بەشە وانە · پۆلی ٥–٩',
+            'certs.c2Title': 'قوتابخانەی نۆڤای ناحکومی — پاشڕای مامۆستا لە وەرزی یەکەم',
+            'certs.c2Desc': 'هەڵسەنگاندنی فەرمی وەک مامۆستای پسپۆڕی فیزیا بۆ پۆلەکانی ٥ تا ٩ بە ٢٥ بەشە وانە لە هەفتەیەکدا و نمرەی ٩٠ ("نایاب") لە پای ڕوونکردنەوەی سادە و هاندانی قوتابیان.',
+            'certs.c3Meta': '١ی حوزەیرانی ٢٠٢٦ · بەڕێوەبەر چیمەن عدنان عادل',
+            'certs.c3Title': 'قوتابخانەی نۆڤای ناحکومی — بڕوانامەی سەرکەوتن و دەستخۆشی',
+            'certs.c3Desc': 'پێشکەشکراوە لە ڕۆژی ئەنجامەکان (١ی حوزەیرانی ٢٠٢٦) بە واژۆی بەڕێوەبەر چیمەن عدنان عادل لە پای دڵسۆزی و بەشداری دیار لە ساڵی خوێندنی ٢٠٢٥–٢٠٢٦.',
+            'certs.c4Meta': '٢٧ی کانوونی دووەمی ٢٠٢٥ · بەڕێوەبەر سروه صالح محمد',
+            'certs.c4Title': 'قوتابخانەی نیرۆژی ناحکومی — سوپاس و پێزانین',
+            'certs.c4Desc': 'نووسراوی فەرمی سوپاس و پێزانین لە پای وانەوتنەوەی فیزیا و بیرکاری و بەشداری کارا لە لیژنە و بەرنامەکانی قوتابخانە بە واژۆی بەڕێوەبەر سروه صالح محمد.',
+            'exp.kicker': '٠٤. ئەزموونی کار و ڕێزلێنان',
+            'exp.heading': 'مێژووی وانەوتنەوە و بەرهەمهێنانی دیجیتاڵی',
+            'exp.filterAll': 'هەموو کارەکان',
+            'exp.filterTeaching': 'وانەوتنەوە و پەروەردە',
+            'exp.filterDigital': 'وێب، میدیا و ڕیکلام',
+            'exp.r1Title': 'مامۆستای زانست',
+            'exp.r1Org': 'قوتابخانەی ماجستی ناحکومی',
+            'exp.r1Desc': 'وانەوتنەوەی زانست بە پڕۆگرامی ئینگلیزی بە پاڵپشتی سیمیولەیشنی کارلێککار و نمایشی بینراو؛ خاوەنی بڕوانامەی ڕێزلێنان بۆ ساڵی خوێندنی ٢٠٢٦–٢٠٢٧.',
+            'exp.r2Date': '٢٠٢٥ – تا حوزەیرانی ٢٠٢٦',
+            'exp.r2Title': 'مامۆستای زانست',
+            'exp.r2Org': 'قوتابخانەی نۆڤای ناحکومی (پڕۆگرامی ئینگلیزی)',
+            'exp.r2Desc': 'وانەوتنەوەی زانست بۆ سەرەتایی و ناوەندی (پۆلی ٥–٩ بە ٢٥ بەشە وانە/هەفتە)، بەدەستهێنانی نمرەی ٩٠ ("نایاب") لە هەڵسەنگاندنی وەرزی یەکەم و بڕوانامەی سەرکەوتن (١ی حوزەیرانی ٢٠٢٦).',
+            'exp.r3Title': 'مامۆستای فیزیا و بیرکاری',
+            'exp.r3Org': 'قوتابخانەی نیرۆژی ناحکومی (پڕۆگرامی ئینگلیزی)',
+            'exp.r3Desc': 'وانەوتنەوەی فیزیا و بیرکاری بۆ قوتابیانی بنەڕەتی و ئامادەیی و بەشداری کارا لە لیژنەکانی قوتابخانە؛ وەرگرتنی سوپاس و پێزانین (٢٧ی کانوونی دووەمی ٢٠٢٥).',
+            'exp.r4Date': 'وانەی تایبەت',
+            'exp.r4Title': 'مامۆستای وانەی تایبەت (Home Teacher)',
+            'exp.r4Org': 'وانەی تایبەتی زانست و ئینگلیزی',
+            'exp.r4Desc': 'وانەوتنەوەی تایبەت لە بابەتەکانی زانست و زمانی ئینگلیزی بۆ بەهێزکردنی تێگەیشتنی قوتابیان و ئامادەکاری بۆ تاقیکردنەوەکان.',
+            'exp.r5Date': 'فریلانس · میدیا · بازرگانی',
+            'exp.r5Title': 'دروستکەری وێب و ئەپ، دروستکەری ناوەڕۆک، بەڕێوەبەری سۆشیاڵ میدیا، وەرگێڕ و بەڕێوەبەری ڕیکلام',
+            'exp.r5Desc': 'دروستکردنی وێبسایت و ئەپ، بەرهەمهێنانی ناوەڕۆکی دووزمانە، گرافیک و مۆشن گرافیک، وەرگێڕانی ڤیدیۆ و بەڕێوەبردنی کەمپەینی ڕیکلامی سۆشیاڵ میدیا و ئیکۆمێرس.',
+            'skills.kicker': '٠٥. لێهاتوویی و زمانەکان',
+            'skills.heading': 'توانا سەرەکییەکان لە پەروەردە، نەرمەکاڵا و میدیادا',
+            'skills.c1Title': 'پەروەردە و زانست',
+            'skills.c1Sub': 'شێوازی وانەوتنەوە و زانستی دووزمانە',
+            'skills.c1i1': 'وانەوتنەوەی زانست و فیزیا بە پڕۆگرامی ئینگلیزی',
+            'skills.c1i2': 'سیمیولەیشنی کارلێککار و دیزاینی هەڵسەنگاندن',
+            'skills.c1i3': 'وەرگێڕانی زانستی دووزمانە (کوردی / ئینگلیزی)',
+            'skills.c1i4': 'بەڕێوەبردنی پۆل و بەشداریکردنی قوتابیان',
+            'skills.c2Title': 'وێب، ئەپ، دیجیتاڵ، میدیا و AI',
+            'skills.c2Sub': 'گەشەپێدان، دیزاین و گەشەی دیجیتاڵی',
+            'skills.c2i1': 'دروستکردنی وێبسایت و ئەپلیکەیشن',
+            'skills.c2i2': 'HTML و نەخشەسازی سیستەمی UI/UX',
+            'skills.c2i3': 'دروستکردنی ناوەڕۆک و گرافیک دیزاین',
+            'skills.c2i4': 'مۆشن گرافیک و مۆنتاژی ڤیدیۆ',
+            'skills.c2i5': 'ئامرازەکانی AI و بەرهەمهێنانی دەنگ و میوزیک بە AI',
+            'skills.c2i6': 'بەڕێوەبردنی سۆشیاڵ میدیا و ڕیکلامی دیجیتاڵی',
+            'skills.c2i7': 'Microsoft Office، ئامرازی بەڕێوەبردنی پڕۆژە و CV Maker',
+            'skills.c3Title': 'زمانەکان',
+            'skills.c3Sub': 'ئاستی زمانزانی و وەرگێڕان',
+            'skills.langKu': 'کوردی',
+            'skills.langKuLevel': 'زمانی دایک · C2',
+            'skills.langEn': 'ئینگلیزی',
+            'skills.langEnLevel': 'سەرووی ناوەند · B1–B2',
+            'skills.langAr': 'عەرەبی',
+            'skills.langArLevel': 'سەرەتایی · A1',
+            'contact.kicker': '٠٦. پەیوەندی و لینکە ڕاستەوخۆکان',
+            'contact.heading': 'پەیوەندیم پێوە بکە بۆ وانەوتنەوە، سیستەمی فێرکاری و پڕۆژەی دیجیتاڵی',
+            'contact.sub': 'ڕاستەوخۆ لە ڕێگەی ئیمەیڵ، تەلەفۆن یان فۆڕمی خوارەوە پەیوەندیم پێوە بکە.',
+            'contact.emailLabel': 'ئیمەیڵی تایبەت',
+            'contact.phoneLabel': 'تەلەفۆن / واتساپ',
+            'contact.platformEmailLabel': 'ئیمەیڵی پلاتفۆرم (Curiosity / Zanxwazi)',
+            'contact.copy': 'کۆپی',
+            'contact.copied': 'کۆپی کرا',
+            'contact.ytBtn': 'یوتیوب · Curiosity',
+            'form.title': 'ناردنی نامەی ڕاستەوخۆ',
+            'form.sub': 'زانیارییەکانی خوارەوە پڕبکەرەوە بۆ ئامادەکردنی نامە بۆ kasrawanmohammed@gmail.com.',
+            'form.nameLabel': 'ناوی تەواو',
+            'form.namePlaceholder': 'ناوت یان ناوی دامەزراوە',
+            'form.emailLabel': 'ئیمەیڵ',
+            'form.topicLabel': 'جۆری داواکاری',
+            'form.opt1': 'ئەرکی مامۆستایەتی زانست و فیزیا لە قوتابخانە',
+            'form.opt2': 'پڕۆژەی EdTech، وێبسایت یان ئەپلیکەیشن',
+            'form.opt3': 'ناوەڕۆکی زانستی دووزمانە، مۆشن گرافیک یان ڕیکلام',
+            'form.opt4': 'هاوکاری گشتی',
+            'form.msgLabel': 'نامە',
+            'form.msgPlaceholder': 'وردەکاری قوتابخانە، کاتی پڕۆژە یان پێشنیارەکەت بنووسە...',
+            'form.submit': 'ئامادەکردن و ناردنی نامە',
+            'form.mailto': 'یان کردنەوەی ئەپی ئیمەیڵ ڕاستەوخۆ',
+            'form.errEmpty': 'تکایە ناو، ئیمەیڵ و نامەکەت پڕبکەرەوە پێش ناردن.',
+            'form.errEmail': 'تکایە ئیمەیڵێکی دروست بنووسە.',
+            'form.success': 'نامەکە ئامادەکرا. بەرنامەی ئیمەیڵ دەکرێتەوە بۆ ناردن بۆ kasrawanmohammed@gmail.com.',
+            'footer.copy': '© ٢٠٢٦ کەسرەوان محمد اسکندەر · شاری لاوان، هەولێر، هەرێمی کوردستان',
+          },
+
+          ar: {
+            dir: 'rtl',
+            langAttr: 'ar',
+            'brand.name': 'كسروان محمد اسكندر',
+            'nav.about': 'نبذة عني',
+            'nav.projects': 'المشاريع',
+            'nav.certificates': 'الشهادات',
+            'nav.experience': 'الخبرات',
+            'nav.skills': 'المهارات',
+            'nav.contact': 'تواصل',
+            'nav.cta': 'تواصل معي',
+            'hero.kicker': 'مدينة لاوان (كسنزان)، أربيل، إقليم كردستان · بكالوريوس في الفيزياء العامة',
+            'hero.name': 'كسروان محمد اسكندر',
+            'hero.roles': 'مدرس علوم وفيزياء · مطوّر مواقع وتطبيقات · صانع محتوى رقمي ومصمم · مبتكر في تكنولوجيا التعليم والذكاء الاصطناعي',
+            'hero.bio': 'أجمع بين تدريس العلوم ثنائي اللغة (الكردية والإنجليزية) وتطوير المواقع والتطبيقات، والتصميم الرقمي الحديث، والإنتاج الإعلامي، والذكاء الاصطناعي لتبسيط المفاهيم العلمية المعقدة وبناء أنظمة تعليمية عملية.',
+            'hero.ctaPrimary': 'استكشف المشاريع',
+            'hero.ctaCerts': 'الشهادات والتكريمات',
+            'hero.ctaYoutube': 'قناة Curiosity على يوتيوب',
+            'media.heroTag': 'مدرس · مطور ويب وتطبيقات · أربيل',
+            'media.heroPortraitTitle': 'كسروان محمد اسكندر — صورة شخصية',
+            'media.heroPortraitCaption': 'متخصص في العلوم والفيزياء — اضغط لتكبير الصورة',
+            'kpi.degreeTitle': 'بكالوريوس في الفيزياء العامة',
+            'kpi.degreeSub': 'جامعة صلاح الدين · كلية العلوم',
+            'kpi.evalTitle': 'تقييم المدرس ("ممتاز")',
+            'kpi.evalSub': 'مدرسة نوفا الأهلية · ٢٠٢٥–٢٠٢٦',
+            'kpi.loadTitle': '٢٥ حصة أسبوعياً (الصفوف ٥–٩)',
+            'kpi.loadSub': 'المنهج الإنجليزي · ماجستي، نوفا ونيروز',
+            'kpi.langTitle': 'تقديم متعدد اللغات',
+            'kpi.langSub': 'تدريس العلوم، التطبيقات والإعلام',
+            'about.kicker': '٠١. نبذة والمؤهل الأكاديمي',
+            'about.heading': 'ربط التعليم العلمي ثنائي اللغة بهندسة الويب والتصميم والذكاء الاصطناعي',
+            'about.p1': 'مدرس علوم وفيزياء، ومطوّر مواقع وتطبيقات، ومصمم محتوى رقمي ومبتكر تقني مقيم في أربيل، حاصل على شهادة البكالوريوس في الفيزياء العامة من جامعة صلاح الدين – كلية العلوم (٢٠٢٢).',
+            'about.p2': 'أعمل على دمج تدريس العلوم باللغتين الكردية والإنجليزية مع البرمجيات التفاعلية والتصميم البصري الحديث وأدوات الذكاء الاصطناعي لتبسيط الفيزياء وتطوير أنظمة تعليمية فعّالة.',
+            'about.locLabel': 'الموقع',
+            'about.locVal': 'مدينة لاوان (كسنزان)، أربيل، العراق',
+            'about.phoneLabel': 'الهاتف المباشر',
+            'about.emailLabel': 'البريد الإلكتروني',
+            'edu.kicker': 'التعليم والدورات التدريبية',
+            'edu.heading': 'الشهادات والدورات',
+            'edu.bscTitle': 'بكالوريوس في الفيزياء العامة',
+            'edu.bscOrg': 'جامعة صلاح الدين — كلية العلوم، أربيل',
+            'edu.engTitle': 'تدريب اللغة الإنجليزية',
+            'edu.engTag': 'الطلاقة واللكنة',
+            'edu.engDesc': 'نظام AJ Hoge (Effortless English) ودورة محمد مهدي (اللكنة الأمريكية)',
+            'edu.teachTitle': 'دورة تدريب المعلمين',
+            'edu.teachTag': 'طرق التدريس',
+            'edu.teachDesc': 'إدارة الصف واستراتيجيات تحفيز ومشاركة الطلاب.',
+            'showcase.heading': 'التدريس الصفي والخطابة وتخطيط المناهج',
+            'showcase.hint': 'اضغط على أي صورة للعرض بملء الشاشة',
+            'showcase.classroomTitle': 'التدريس عبر السبورة الذكية في مدرسة ماجستي',
+            'showcase.classroomDesc': 'شرح مفاهيم الشغل والقدرة في الفيزياء (W = F × d, P = W / t) باستخدام السبورة التفاعلية.',
+            'showcase.podiumTitle': 'العروض الأكاديمية والقيادة',
+            'showcase.podiumDesc': 'تقديم الندوات العلمية، التوجيه الطلابي، وورش عمل تكنولوجيا التعليم.',
+            'showcase.planningTitle': 'تخطيط المناهج وهندسة الأنظمة',
+            'showcase.planningDesc': 'تصميم هياكل الدروس ثنائية اللغة والأدوات الرقمية وأنظمة التقييم للمدارس والعملاء.',
+            'projects.kicker': '٠٢. أبرز المشاريع والمبادرات',
+            'projects.heading': 'التطبيقات التعليمية، أنظمة الذكاء الاصطناعي والإعلام العلمي',
+            'projects.filterAll': 'الكل',
+            'projects.filterWeb': 'الويب والتطبيقات',
+            'projects.filterEdtech': 'التعليم والذكاء الاصطناعي',
+            'projects.filterMedia': 'الإعلام والمحتوى',
+            'projects.viewShot': 'واجهة الترحيب',
+            'projects.viewShot2': 'القائمة واستوديو AI',
+            'projects.attachLogo': 'إرفاق شعار',
+            'projects.detailsBtn': 'تفاصيل المشروع',
+            'projects.p1LogoTitle': 'شعار Grade 9 Hub',
+            'projects.p1LogoCaption': 'الشعار الرسمي لمنصة Grade 9 Hub.',
+            'projects.p1Screen1Title': 'Grade 9 Hub — واجهة الترحيب وتسجيل الدخول',
+            'projects.p1Screen1Caption': 'المنصة العلمية الرسمية لطلبة الصف التاسع — تجربة ويب وموبايل متكاملة.',
+            'projects.p1Screen2Title': 'Grade 9 Hub — قائمة التنقل واستوديو الذكاء الاصطناعي',
+            'projects.p1Screen2Caption': 'الرئيسية، مجتمع الطلبة، المسابقات، الاختيارات، الكتب، اسأل معلمك، Science AI Studio.',
+            'projects.p1Kicker': 'نظام ويب وتطبيق · بوابة الطالب والمعلم',
+            'projects.p1Title': 'Grade 9 Hub (نظام التعليم ومراقبة المعلم)',
+            'projects.p1Desc': 'بناء وهيكلة وتصميم نظام تعليمي متكامل (ويب وموبايل) يجمع بين مركز الطالب وأدوات متابعة المعلم؛ يتضمن ملخصات ثنائية اللغة، فيديوهات توضيحية، محاكاة فيزيائية تفاعلية، اختبارات فورية، بنك أسئلة وزارية، Science AI Studio، ولوحات المتصدرين.',
+            'projects.p1Meta': 'مركز الطالب · بوابة المعلم · Science AI Studio',
+            'projects.p2Kicker': 'تكنولوجيا التعليم والذكاء الاصطناعي · المؤسس ومدير المشروع',
+            'projects.p2Title': 'Renma AI (ڕێنما)',
+            'projects.p2Desc': 'مبادرة تقنية توظف أدوات الذكاء الاصطناعي لتبسيط سير العمل التعليمي، صناعة المحتوى، وحل المشكلات الذكي للمعلمين والمتعلمين.',
+            'projects.p2Meta': 'سير عمل الذكاء الاصطناعي · أدوات المعلمين',
+            'projects.p3Kicker': 'الإعلام والمحتوى · المدير وصانع المحتوى',
+            'projects.p3Title': 'منصة زانخوازي (Curiosity) العلمية',
+            'projects.p3Desc': 'منصة إعلامية علمية تعليمية ثنائية اللغة تقدم مفاهيم الفيزياء والعلوم العامة بأسلوب واضح وجذاب للطلبة والمهتمين بالعلوم.',
+            'projects.p3Meta': 'إعلام علمي ثنائي اللغة',
+            'projects.p4Kicker': 'الويب والتطبيقات والإعلام · عمل حر ووكالات',
+            'projects.p4Title': 'مواقع، أدوات تفاعلية، محتوى رقمي وحملات إعلانية',
+            'projects.p4Desc': 'تطوير مواقع وتطبيقات وأدوات تعليمية ورقمية تفاعلية، إلى جانب إنتاج الفيديو ثنائي اللغة (كردي/إنجليزي)، الموشن جرافيك، الهوية البصرية، ترجمة وتوطين الفيديو، وإدارة الحملات الإعلانية والتجارة الإلكترونية.',
+            'projects.p4Meta': 'ويب · موشن جرافيك · ترجمة · إعلانات',
+            'certs.kicker': '٠٣. الشهادات وكتب الشكر الرسمية',
+            'certs.heading': 'تقييمات المدارس المعتمدة، الجوائز وكتب التقدير',
+            'certs.sub': 'اضغط على أي شهادة أو تقييم لفتحه بملء الشاشة، أو قم بإرفاق نسخة محدّثة مباشرة في المتصفح.',
+            'certs.replaceBtn': 'استبدال الصورة',
+            'certs.c1Meta': 'العام الدراسي ٢٠٢٦–٢٠٢٧ · المديرة مينا دارا صادق',
+            'certs.c1Title': 'مدرسة وروضة ماجستي — شهادة تقدير',
+            'certs.c1Desc': 'مُنحت تقديراً للإخلاص والجهود المبذولة في تطوير العملية التربوية وتعليم العلوم للعام الدراسي ٢٠٢٦–٢٠٢٧، بتوقيع المديرة مينا دارا صادق.',
+            'certs.c2Meta': '٢٠٢٥–٢٠٢٦ · الدرجة: ٩٠ ("ممتاز") · ٢٥ حصة أسبوعياً · الصفوف ٥–٩',
+            'certs.c2Title': 'مدرسة نوفا الأهلية — تقييم المعلم للفصل الدراسي الأول',
+            'certs.c2Desc': 'تقييم رسمي كمتخصص في الفيزياء لتدريس الصفوف ٥–٩ بمعدل ٢٥ حصة أسبوعياً وبدرجة ٩٠ ("ممتاز")، إشادةً بتبسيط المفاهيم المعقدة وتحفيز الطلبة.',
+            'certs.c3Meta': '١ يونيو ٢٠٢٦ · المديرة جيمن عدنان عادل',
+            'certs.c3Title': 'مدرسة نوفا الأهلية — شهادة إنجاز وتقدير',
+            'certs.c3Desc': 'قُدّمت في يوم النتائج (١ يونيو ٢٠٢٦) بتوقيع المديرة جيمن عدنان عادل تقديراً للجهود القيّمة والإسهام المتميز خلال العام الدراسي ٢٠٢٥–٢٠٢٦.',
+            'certs.c4Meta': '٢٧ يناير ٢٠٢٥ · المديرة سروه صالح محمد',
+            'certs.c4Title': 'مدرسة نيروز الأهلية — كتاب شكر وتقدير',
+            'certs.c4Desc': 'كتاب شكر وتقدير رسمي للتميز في تدريس الفيزياء والرياضيات والمشاركة الفاعلة في اللجان والبرامج المدرسية، بتوقيع المديرة سروه صالح محمد.',
+            'exp.kicker': '٠٤. الخبرة المهنية والتقدير',
+            'exp.heading': 'السجل التدريسي والإنتاج الرقمي',
+            'exp.filterAll': 'جميع الأدوار',
+            'exp.filterTeaching': 'التدريس والتعليم',
+            'exp.filterDigital': 'الويب والإعلام والإعلانات',
+            'exp.r1Title': 'مدرس علوم',
+            'exp.r1Org': 'مدرسة ماجستي الأهلية',
+            'exp.r1Desc': 'تدريس العلوم بالمنهج الإنجليزي مدعوماً بالمحاكاة التفاعلية والعروض البصرية؛ حاصل على شهادة تقدير للعام الدراسي ٢٠٢٦–٢٠٢٧.',
+            'exp.r2Date': '٢٠٢٥ – حتى يونيو ٢٠٢٦',
+            'exp.r2Title': 'مدرس علوم',
+            'exp.r2Org': 'مدرسة نوفا الأهلية (المنهج الإنجليزي)',
+            'exp.r2Desc': 'تدريس العلوم للمرحلتين الابتدائية والمتوسطة (الصفوف ٥–٩ بواقع ٢٥ حصة أسبوعياً)، وحصول على درجة ٩٠ ("ممتاز") في تقييم الفصل الأول وشهادة إنجاز (١ يونيو ٢٠٢٦).',
+            'exp.r3Title': 'مدرس فيزياء ورياضيات',
+            'exp.r3Org': 'مدرسة نيروز الأهلية (المنهج الإنجليزي)',
+            'exp.r3Desc': 'تدريس الفيزياء والرياضيات للمرحلتين الابتدائية والثانوية والمشاركة الفاعلة في لجان المدرسة؛ حاصل على كتاب شكر وتقدير (٢٧ يناير ٢٠٢٥).',
+            'exp.r4Date': 'تدريس خاص',
+            'exp.r4Title': 'مدرس خصوصي (Home Teacher)',
+            'exp.r4Org': 'دروس خصوصية في العلوم واللغة الإنجليزية',
+            'exp.r4Desc': 'تقديم دروس خصوصية في العلوم واللغة الإنجليزية لتعزيز الفهم العلمي والاستعداد للامتحانات والطلاقة ثنائية اللغة.',
+            'exp.r5Date': 'عمل حر · إعلام · تجزئة',
+            'exp.r5Title': 'مطوّر مواقع وتطبيقات، صانع محتوى، مدير تواصل اجتماعي، مترجم ومدير إعلانات',
+            'exp.r5Desc': 'بناء المواقع والتطبيقات، إنتاج المحتوى ثنائي اللغة، التصميم الجرافيكي، الموشن جرافيك، ترجمة وتوطين الفيديو، وإدارة حملات الإعلانات والتجارة الإلكترونية.',
+            'skills.kicker': '٠٥. المهارات واللغات',
+            'skills.heading': 'الكفاءات الأساسية في التعليم والبرمجة والإعلام',
+            'skills.c1Title': 'التعليم والعلوم',
+            'skills.c1Sub': 'التدريس التفاعلي والترجمة العلمية',
+            'skills.c1i1': 'تدريس العلوم والفيزياء بالمنهج الإنجليزي',
+            'skills.c1i2': 'المحاكاة التفاعلية وتصميم الاختبارات',
+            'skills.c1i3': 'الترجمة العلمية ثنائية اللغة (الكردية / الإنجليزية)',
+            'skills.c1i4': 'إدارة الصف وإشراك الطلبة',
+            'skills.c2Title': 'الويب، التطبيقات، الإعلام والذكاء الاصطناعي',
+            'skills.c2Sub': 'التطوير، التصميم والنمو الرقمي',
+            'skills.c2i1': 'بناء المواقع الإلكترونية والتطبيقات',
+            'skills.c2i2': 'HTML وتخطيط أنظمة UI/UX',
+            'skills.c2i3': 'صناعة المحتوى والتصميم الجرافيكي',
+            'skills.c2i4': 'الموشن جرافيك ومونتاج الفيديو',
+            'skills.c2i5': 'أدوات AI وتوليد الصوت والموسيقى بالذكاء الاصطناعي',
+            'skills.c2i6': 'إدارة التواصل الاجتماعي والإعلانات الرقمية',
+            'skills.c2i7': 'Microsoft Office، أدوات إدارة المشاريع و CV Maker',
+            'skills.c3Title': 'اللغات',
+            'skills.c3Sub': 'إتقان اللغات والتوطين',
+            'skills.langKu': 'الكردية',
+            'skills.langKuLevel': 'اللغة الأم · C2',
+            'skills.langEn': 'الإنجليزية',
+            'skills.langEnLevel': 'فوق المتوسط · B1–B2',
+            'skills.langAr': 'العربية',
+            'skills.langArLevel': 'مبتدئ · A1',
+            'contact.kicker': '٠٦. التواصل والروابط المباشرة',
+            'contact.heading': 'تواصل للفرص التدريسية، الأنظمة التعليمية والمشاريع الرقمية',
+            'contact.sub': 'تواصل مباشرة عبر البريد الإلكتروني أو الهاتف أو نموذج المراسلة أدناه.',
+            'contact.emailLabel': 'البريد الإلكتروني الشخصي',
+            'contact.phoneLabel': 'الهاتف / واتساب',
+            'contact.platformEmailLabel': 'بريد المنصة (Curiosity / Zanxwazi)',
+            'contact.copy': 'نسخ',
+            'contact.copied': 'تم النسخ',
+            'contact.ytBtn': 'يوتيوب · Curiosity',
+            'form.title': 'إرسال رسالة مباشرة',
+            'form.sub': 'أكمل الحقول أدناه لإعداد رسالة إلى kasrawanmohammed@gmail.com.',
+            'form.nameLabel': 'الاسم الكامل',
+            'form.namePlaceholder': 'اسمك أو اسم المؤسسة',
+            'form.emailLabel': 'البريد الإلكتروني',
+            'form.topicLabel': 'نوع الاستفسار',
+            'form.opt1': 'وظيفة تدريس علوم أو فيزياء في مدرسة',
+            'form.opt2': 'تطوير منصة تعليمية، موقع أو تطبيق',
+            'form.opt3': 'محتوى علمي ثنائي اللغة، موشن جرافيك أو إعلانات',
+            'form.opt4': 'تعاون عام',
+            'form.msgLabel': 'الرسالة',
+            'form.msgPlaceholder': 'شاركنا تفاصيل المدرسة أو المشروع أو جدول العمل...',
+            'form.submit': 'إعداد وإرسال الرسالة',
+            'form.mailto': 'أو افتح تطبيق البريد مباشرة',
+            'form.errEmpty': 'يرجى تعبئة الاسم والبريد الإلكتروني والرسالة قبل الإرسال.',
+            'form.errEmail': 'يرجى إدخال بريد إلكتروني صحيح.',
+            'form.success': 'تم تجهيز الرسالة. يتم الآن فتح تطبيق البريد للإرسال إلى kasrawanmohammed@gmail.com.',
+            'footer.copy': '© ٢٠٢٦ كسروان محمد اسكندر · مدينة لاوان، أربيل، إقليم كردستان',
+          },
+        };
+
+        var currentLang = 'en';
+
+        // 1. Language Switcher (EN | KU | AR) + RTL/LTR Handling
+        function applyLanguage(lang) {
+          var dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+          currentLang = lang;
+
+          document.documentElement.setAttribute('dir', dict.dir);
+          document.documentElement.setAttribute('lang', dict.langAttr);
+
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            if (dict[key]) {
+              el.textContent = dict[key];
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n-placeholder');
+            if (dict[key]) {
+              el.setAttribute('placeholder', dict[key]);
+            }
+          });
+
+          document.querySelectorAll('.lang-btn').forEach(function (btn) {
+            var active = btn.getAttribute('data-lang') === lang;
+            btn.classList.toggle('bg-blue-600', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('text-slate-600', !active);
+            btn.classList.toggle('dark:text-slate-400', !active);
+          });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyLanguage(btn.getAttribute('data-lang'));
+          });
+        });
+
+        // 2. Dark / Light Theme Toggle
+        var themeBtn = document.getElementById('theme-toggle-btn');
+        var iconSun = document.getElementById('icon-sun');
+        var iconMoon = document.getElementById('icon-moon');
+
+        function syncThemeIcons() {
+          var isDark = document.documentElement.classList.contains('dark');
+          if (iconSun && iconMoon) {
+            iconSun.classList.toggle('hidden', !isDark);
+            iconMoon.classList.toggle('hidden', isDark);
+          }
+          if (themeBtn) {
+            themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          }
+        }
+
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            document.documentElement.classList.toggle('dark');
+            syncThemeIcons();
+          });
+        }
+        syncThemeIcons();
+
+        // 3. Mobile Navigation Drawer
+        var mobileBtn = document.getElementById('mobile-menu-btn');
+        var mobileMenu = document.getElementById('mobile-menu');
+        var iconOpen = document.getElementById('menu-icon-open');
+        var iconClose = document.getElementById('menu-icon-close');
+
+        function setMobileMenu(open) {
+          if (!mobileMenu || !mobileBtn) return;
+          mobileMenu.classList.toggle('hidden', !open);
+          mobileBtn.setAttribute('aria-expanded', String(open));
+          if (iconOpen && iconClose) {
+            iconOpen.classList.toggle('hidden', open);
+            iconClose.classList.toggle('hidden', !open);
+          }
+        }
+
+        if (mobileBtn) {
+          mobileBtn.addEventListener('click', function () {
+            setMobileMenu(mobileBtn.getAttribute('aria-expanded') !== 'true');
+          });
+        }
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenu(false);
+          });
+        });
+
+        // 4. Project & Experience Filters
+        document.querySelectorAll('.project-filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-project-filter');
+            document.querySelectorAll('.project-filter-btn').forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle('bg-blue-600', active);
+              b.classList.toggle('text-white', active);
+              b.classList.toggle('text-slate-600', !active);
+              b.classList.toggle('dark:text-slate-400', !active);
+            });
+            document.querySelectorAll('.project-card').forEach(function (card) {
+              var cats = (card.getAttribute('data-categories') || '').split(' ');
+              card.classList.toggle('is-hidden', target !== 'all' && cats.indexOf(target) === -1);
+            });
+          });
+        });
+
+        document.querySelectorAll('.exp-filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-exp-filter');
+            document.querySelectorAll('.exp-filter-btn').forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle('bg-blue-600', active);
+              b.classList.toggle('text-white', active);
+              b.classList.toggle('text-slate-600', !active);
+              b.classList.toggle('dark:text-slate-400', !active);
+            });
+            document.querySelectorAll('.exp-item').forEach(function (item) {
+              item.classList.toggle('is-hidden', target !== 'all' && item.getAttribute('data-exp-group') !== target);
+            });
+          });
+        });
+
+        // 5. Image & Certificate Lightbox Viewer
+        var lightbox = document.getElementById('lightbox-modal');
+        var lightboxImg = document.getElementById('lightbox-img');
+        var lightboxTitle = document.getElementById('lightbox-title');
+        var lightboxCaption = document.getElementById('lightbox-caption');
+        var lightboxClose = document.getElementById('lightbox-close-btn');
+
+        function openLightbox(src, title, caption) {
+          if (!lightbox || !lightboxImg) return;
+          lightboxImg.src = src;
+          lightboxImg.alt = title || '';
+          lightboxTitle.textContent = title || '';
+          lightboxCaption.textContent = caption || '';
+          lightbox.classList.remove('hidden');
+          lightbox.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          if (lightboxClose) lightboxClose.focus();
+        }
+
+        function closeLightbox() {
+          if (!lightbox) return;
+          lightbox.classList.add('hidden');
+          lightbox.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-lightbox-src]').forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+            var imgEl = trigger.querySelector('img');
+            var src = (imgEl && imgEl.getAttribute('src')) || trigger.getAttribute('data-lightbox-src');
+            var titleKey = trigger.getAttribute('data-lightbox-title-key');
+            var capKey = trigger.getAttribute('data-lightbox-caption-key');
+            openLightbox(src, dict[titleKey] || '', dict[capKey] || '');
+          });
+        });
+
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightbox) {
+          lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) closeLightbox();
+          });
+        }
+
+        // 6. Client-Side Image Attachment / Scan Replacement
+        document.querySelectorAll('[data-upload-target]').forEach(function (input) {
+          input.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            var targetId = input.getAttribute('data-upload-target');
+            var targetImg = targetId ? document.getElementById(targetId) : null;
+            if (file && targetImg) {
+              var objectUrl = URL.createObjectURL(file);
+              targetImg.src = objectUrl;
+              targetImg.classList.remove('opacity-85');
+            }
+          });
+        });
+
+        // 7. Project Case Study Modal (Localized across EN / KU / AR)
+        var PROJECT_DETAILS = {
+          grade9: {
+            en: {
+              kicker: 'Web & Mobile Ecosystem · Grade 9 Hub',
+              title: 'Grade 9 Hub (Educational & Teacher Monitoring System)',
+              summary: 'Built, structured, and designed an integrated educational ecosystem featuring a bilingual Student Hub and Teacher Monitoring tools.',
+              items: [
+                ['Student Website & Mobile Experience', 'Bilingual lesson summaries, explanatory videos, interactive physics simulations, instant-feedback quizzes, and past exam question banks.'],
+                ['Modules & Navigation', 'Home, Student Community, Competition/Leaderboard, Multiple Choice, Textbooks & Study Q&A, General Questions, Ask Your Teacher, and Science AI Studio.'],
+                ['Teacher Monitoring Portal', 'Analytics dashboard tracking student participation, topic-level mastery, timed homework/tests, and progress reports.'],
+              ],
+            },
+            ku: {
+              kicker: 'سیستەمی وێب و مۆبایل · Grade 9 Hub',
+              title: 'Grade 9 Hub (سیستەمی فێرکاری و چاودێریکردنی مامۆستا)',
+              summary: 'دروستکردن و دیزاینکردنی سیستەمێکی تەواوی فێرکاری کە ناوەندی قوتابی و ئامرازەکانی چاودێری مامۆستا بەیەکەوە دەبەستێتەوە.',
+              items: [
+                ['وێبسایت و ئەپی قوتابی', 'پوختەی وانەی دووزمانە، ڤیدیۆی ڕوونکردنەوە، سیمیولەیشنی فیزیا، تاقیکردنەوەی خێرا و بانکی پرسیارەکان.'],
+                ['بەشە سەرەکییەکان', 'سەرەتا، کۆمەڵگای قوتابیان، پێشبڕکێ، هەڵبژاردن، کتێب و پرسیار، پرسیار لە مامۆستا و Science AI Studio.'],
+                ['پۆرتاڵی چاودێری مامۆستا', 'داشبۆردی شیکاری بۆ بەدواداچوونی بەشداریکردنی قوتابیان، ئاستی هەر بابەتێک و ڕاپۆرتی پێشکەوتن.'],
+              ],
+            },
+            ar: {
+              kicker: 'نظام ويب وتطبيق · Grade 9 Hub',
+              title: 'Grade 9 Hub (نظام التعليم ومراقبة المعلم)',
+              summary: 'بناء وتصميم منظومة تعليمية متكاملة تجمع بين بوابة الطالب وأدوات متابعة المعلم.',
+              items: [
+                ['تجربة الويب والموبايل للطالب', 'ملخصات دروس ثنائية اللغة، فيديوهات توضيحية، محاكاة فيزيائية، اختبارات فورية وبنك أسئلة الامتحانات.'],
+                ['الوحدات والمزايا', 'الرئيسية، مجتمع الطلبة، لوحة المتصدرين، الاختيارات، الكتب، اسأل معلمك، و Science AI Studio.'],
+                ['بوابة متابعة المعلم', 'لوحة تحليلات لمتابعة مشاركة الطلبة، الأداء حسب الموضوع، الواجبات وتقارير التقدم.'],
+              ],
+            },
+          },
+          renma: {
+            en: {
+              kicker: 'EdTech & AI · Founder & Project Manager',
+              title: 'Renma AI (ڕێنما)',
+              summary: 'Technology initiative applying AI tools to streamline educational workflows, content creation, and smart problem-solving for educators and learners.',
+              items: [
+                ['Educator Workflows', 'Automates lesson structuring and preparation tasks so teachers can focus on interactive instruction.'],
+                ['Smart Bilingual Support', 'Applies AI tools to assist Kurdish and English science content creation and problem-solving.'],
+              ],
+            },
+            ku: {
+              kicker: 'EdTech و AI · دامەزرێنەر و بەڕێوەبەری پڕۆژە',
+              title: 'Renma AI (ڕێنما)',
+              summary: 'دەستپێشخەرییەکی تەکنەلۆژییە بۆ بەکارهێنانی ئامرازەکانی AI لە ئاسانکردنی کارەکانی فێرکردن و دروستکردنی ناوەڕۆک.',
+              items: [
+                ['ڕێڕەوی کاری مامۆستا', 'کەمکردنەوەی کاتی ئامادەکاری ڕۆتینی بۆ ئەوەی مامۆستایان سەرنجیان لەسەر فێرکردنی کارلێککار بێت.'],
+                ['پاڵپشتی دووزمانە', 'بەکارهێنانی ئامرازەکانی AI بۆ ناوەڕۆکی زانستی کوردی و ئینگلیزی.'],
+              ],
+            },
+            ar: {
+              kicker: 'تكنولوجيا التعليم والذكاء الاصطناعي · المؤسس',
+              title: 'Renma AI (ڕێنما)',
+              summary: 'مبادرة تقنية توظف الذكاء الاصطناعي لتبسيط سير العمل التعليمي وصناعة المحتوى وحل المشكلات.',
+              items: [
+                ['سير عمل المعلم', 'تقليل وقت التحضير الروتيني للتركيز على التفاعل الصفي.'],
+                ['دعم ثنائي اللغة', 'توظيف أدوات الذكاء الاصطناعي في إعداد المحتوى العلمي بالكردية والإنجليزية.'],
+              ],
+            },
+          },
+          zanxwazi: {
+            en: {
+              kicker: 'Media & Content · Manager & Content Creator',
+              title: 'Zanxwazi (Curiosity) Science Platform',
+              summary: 'Bilingual educational science media platform presenting physics and general science concepts in clear, engaging formats.',
+              items: [
+                ['Science Communication', 'Transforms abstract physics and general science principles into visual, accessible explanations.'],
+                ['Official Channels', 'YouTube (@curiosity1179), Facebook (Kasrawan M. Askander), and Email (curiositykurdi@gmail.com).'],
+              ],
+            },
+            ku: {
+              kicker: 'میدیا و ناوەڕۆک · بەڕێوەبەر و دروستکەری ناوەڕۆک',
+              title: 'پلاتفۆرمی زانستی زانخوازی (Curiosity)',
+              summary: 'پلاتفۆرمێکی میدیایی زانستی دووزمانە بۆ پێشکەشکردنی چەمکەکانی فیزیا و زانست بە شێوەیەکی ڕوون و سەرنجڕاکێش.',
+              items: [
+                ['گەیاندنی زانست', 'سادەکردنەوەی بیرۆکە ئاڵۆزەکانی فیزیا و زانست بە شێوەی بینراو.'],
+                ['کەناڵە فەرمییەکان', 'YouTube (@curiosity1179)، Facebook و ئیمەیڵی curiositykurdi@gmail.com.'],
+              ],
+            },
+            ar: {
+              kicker: 'الإعلام والمحتوى · المدير وصانع المحتوى',
+              title: 'منصة زانخوازي (Curiosity) العلمية',
+              summary: 'منصة إعلامية علمية ثنائية اللغة تقدم مفاهيم الفيزياء والعلوم العامة بأسلوب بصري واضح وجذاب.',
+              items: [
+                ['التواصل العلمي', 'تحويل مفاهيم الفيزياء المعقدة إلى شروحات بصرية ميسرة.'],
+                ['القنوات الرسمية', 'يوتيوب (@curiosity1179)، فيسبوك، والبريد الإلكتروني curiositykurdi@gmail.com.'],
+              ],
+            },
+          },
+          'digital-suite': {
+            en: {
+              kicker: 'Web, Apps & Media · Full-Spectrum Delivery',
+              title: 'Websites, Interactive Tools, Digital Content & Ad Campaigns',
+              summary: 'Custom websites, applications, and interactive tools alongside bilingual video production, motion graphics, localization, and targeted advertising.',
+              items: [
+                ['Web & Interactive Systems', 'Responsive websites, HTML/UI/UX system planning, and interactive educational/digital tools.'],
+                ['Media & Localization', 'Kurdish/English video production, graphic design, motion graphics, AI audio/music generation, and video translation.'],
+                ['Advertising & Growth', 'Social media management and targeted digital/e-commerce ad campaigns.'],
+              ],
+            },
+            ku: {
+              kicker: 'وێب، ئەپ و میدیا · خزمەتگوزاری گشتگیر',
+              title: 'وێبسایت، ئامرازی کارلێککار، ناوەڕۆکی دیجیتاڵی و کەمپەینی ڕیکلام',
+              summary: 'دروستکردنی وێبسایت و ئەپ و ئامرازی دیجیتاڵی لەگەڵ بەرهەمهێنانی ڤیدیۆی دووزمانە، مۆشن گرافیک، وەرگێڕان و ڕیکلام.',
+              items: [
+                ['وێب و سیستەمە کارلێککارەکان', 'وێبسایتی گونجاو بۆ هەموو شاشەکان و نەخشەسازی UI/UX.'],
+                ['میدیا و وەرگێڕان', 'بەرهەمهێنانی ڤیدیۆی کوردی/ئینگلیزی، گرافیک، مۆشن گرافیک، دەنگ و میوزیکی AI و وەرگێڕان.'],
+                ['ڕیکلام و گەشەپێدان', 'بەڕێوەبردنی سۆشیاڵ میدیا و کەمپەینی ڕیکلامی ئیکۆمێرس.'],
+              ],
+            },
+            ar: {
+              kicker: 'الويب والتطبيقات والإعلام · تسليم متكامل',
+              title: 'مواقع، أدوات تفاعلية، محتوى رقمي وحملات إعلانية',
+              summary: 'تصميم وتطوير مواقع وتطبيقات وأدوات تفاعلية إلى جانب إنتاج الفيديو ثنائي اللغة والموشن جرافيك والترجمة والإعلانات.',
+              items: [
+                ['الويب والأنظمة التفاعلية', 'مواقع متجاوبة، تخطيط UI/UX، وأدوات تعليمية ورقمية تفاعلية.'],
+                ['الإعلام والتوطين', 'إنتاج فيديو بالكردية والإنجليزية، تصميم جرافيك، موشن جرافيك، صوتيات AI وترجمة الفيديو.'],
+                ['الإعلانات والنمو', 'إدارة التواصل الاجتماعي وحملات الإعلانات والتجارة الإلكترونية.'],
+              ],
+            },
+          },
+        };
+
+        var modal = document.getElementById('project-modal');
+        var modalClose = document.getElementById('modal-close-btn');
+        var modalKicker = document.getElementById('modal-kicker');
+        var modalTitle = document.getElementById('modal-title');
+        var modalSummary = document.getElementById('modal-summary');
+        var modalHighlights = document.getElementById('modal-highlights');
+        var modalActions = document.getElementById('modal-actions');
+
+        function closeProjectModal() {
+          if (!modal) return;
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        function openProjectModal(key) {
+          var pack = PROJECT_DETAILS[key];
+          if (!pack || !modal) return;
+          var data = pack[currentLang] || pack.en;
+          var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+
+          modalKicker.textContent = data.kicker;
+          modalTitle.textContent = data.title;
+          modalSummary.textContent = data.summary;
+
+          modalHighlights.innerHTML = '';
+          data.items.forEach(function (pair) {
+            var box = document.createElement('div');
+            box.className = 'rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/55 p-4';
+            var h = document.createElement('p');
+            h.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+            h.textContent = pair[0];
+            var p = document.createElement('p');
+            p.className = 'mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300';
+            p.textContent = pair[1];
+            box.appendChild(h);
+            box.appendChild(p);
+            modalHighlights.appendChild(box);
+          });
+
+          modalActions.innerHTML = '';
+          var contactBtn = document.createElement('a');
+          contactBtn.href = '#contact';
+          contactBtn.className = 'inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-xs sm:text-sm font-medium text-white hover:bg-blue-500 transition-colors';
+          contactBtn.textContent = dict['nav.cta'];
+          contactBtn.addEventListener('click', closeProjectModal);
+          modalActions.appendChild(contactBtn);
+
+          if (key === 'zanxwazi') {
+            var ytBtn = document.createElement('a');
+            ytBtn.href = 'https://youtube.com/@curiosity1179?si=LAnG6ADLLPMy7-m1';
+            ytBtn.target = '_blank';
+            ytBtn.rel = 'noopener noreferrer';
+            ytBtn.className = 'inline-flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-emerald-500';
+            ytBtn.textContent = dict['contact.ytBtn'];
+            modalActions.appendChild(ytBtn);
+          }
+
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          if (modalClose) modalClose.focus();
+        }
+
+        document.querySelectorAll('[data-open-project]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openProjectModal(btn.getAttribute('data-open-project'));
+          });
+        });
+
+        if (modalClose) modalClose.addEventListener('click', closeProjectModal);
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeProjectModal();
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeProjectModal();
+            closeLightbox();
+          }
+        });
+
+        // 8. Copy-to-Clipboard
+        var copyToast = document.getElementById('copy-toast');
+        var toastTimer;
+
+        function showToast(msg) {
+          if (!copyToast) return;
+          copyToast.textContent = msg;
+          copyToast.classList.remove('hidden');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            copyToast.classList.add('hidden');
+          }, 2200);
+        }
+
+        document.querySelectorAll('.copy-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-copy');
+            if (!val) return;
+            var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+            var done = function () {
+              showToast(dict['contact.copied'] + ': ' + val);
+              var label = btn.querySelector('[data-i18n="contact.copy"]') || btn;
+              label.textContent = dict['contact.copied'];
+              setTimeout(function () {
+                label.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS.en)['contact.copy'];
+              }, 1500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(val).then(done).catch(done);
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = val;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try {
+                document.execCommand('copy');
+              } catch (err) {}
+              document.body.removeChild(ta);
+              done();
+            }
+          });
+        });
+
+        // 9. Contact Form Validation & Mailto Dispatch
+        var contactForm = document.getElementById('contact-form');
+        var formFeedback = document.getElementById('form-feedback');
+
+        function setFormFeedback(isErr, text) {
+          if (!formFeedback) return;
+          formFeedback.textContent = text;
+          formFeedback.className =
+            'mt-4 rounded-lg border px-4 py-3 text-xs sm:text-sm ' +
+            (isErr
+              ? 'border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300'
+              : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300');
+        }
+
+        if (contactForm) {
+          contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+            var name = document.getElementById('sender-name').value.trim();
+            var email = document.getElementById('sender-email').value.trim();
+            var topic = document.getElementById('inquiry-type').value;
+            var message = document.getElementById('sender-message').value.trim();
+
+            if (!name || !email || !message) {
+              setFormFeedback(true, dict['form.errEmpty']);
+              return;
+            }
+            if (email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+              setFormFeedback(true, dict['form.errEmail']);
+              return;
+            }
+
+            setFormFeedback(false, dict['form.success']);
+            var subject = encodeURIComponent('[Portfolio] ' + topic + ' — ' + name);
+            var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\n' + message);
+            window.location.href = 'mailto:kasrawanmohammed@gmail.com?subject=' + subject + '&body=' + body;
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
