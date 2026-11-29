@@ -45,24 +45,22 @@
     <style>
       :root {
         color-scheme: light;
-        --canvas-bg: #f8fafc;
-        --canvas-radial-1: rgba(37, 99, 235, 0.08);
-        --canvas-radial-2: rgba(5, 150, 105, 0.06);
-        --glass-bg: rgba(255, 255, 255, 0.88);
-        --glass-border: rgba(15, 23, 42, 0.1);
-        --header-bg: rgba(248, 250, 252, 0.9);
+        --canvas-bg: #cfe8ff;
+        --glass-bg: rgba(255, 255, 255, 0.78);
+        --glass-border: rgba(255, 255, 255, 0.84);
+        --glass-highlight: rgba(255, 255, 255, 0.96);
+        --glass-shadow: 0 14px 36px -14px rgba(15, 45, 90, 0.14), inset 0 1px 0 var(--glass-highlight);
         --divider-color: rgba(15, 23, 42, 0.1);
       }
 
       html.dark {
         color-scheme: dark;
-        --canvas-bg: #060911;
-        --canvas-radial-1: rgba(37, 99, 235, 0.14);
-        --canvas-radial-2: rgba(16, 185, 129, 0.09);
-        --glass-bg: rgba(15, 23, 42, 0.58);
-        --glass-border: rgba(148, 163, 184, 0.15);
-        --header-bg: rgba(6, 9, 17, 0.85);
-        --divider-color: rgba(148, 163, 184, 0.13);
+        --canvas-bg: #030612;
+        --glass-bg: rgba(10, 17, 36, 0.62);
+        --glass-border: rgba(148, 163, 184, 0.2);
+        --glass-highlight: rgba(255, 255, 255, 0.09);
+        --glass-shadow: 0 18px 44px -16px rgba(2, 6, 23, 0.78), inset 0 1px 0 var(--glass-highlight);
+        --divider-color: rgba(148, 163, 184, 0.15);
       }
 
       body {
@@ -71,7 +69,7 @@
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         overflow-x: hidden;
-        transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background-color 520ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       html[dir='rtl'] body,
@@ -99,24 +97,206 @@
         text-wrap: balance;
       }
 
-      .ambient-canvas {
-        background-image:
-          radial-gradient(ellipse 65% 45% at 15% 0%, var(--canvas-radial-1), transparent 70%),
-          radial-gradient(ellipse 50% 40% at 85% 12%, var(--canvas-radial-2), transparent 70%);
+      /* Dynamic Sky Atmosphere (Starry Night in Dark Mode <-> Sunlit Day in Light Mode) */
+      .sky-night-layer,
+      .sky-day-layer {
+        position: absolute;
+        inset: 0;
+        transition: opacity 580ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity;
+      }
+
+      .sky-night-layer {
+        opacity: 0;
+        background:
+          radial-gradient(ellipse 95% 65% at 72% 14%, rgba(30, 58, 138, 0.28) 0%, transparent 62%),
+          radial-gradient(ellipse 80% 55% at 18% 78%, rgba(15, 118, 110, 0.14) 0%, transparent 60%),
+          linear-gradient(180deg, #02040d 0%, #050a19 42%, #091229 78%, #0e1a38 100%);
+      }
+
+      html.dark .sky-night-layer {
+        opacity: 1;
+      }
+
+      .sky-day-layer {
+        opacity: 1;
+        background:
+          radial-gradient(circle at 10% 8%, rgba(255, 250, 224, 0.72) 0%, rgba(254, 240, 138, 0.25) 24%, transparent 56%),
+          linear-gradient(180deg, #9dd2ff 0%, #c1e3ff 34%, #def0ff 70%, #f3f9ff 100%);
+      }
+
+      html[dir='rtl'] .sky-day-layer {
+        background:
+          radial-gradient(circle at 90% 8%, rgba(255, 250, 224, 0.72) 0%, rgba(254, 240, 138, 0.25) 24%, transparent 56%),
+          linear-gradient(180deg, #9dd2ff 0%, #c1e3ff 34%, #def0ff 70%, #f3f9ff 100%);
+      }
+
+      html.dark .sky-day-layer {
+        opacity: 0;
+      }
+
+      @keyframes auroraDriftA {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(26px, 16px, 0) scale(1.06); }
+      }
+
+      @keyframes auroraDriftB {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(-24px, 20px, 0) scale(1.05); }
+      }
+
+      @keyframes starLayerBreathe {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1; }
+      }
+
+      @keyframes starTwinkle {
+        0%, 100% {
+          opacity: var(--star-min, 0.35);
+          transform: scale(0.86);
+        }
+        50% {
+          opacity: var(--star-max, 1);
+          transform: scale(1.16);
+        }
+      }
+
+      @keyframes sunHaloPulse {
+        0%, 100% {
+          transform: scale(1);
+          opacity: 0.92;
+        }
+        50% {
+          transform: scale(1.06);
+          opacity: 1;
+        }
+      }
+
+      @keyframes sunBeamsRotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      @keyframes cloudDriftSlow {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(34px, -6px, 0); }
+      }
+
+      .aurora-orb-a {
+        animation: auroraDriftA 22s ease-in-out infinite;
+      }
+
+      .aurora-orb-b {
+        animation: auroraDriftB 26s ease-in-out infinite;
+      }
+
+      .star-layer-a {
+        animation: starLayerBreathe 7s ease-in-out infinite;
+      }
+
+      .star-layer-b {
+        animation: starLayerBreathe 9.5s ease-in-out -3.5s infinite;
+      }
+
+      .star-layer-c {
+        animation: starLayerBreathe 12s ease-in-out -6s infinite;
+      }
+
+      .twinkle-star {
+        position: absolute;
+        border-radius: 9999px;
+        animation: starTwinkle var(--twinkle-dur, 4.5s) ease-in-out var(--twinkle-delay, 0s) infinite;
+        will-change: opacity, transform;
+      }
+
+      .twinkle-star--cross::before,
+      .twinkle-star--cross::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 9999px;
+        background: currentColor;
+      }
+
+      .twinkle-star--cross::before {
+        width: 1px;
+        height: 360%;
+        opacity: 0.68;
+      }
+
+      .twinkle-star--cross::after {
+        width: 360%;
+        height: 1px;
+        opacity: 0.68;
+      }
+
+      .day-sun-halo {
+        animation: sunHaloPulse 9s ease-in-out infinite;
+      }
+
+      .day-sun-beams {
+        background: repeating-conic-gradient(
+          from 0deg,
+          rgba(254, 240, 138, 0.24) 0deg 10deg,
+          rgba(255, 255, 255, 0) 10deg 30deg
+        );
+        -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0) 70%);
+        mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0) 70%);
+        animation: sunBeamsRotate 64s linear infinite;
+      }
+
+      .day-sun-core {
+        background: radial-gradient(
+          circle at 42% 42%,
+          #ffffff 0%,
+          #fefce8 36%,
+          #fde047 72%,
+          #fbbf24 100%
+        );
+        box-shadow:
+          0 0 42px 12px rgba(253, 224, 71, 0.62),
+          0 0 110px 36px rgba(251, 191, 36, 0.34);
+      }
+
+      .day-cloud-a {
+        animation: cloudDriftSlow 32s ease-in-out infinite;
+      }
+
+      .day-cloud-b {
+        animation: cloudDriftSlow 40s ease-in-out -14s infinite reverse;
+      }
+
+      @keyframes tabPanelEnter {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .tab-panel-enter {
+        animation: tabPanelEnter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
       }
 
       .glass-surface {
         background: var(--glass-bg);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
         border: 1px solid var(--glass-border);
-      }
-
-      .glass-header {
-        background: var(--header-bg);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-bottom: 1px solid var(--divider-color);
+        box-shadow: var(--glass-shadow);
       }
 
       .hairline-divider {
@@ -319,37 +499,199 @@
     </style>
   </head>
 
-  <body id="top" class="ambient-canvas min-h-screen text-slate-900 dark:text-slate-200 selection:bg-blue-500/25">
-    <!-- MINIMAL CORNER CONTROLS (No Traditional Top Navbar Menu) -->
-    <div class="pointer-events-none fixed inset-x-0 top-0 z-40">
-      <div class="mx-auto flex max-w-6xl items-center justify-end px-4 pt-4 sm:px-6 lg:px-8">
-        <div class="pointer-events-auto glass-surface inline-flex items-center gap-2 rounded-xl px-2.5 py-1.5 shadow-sm">
-          <div role="group" aria-label="Language switcher" class="inline-flex items-center gap-0.5">
-            <button type="button" data-lang="en" class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 bg-blue-600 text-white">EN</button>
-            <button type="button" data-lang="ku" class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">KU</button>
-            <button type="button" data-lang="ar" class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">AR</button>
-          </div>
-          <span class="h-5 w-px bg-slate-300 dark:bg-slate-700" aria-hidden="true"></span>
-          <button
-            id="theme-toggle-btn"
-            type="button"
-            aria-label="Switch to light mode"
-            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800/80 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0"
-          >
-            <svg id="icon-sun" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-            </svg>
-            <svg id="icon-moon" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
-            </svg>
-          </button>
+  <body id="top" class="relative min-h-screen overflow-x-hidden text-slate-900 dark:text-slate-200 selection:bg-blue-500/25">
+    <!-- DYNAMIC SKY ATMOSPHERE (STARRY NIGHT IN DARK MODE / SUNLIT DAY SKY IN LIGHT MODE) -->
+    <div id="sky-atmosphere" aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <!-- Dark Mode: Deep Starry Night Sky + Subtle Nebula / Aurora Depth -->
+      <div class="sky-night-layer">
+        <!-- Soft Nebula / Aurora Depth -->
+        <div class="aurora-orb-a absolute -top-32 -start-28 h-[28rem] w-[28rem] sm:h-[38rem] sm:w-[38rem] rounded-full bg-indigo-600/20 blur-[125px]"></div>
+        <div class="aurora-orb-b absolute top-10 -end-24 h-[26rem] w-[26rem] sm:h-[36rem] sm:w-[36rem] rounded-full bg-sky-500/14 blur-[130px]"></div>
+        <div class="aurora-orb-a absolute bottom-0 start-1/4 h-[24rem] w-[30rem] rounded-full bg-emerald-500/10 blur-[135px]"></div>
+        <div class="aurora-orb-b absolute bottom-10 end-1/5 h-[22rem] w-[28rem] rounded-full bg-violet-600/14 blur-[130px]"></div>
+
+        <!-- Faint Galactic Dust Veil -->
+        <div
+          class="absolute -inset-24 opacity-30 blur-3xl"
+          style="background: linear-gradient(128deg, transparent 22%, rgba(99, 102, 241, 0.14) 45%, rgba(56, 189, 248, 0.1) 55%, transparent 76%);"
+        ></div>
+
+        <!-- Crisp Starfield Layers (SVG for lightweight, razor-sharp pinpoint stars) -->
+        <svg class="star-layer-a absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g fill="#f8fafc">
+            <circle cx="64" cy="72" r="0.9" opacity="0.75" />
+            <circle cx="142" cy="184" r="0.65" opacity="0.55" />
+            <circle cx="218" cy="48" r="1.15" opacity="0.85" />
+            <circle cx="294" cy="142" r="0.7" opacity="0.6" />
+            <circle cx="368" cy="96" r="1.25" opacity="0.9" />
+            <circle cx="445" cy="212" r="0.75" opacity="0.5" />
+            <circle cx="520" cy="64" r="0.9" opacity="0.75" />
+            <circle cx="612" cy="168" r="1.1" opacity="0.8" />
+            <circle cx="695" cy="44" r="0.75" opacity="0.65" />
+            <circle cx="788" cy="134" r="1.3" opacity="0.9" />
+            <circle cx="870" cy="78" r="0.7" opacity="0.55" />
+            <circle cx="954" cy="196" r="1.0" opacity="0.78" />
+            <circle cx="1042" cy="52" r="0.8" opacity="0.7" />
+            <circle cx="1126" cy="158" r="1.2" opacity="0.88" />
+            <circle cx="1214" cy="88" r="0.7" opacity="0.6" />
+            <circle cx="1298" cy="192" r="0.95" opacity="0.76" />
+            <circle cx="1376" cy="68" r="1.15" opacity="0.85" />
+            <circle cx="98" cy="340" r="0.85" opacity="0.65" />
+            <circle cx="244" cy="412" r="1.1" opacity="0.8" />
+            <circle cx="390" cy="322" r="0.7" opacity="0.52" />
+            <circle cx="556" cy="388" r="0.95" opacity="0.72" />
+            <circle cx="724" cy="296" r="0.75" opacity="0.58" />
+            <circle cx="892" cy="364" r="1.2" opacity="0.85" />
+            <circle cx="1068" cy="318" r="0.7" opacity="0.54" />
+            <circle cx="1246" cy="404" r="1.05" opacity="0.8" />
+            <circle cx="1392" cy="336" r="0.8" opacity="0.64" />
+            <circle cx="126" cy="612" r="1.05" opacity="0.78" />
+            <circle cx="312" cy="548" r="0.75" opacity="0.55" />
+            <circle cx="486" cy="682" r="1.15" opacity="0.82" />
+            <circle cx="664" cy="590" r="0.7" opacity="0.5" />
+            <circle cx="838" cy="648" r="1.0" opacity="0.75" />
+            <circle cx="1012" cy="574" r="0.8" opacity="0.62" />
+            <circle cx="1194" cy="662" r="1.2" opacity="0.84" />
+            <circle cx="1348" cy="586" r="0.75" opacity="0.58" />
+            <circle cx="192" cy="798" r="0.9" opacity="0.68" />
+            <circle cx="418" cy="834" r="0.75" opacity="0.52" />
+            <circle cx="628" cy="776" r="1.15" opacity="0.78" />
+            <circle cx="864" cy="828" r="0.8" opacity="0.6" />
+            <circle cx="1096" cy="788" r="1.05" opacity="0.74" />
+            <circle cx="1312" cy="844" r="0.85" opacity="0.65" />
+          </g>
+        </svg>
+
+        <svg class="star-layer-b absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g fill="#bae6fd">
+            <circle cx="88" cy="128" r="0.85" opacity="0.75" />
+            <circle cx="176" cy="248" r="1.1" opacity="0.82" />
+            <circle cx="268" cy="82" r="0.7" opacity="0.58" />
+            <circle cx="334" cy="198" r="1.35" opacity="0.9" />
+            <circle cx="482" cy="118" r="0.8" opacity="0.66" />
+            <circle cx="574" cy="256" r="1.05" opacity="0.78" />
+            <circle cx="652" cy="108" r="0.75" opacity="0.6" />
+            <circle cx="746" cy="224" r="1.2" opacity="0.86" />
+            <circle cx="824" cy="36" r="0.85" opacity="0.72" />
+            <circle cx="918" cy="146" r="0.7" opacity="0.54" />
+            <circle cx="998" cy="96" r="1.3" opacity="0.9" />
+            <circle cx="1088" cy="236" r="0.8" opacity="0.65" />
+            <circle cx="1172" cy="124" r="0.95" opacity="0.74" />
+            <circle cx="1264" cy="48" r="1.1" opacity="0.84" />
+            <circle cx="1342" cy="146" r="0.75" opacity="0.6" />
+            <circle cx="164" cy="484" r="0.9" opacity="0.68" />
+            <circle cx="348" cy="462" r="1.25" opacity="0.82" />
+            <circle cx="518" cy="494" r="0.7" opacity="0.5" />
+            <circle cx="702" cy="442" r="1.05" opacity="0.76" />
+            <circle cx="946" cy="478" r="0.85" opacity="0.66" />
+            <circle cx="1142" cy="456" r="1.15" opacity="0.8" />
+            <circle cx="1308" cy="492" r="0.75" opacity="0.56" />
+            <circle cx="72" cy="728" r="1.0" opacity="0.72" />
+            <circle cx="274" cy="706" r="0.8" opacity="0.6" />
+            <circle cx="546" cy="738" r="1.1" opacity="0.78" />
+            <circle cx="776" cy="712" r="0.75" opacity="0.54" />
+            <circle cx="984" cy="744" r="1.25" opacity="0.84" />
+            <circle cx="1224" cy="726" r="0.85" opacity="0.64" />
+          </g>
+        </svg>
+
+        <svg class="star-layer-c absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g fill="#fef3c7">
+            <circle cx="118" cy="42" r="0.9" opacity="0.75" />
+            <circle cx="412" cy="54" r="1.1" opacity="0.8" />
+            <circle cx="642" cy="194" r="0.85" opacity="0.7" />
+            <circle cx="854" cy="182" r="1.2" opacity="0.85" />
+            <circle cx="1076" cy="108" r="0.9" opacity="0.72" />
+            <circle cx="1282" cy="242" r="1.15" opacity="0.82" />
+            <circle cx="212" cy="314" r="0.8" opacity="0.65" />
+            <circle cx="614" cy="356" r="1.05" opacity="0.76" />
+            <circle cx="1028" cy="382" r="0.9" opacity="0.68" />
+            <circle cx="1384" cy="264" r="0.85" opacity="0.66" />
+            <circle cx="386" cy="616" r="1.05" opacity="0.75" />
+            <circle cx="748" cy="546" r="0.85" opacity="0.62" />
+            <circle cx="1116" cy="618" r="1.1" opacity="0.78" />
+            <circle cx="928" cy="842" r="0.95" opacity="0.7" />
+          </g>
+        </svg>
+
+        <!-- Dynamic Individual Twinkling Stars Container -->
+        <div id="night-twinkle-stars" class="absolute inset-0"></div>
+      </div>
+
+      <!-- Light Mode: Bright Daytime Sky with Glowing Sun Outside in Upper Corner -->
+      <div class="sky-day-layer">
+        <!-- Luminous Radiant Sun Positioned in Upper Outer Sky Corner -->
+        <div class="day-sun-wrap absolute -top-10 -start-10 sm:top-1 sm:start-3 lg:top-5 lg:start-8 xl:top-7 xl:start-14 h-52 w-52 sm:h-64 sm:w-64 lg:h-72 lg:w-72 flex items-center justify-center">
+          <!-- Wide Atmospheric Daylight Bloom -->
+          <div
+            class="day-sun-halo absolute -inset-16 sm:-inset-24 rounded-full blur-2xl"
+            style="background: radial-gradient(circle, rgba(254, 240, 138, 0.52) 0%, rgba(253, 224, 71, 0.24) 42%, rgba(255, 255, 255, 0) 74%);"
+          ></div>
+          <!-- Rotating Feathered Radial Sunbeams -->
+          <div class="day-sun-beams absolute -inset-14 sm:-inset-20 rounded-full blur-md"></div>
+          <!-- Inner Solar Corona Halo -->
+          <div
+            class="day-sun-halo absolute inset-4 sm:inset-6 rounded-full blur-xl"
+            style="background: radial-gradient(circle, rgba(255, 253, 240, 0.96) 15%, rgba(253, 224, 71, 0.62) 55%, rgba(251, 191, 36, 0) 78%);"
+          ></div>
+          <!-- Radiant Sun Core -->
+          <div class="day-sun-core relative h-20 w-20 sm:h-24 sm:w-24 lg:h-28 lg:w-28 rounded-full"></div>
         </div>
+
+        <!-- Subtle Warm Sunlit Horizon & Opposite Corner Sky Glow -->
+        <div
+          class="absolute -bottom-32 -end-24 h-[26rem] w-[36rem] rounded-full blur-[110px]"
+          style="background: radial-gradient(circle, rgba(254, 249, 195, 0.45) 0%, rgba(186, 230, 253, 0.35) 55%, transparent 78%);"
+        ></div>
+
+        <!-- Airy Wispy Daylight Cirrus Clouds -->
+        <div class="day-cloud-a absolute top-[14%] end-[8%] h-24 w-72 sm:w-96 rounded-full bg-white/55 blur-2xl"></div>
+        <div class="day-cloud-b absolute top-[46%] start-[6%] h-28 w-80 sm:w-[28rem] rounded-full bg-white/45 blur-3xl"></div>
+        <div class="day-cloud-a absolute bottom-[10%] end-[18%] h-24 w-72 sm:w-[26rem] rounded-full bg-white/50 blur-2xl"></div>
       </div>
     </div>
 
-    <main class="pt-20 pb-16">
-      <!-- BOLD MINIMALIST HEADER & 8 INTERACTIVE SQUARE SECTION CARDS -->
-      <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- NON-OVERLAPPING TOP CONTROL BAR -->
+    <header class="relative z-30 mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-4 pb-2 sm:px-6 lg:px-8">
+      <div class="min-w-0">
+        <button
+          id="top-back-overview-btn"
+          type="button"
+          class="hidden glass-surface inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+        >
+          <svg class="h-3.5 w-3.5 shrink-0 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span data-i18n="nav.backOverview">Back to Overview</span>
+        </button>
+      </div>
+
+      <div class="glass-surface inline-flex items-center gap-2 rounded-2xl px-2.5 py-1.5 shrink-0">
+        <div role="group" aria-label="Language switcher" class="inline-flex items-center gap-0.5">
+          <button type="button" data-lang="en" class="lang-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 bg-blue-600 text-white">EN</button>
+          <button type="button" data-lang="ku" class="lang-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">KU</button>
+          <button type="button" data-lang="ar" class="lang-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">AR</button>
+        </div>
+        <span class="h-5 w-px bg-slate-300/80 dark:bg-slate-700/80" aria-hidden="true"></span>
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Switch to light mode"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800/80 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0"
+        >
+          <svg id="icon-sun" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg id="icon-moon" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="pt-4 sm:pt-8 pb-14">
+      <!-- OVERVIEW HUB (Initial View: Bold Header + 8 Interactive Square Section Cards) -->
+      <section id="overview-hub" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-4xl text-center">
           <h1
             data-i18n="hero.welcomeBadge"
@@ -364,7 +706,7 @@
             <span dir="rtl" lang="ckb" class="font-arabic text-emerald-700 dark:text-emerald-400">كەسرەوان محمد اسكندەر</span>
           </p>
 
-          <p data-i18n="hero.rolesShort" class="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300 text-balance">
+          <p data-i18n="hero.rolesShort" class="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 text-balance">
             Science &amp; Physics Educator · Web &amp; App Builder · Motion Graphics &amp; Graphic Designer · EdTech &amp; AI Innovator
           </p>
         </div>
@@ -553,16 +895,46 @@
         </div>
       </section>
 
-      <!-- ACTIVE SECTION STAGE (Switches cleanly to display one organized section at a time) -->
-      <div id="active-section-stage" class="mx-auto mt-12 max-w-6xl scroll-mt-16 px-4 sm:px-6 lg:px-8">
-        <!-- PANEL 1: HOME (Overview & Profile) -->
-        <section id="panel-home" data-section-panel="home" class="section-panel border-t hairline-divider pt-10">
+      <!-- DEDICATED TAB VIEW (Shows Quick-Switcher Bar + Active Section Only) -->
+      <div id="section-tab-view" class="hidden mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Quick-Switcher Bar -->
+        <div class="glass-surface mb-8 flex flex-col gap-3 rounded-2xl p-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <button
+            id="tab-back-overview-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300/80 dark:border-slate-700/80 bg-white/75 dark:bg-slate-900/75 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+            <span data-i18n="nav.backOverview">Back to Overview</span>
+          </button>
+
+          <div
+            role="tablist"
+            aria-label="Quick section switcher"
+            class="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5"
+          >
+            <button type="button" data-quick-tab="home" data-i18n="card.homeTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Home</button>
+            <button type="button" data-quick-tab="projects" data-i18n="card.projectsTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Projects</button>
+            <button type="button" data-quick-tab="motion" data-i18n="card.motionTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Motion Graphics</button>
+            <button type="button" data-quick-tab="graphic" data-i18n="card.graphicTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Graphic Design</button>
+            <button type="button" data-quick-tab="teaching" data-i18n="card.teachingTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Teaching &amp; Science</button>
+            <button type="button" data-quick-tab="certificates" data-i18n="card.certsTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Certificates</button>
+            <button type="button" data-quick-tab="experience" data-i18n="card.expTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Experience &amp; Skills</button>
+            <button type="button" data-quick-tab="contact" data-i18n="card.contactTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Contact</button>
+          </div>
+        </div>
+
+        <div id="active-section-stage">
+          <!-- PANEL 1: HOME (Overview & Profile) -->
+          <section id="panel-home" data-section-panel="home" class="section-panel pt-1">
           <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <p data-i18n="hero.kicker" class="text-xs sm:text-sm font-medium tracking-wide text-slate-600 dark:text-slate-400">
+            <p data-i18n="hero.kicker" class="text-xs sm:text-sm font-medium tracking-wide text-slate-700 dark:text-slate-400">
               Lawan City (Kasnazan), Erbil, Kurdistan Region · B.Sc. General Physics (2022)
             </p>
             <div class="flex flex-wrap items-center gap-3">
-              <p data-i18n="audience.prompt" class="hidden md:block text-xs font-medium text-slate-500 dark:text-slate-400">Tailor view:</p>
+              <p data-i18n="audience.prompt" class="hidden md:block text-xs font-medium text-slate-700 dark:text-slate-400">Tailor view:</p>
               <div
                 role="group"
                 aria-label="Audience perspective switcher"
@@ -1473,7 +1845,7 @@
             </div>
           </div>
 
-          <div id="experience-list" class="mt-10 divide-y hairline-divider border-t border-b hairline-divider">
+          <div id="experience-list" class="mt-10 glass-surface rounded-2xl px-5 sm:px-7 divide-y hairline-divider">
             <!-- Role 1 -->
             <article data-exp-group="teaching" class="exp-item filter-item grid grid-cols-1 gap-4 py-6 md:grid-cols-12 md:gap-8">
               <div class="md:col-span-4">
@@ -1836,13 +2208,14 @@
             </div>
           </div>
         </section>
+        </div>
       </div>
     </main>
 
     <!-- Minimal Footer -->
     <footer class="border-t hairline-divider py-6">
       <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6 lg:px-8">
-        <p data-i18n="footer.copy" class="text-xs text-slate-500 dark:text-slate-400">
+        <p data-i18n="footer.copy" class="text-xs text-slate-700 dark:text-slate-400">
           &copy; 2026 Kasrawan Mohammed Askander · Lawan City, Erbil, Kurdistan Region
         </p>
         <a
@@ -2098,6 +2471,7 @@
             'nav.skills': 'Skills',
             'nav.contact': 'Contact',
             'nav.cta': 'Get in Touch',
+            'nav.backOverview': 'Back to Overview',
             'hero.welcomeBadge': 'WELCOME TO MY PORTFOLIO',
             'audience.prompt': 'Tailor view:',
             'audience.all': 'Full Overview',
@@ -2346,6 +2720,7 @@
             'nav.skills': 'لێهاتوویی',
             'nav.contact': 'پەیوەندی',
             'nav.cta': 'پەیوەندیم پێوە بکە',
+            'nav.backOverview': 'گەڕانەوە بۆ سەرەتا',
             'hero.welcomeBadge': 'بەخێربێن بۆ پۆرتفۆلیۆی تایبەتم',
             'audience.prompt': 'بینین هەڵبژێرە:',
             'audience.all': 'پوختەی گشتی',
@@ -2594,6 +2969,7 @@
             'nav.skills': 'المهارات',
             'nav.contact': 'تواصل',
             'nav.cta': 'تواصل معي',
+            'nav.backOverview': 'العودة إلى النظرة العامة',
             'hero.welcomeBadge': 'أهلاً بكم في معرض أعمالي',
             'audience.prompt': 'تخصيص العرض:',
             'audience.all': 'نظرة شاملة',
@@ -3076,16 +3452,49 @@
         }
         syncThemeIcons();
 
-        // 4. Square Card Single-View Section Switching
-        var activeSectionStage = document.getElementById('active-section-stage');
+        // 4. Dedicated Tab / View Switching (No Long Stacked Scroll)
+        var overviewHub = document.getElementById('overview-hub');
+        var sectionTabView = document.getElementById('section-tab-view');
+        var topBackOverviewBtn = document.getElementById('top-back-overview-btn');
+        var tabBackOverviewBtn = document.getElementById('tab-back-overview-btn');
         var sectionCards = document.querySelectorAll('[data-section-card]');
+        var quickTabs = document.querySelectorAll('[data-quick-tab]');
         var sectionPanels = document.querySelectorAll('[data-section-panel]');
+
+        function showOverview(shouldScroll) {
+          if (overviewHub) {
+            overviewHub.classList.remove('hidden', 'tab-panel-enter');
+            void overviewHub.offsetWidth;
+            overviewHub.classList.add('tab-panel-enter');
+          }
+          if (sectionTabView) sectionTabView.classList.add('hidden');
+          if (topBackOverviewBtn) topBackOverviewBtn.classList.add('hidden');
+
+          sectionCards.forEach(function (card) {
+            var isHome = card.getAttribute('data-section-card') === 'home';
+            card.setAttribute('aria-selected', String(isHome));
+            card.classList.toggle('is-active', isHome);
+          });
+
+          if (shouldScroll) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
 
         function activateSection(sectionKey, shouldScroll) {
           var targetKey = sectionKey || 'home';
+          if (overviewHub) overviewHub.classList.add('hidden');
+          if (sectionTabView) sectionTabView.classList.remove('hidden');
+          if (topBackOverviewBtn) topBackOverviewBtn.classList.remove('hidden');
+
           sectionPanels.forEach(function (panel) {
             var isMatch = panel.getAttribute('data-section-panel') === targetKey;
             panel.classList.toggle('hidden', !isMatch);
+            panel.classList.remove('tab-panel-enter');
+            if (isMatch) {
+              void panel.offsetWidth;
+              panel.classList.add('tab-panel-enter');
+            }
           });
 
           sectionCards.forEach(function (card) {
@@ -3094,8 +3503,20 @@
             card.classList.toggle('is-active', isActive);
           });
 
-          if (shouldScroll && activeSectionStage) {
-            activeSectionStage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          quickTabs.forEach(function (tab) {
+            var isActive = tab.getAttribute('data-quick-tab') === targetKey;
+            tab.setAttribute('aria-selected', String(isActive));
+            tab.classList.toggle('bg-blue-600', isActive);
+            tab.classList.toggle('text-white', isActive);
+            tab.classList.toggle('shadow-sm', isActive);
+            tab.classList.toggle('text-slate-600', !isActive);
+            tab.classList.toggle('dark:text-slate-300', !isActive);
+            tab.classList.toggle('hover:bg-slate-200/70', !isActive);
+            tab.classList.toggle('dark:hover:bg-slate-800/70', !isActive);
+          });
+
+          if (shouldScroll) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         }
 
@@ -3104,6 +3525,23 @@
             activateSection(card.getAttribute('data-section-card'), true);
           });
         });
+
+        quickTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            activateSection(tab.getAttribute('data-quick-tab'), true);
+          });
+        });
+
+        if (topBackOverviewBtn) {
+          topBackOverviewBtn.addEventListener('click', function () {
+            showOverview(true);
+          });
+        }
+        if (tabBackOverviewBtn) {
+          tabBackOverviewBtn.addEventListener('click', function () {
+            showOverview(true);
+          });
+        }
 
         document.querySelectorAll('[data-jump-section]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -3623,8 +4061,56 @@
           updatePhysicsLab();
         }
 
-        // Initialize default active panel, audience box & language
-        activateSection('home', false);
+        // 12. Deterministic Twinkling Night Sky Stars (lightweight compositor-only animation)
+        function initStarrySky() {
+          var starHost = document.getElementById('night-twinkle-stars');
+          if (!starHost || starHost.childElementCount > 0) return;
+
+          var seed = 20261129;
+          function nextRand() {
+            seed = (seed * 1664525 + 1013904223) % 4294967296;
+            return seed / 4294967296;
+          }
+
+          var palette = ['#ffffff', '#e0f2fe', '#dbeafe', '#fef3c7'];
+          var frag = document.createDocumentFragment();
+          var totalStars = 28;
+
+          for (var i = 0; i < totalStars; i++) {
+            var star = document.createElement('span');
+            var isCrossHero = i < 6;
+            var size = isCrossHero ? (2.6 + nextRand() * 1.1) : (1.5 + nextRand() * 1.7);
+            var topPct = 3 + nextRand() * 92;
+            var leftPct = 2 + nextRand() * 96;
+            var color = palette[i % palette.length];
+            var dur = (3.4 + nextRand() * 3.8).toFixed(2) + 's';
+            var delay = (-nextRand() * 6).toFixed(2) + 's';
+            var minOp = isCrossHero ? '0.45' : (0.18 + nextRand() * 0.25).toFixed(2);
+            var maxOp = isCrossHero ? '1' : (0.75 + nextRand() * 0.25).toFixed(2);
+
+            star.className = 'twinkle-star' + (isCrossHero ? ' twinkle-star--cross' : '');
+            star.style.width = size.toFixed(1) + 'px';
+            star.style.height = size.toFixed(1) + 'px';
+            star.style.top = topPct.toFixed(2) + '%';
+            star.style.left = leftPct.toFixed(2) + '%';
+            star.style.color = color;
+            star.style.backgroundColor = color;
+            star.style.boxShadow = isCrossHero
+              ? '0 0 8px 1px rgba(224, 242, 254, 0.72)'
+              : '0 0 4px rgba(255, 255, 255, 0.45)';
+            star.style.setProperty('--twinkle-dur', dur);
+            star.style.setProperty('--twinkle-delay', delay);
+            star.style.setProperty('--star-min', minOp);
+            star.style.setProperty('--star-max', maxOp);
+            frag.appendChild(star);
+          }
+
+          starHost.appendChild(frag);
+        }
+
+        // Initialize Starry Night Sky, Overview Hub, Audience Box & Default Language
+        initStarrySky();
+        showOverview(false);
         applyLanguage('en');
       })();
     </script>
