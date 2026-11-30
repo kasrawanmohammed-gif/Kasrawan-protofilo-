@@ -23,483 +23,9 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              display: ['"Plus Jakarta Sans"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
-              sans: ['"DM Sans"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
-              arabic: ['"Noto Sans Arabic"', '"DM Sans"', 'sans-serif'],
-              mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-            },
-          },
-        },
-      };
-    </script>
-
-    <style>
-      :root {
-        color-scheme: light;
-        --canvas-bg: #cfe8ff;
-        --glass-bg: rgba(255, 255, 255, 0.78);
-        --glass-border: rgba(255, 255, 255, 0.84);
-        --glass-highlight: rgba(255, 255, 255, 0.96);
-        --glass-shadow: 0 14px 36px -14px rgba(15, 45, 90, 0.14), inset 0 1px 0 var(--glass-highlight);
-        --divider-color: rgba(15, 23, 42, 0.1);
-      }
-
-      html.dark {
-        color-scheme: dark;
-        --canvas-bg: #030612;
-        --glass-bg: rgba(10, 17, 36, 0.62);
-        --glass-border: rgba(148, 163, 184, 0.2);
-        --glass-highlight: rgba(255, 255, 255, 0.09);
-        --glass-shadow: 0 18px 44px -16px rgba(2, 6, 23, 0.78), inset 0 1px 0 var(--glass-highlight);
-        --divider-color: rgba(148, 163, 184, 0.15);
-      }
-
-      body {
-        background-color: var(--canvas-bg);
-        font-family: 'DM Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        overflow-x: hidden;
-        transition: background-color 520ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      html[dir='rtl'] body,
-      html[dir='rtl'] h1,
-      html[dir='rtl'] h2,
-      html[dir='rtl'] h3,
-      html[dir='rtl'] h4 {
-        font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
-      }
-
-      h1, h2, h3, .font-display {
-        font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
-      }
-
-      .font-arabic {
-        font-family: 'Noto Sans Arabic', 'DM Sans', sans-serif;
-      }
-
-      .font-mono-tabular {
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .text-balance {
-        text-wrap: balance;
-      }
-
-      /* Dynamic Sky Atmosphere (Starry Night in Dark Mode <-> Sunlit Day in Light Mode) */
-      .sky-night-layer,
-      .sky-day-layer {
-        position: absolute;
-        inset: 0;
-        transition: opacity 580ms cubic-bezier(0.22, 1, 0.36, 1);
-        will-change: opacity;
-      }
-
-      .sky-night-layer {
-        opacity: 0;
-        background:
-          radial-gradient(ellipse 95% 65% at 72% 14%, rgba(30, 58, 138, 0.28) 0%, transparent 62%),
-          radial-gradient(ellipse 80% 55% at 18% 78%, rgba(15, 118, 110, 0.14) 0%, transparent 60%),
-          linear-gradient(180deg, #02040d 0%, #050a19 42%, #091229 78%, #0e1a38 100%);
-      }
-
-      html.dark .sky-night-layer {
-        opacity: 1;
-      }
-
-      .sky-day-layer {
-        opacity: 1;
-        background:
-          radial-gradient(circle at 10% 8%, rgba(255, 250, 224, 0.72) 0%, rgba(254, 240, 138, 0.25) 24%, transparent 56%),
-          linear-gradient(180deg, #9dd2ff 0%, #c1e3ff 34%, #def0ff 70%, #f3f9ff 100%);
-      }
-
-      html[dir='rtl'] .sky-day-layer {
-        background:
-          radial-gradient(circle at 90% 8%, rgba(255, 250, 224, 0.72) 0%, rgba(254, 240, 138, 0.25) 24%, transparent 56%),
-          linear-gradient(180deg, #9dd2ff 0%, #c1e3ff 34%, #def0ff 70%, #f3f9ff 100%);
-      }
-
-      html.dark .sky-day-layer {
-        opacity: 0;
-      }
-
-      @keyframes auroraDriftA {
-        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-        50% { transform: translate3d(26px, 16px, 0) scale(1.06); }
-      }
-
-      @keyframes auroraDriftB {
-        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-        50% { transform: translate3d(-24px, 20px, 0) scale(1.05); }
-      }
-
-      @keyframes starLayerBreathe {
-        0%, 100% { opacity: 0.72; }
-        50% { opacity: 1; }
-      }
-
-      @keyframes starTwinkle {
-        0%, 100% {
-          opacity: var(--star-min, 0.35);
-          transform: scale(0.86);
-        }
-        50% {
-          opacity: var(--star-max, 1);
-          transform: scale(1.16);
-        }
-      }
-
-      @keyframes sunHaloPulse {
-        0%, 100% {
-          transform: scale(1);
-          opacity: 0.92;
-        }
-        50% {
-          transform: scale(1.06);
-          opacity: 1;
-        }
-      }
-
-      @keyframes sunBeamsRotate {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-
-      @keyframes cloudDriftSlow {
-        0%, 100% { transform: translate3d(0, 0, 0); }
-        50% { transform: translate3d(34px, -6px, 0); }
-      }
-
-      .aurora-orb-a {
-        animation: auroraDriftA 22s ease-in-out infinite;
-      }
-
-      .aurora-orb-b {
-        animation: auroraDriftB 26s ease-in-out infinite;
-      }
-
-      .star-layer-a {
-        animation: starLayerBreathe 7s ease-in-out infinite;
-      }
-
-      .star-layer-b {
-        animation: starLayerBreathe 9.5s ease-in-out -3.5s infinite;
-      }
-
-      .star-layer-c {
-        animation: starLayerBreathe 12s ease-in-out -6s infinite;
-      }
-
-      .twinkle-star {
-        position: absolute;
-        border-radius: 9999px;
-        animation: starTwinkle var(--twinkle-dur, 4.5s) ease-in-out var(--twinkle-delay, 0s) infinite;
-        will-change: opacity, transform;
-      }
-
-      .twinkle-star--cross::before,
-      .twinkle-star--cross::after {
-        content: '';
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        border-radius: 9999px;
-        background: currentColor;
-      }
-
-      .twinkle-star--cross::before {
-        width: 1px;
-        height: 360%;
-        opacity: 0.68;
-      }
-
-      .twinkle-star--cross::after {
-        width: 360%;
-        height: 1px;
-        opacity: 0.68;
-      }
-
-      .day-sun-halo {
-        animation: sunHaloPulse 9s ease-in-out infinite;
-      }
-
-      .day-sun-beams {
-        background: repeating-conic-gradient(
-          from 0deg,
-          rgba(254, 240, 138, 0.24) 0deg 10deg,
-          rgba(255, 255, 255, 0) 10deg 30deg
-        );
-        -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0) 70%);
-        mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0) 70%);
-        animation: sunBeamsRotate 64s linear infinite;
-      }
-
-      .day-sun-core {
-        background: radial-gradient(
-          circle at 42% 42%,
-          #ffffff 0%,
-          #fefce8 36%,
-          #fde047 72%,
-          #fbbf24 100%
-        );
-        box-shadow:
-          0 0 42px 12px rgba(253, 224, 71, 0.62),
-          0 0 110px 36px rgba(251, 191, 36, 0.34);
-      }
-
-      .day-cloud-a {
-        animation: cloudDriftSlow 32s ease-in-out infinite;
-      }
-
-      .day-cloud-b {
-        animation: cloudDriftSlow 40s ease-in-out -14s infinite reverse;
-      }
-
-      @keyframes tabPanelEnter {
-        0% {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        100% {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .tab-panel-enter {
-        animation: tabPanelEnter 260ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .no-scrollbar::-webkit-scrollbar {
-        display: none;
-      }
-      .no-scrollbar {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-      }
-
-      .glass-surface {
-        background: var(--glass-bg);
-        backdrop-filter: blur(20px) saturate(140%);
-        -webkit-backdrop-filter: blur(20px) saturate(140%);
-        border: 1px solid var(--glass-border);
-        box-shadow: var(--glass-shadow);
-      }
-
-      .hairline-divider {
-        border-color: var(--divider-color);
-      }
-
-      .nav-link {
-        position: relative;
-        transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .nav-link::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -4px;
-        height: 1.5px;
-        background: linear-gradient(90deg, #3b82f6, #10b981);
-        transform: scaleX(0);
-        transform-origin: start center;
-        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .nav-link:hover::after,
-      .nav-link.is-active::after {
-        transform: scaleX(1);
-      }
-
-      .interactive-card {
-        transition:
-          transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-          border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .interactive-card:hover {
-        transform: translateY(-2px);
-        border-color: rgba(59, 130, 246, 0.42);
-      }
-
-      /* Section Card Accent & Icon Motion System */
-      .section-card {
-        --card-rgb: 59, 130, 246;
-      }
-      .section-card[data-section-card='home'] { --card-rgb: 59, 130, 246; }
-      .section-card[data-section-card='projects'] { --card-rgb: 16, 185, 129; }
-      .section-card[data-section-card='motion'] { --card-rgb: 6, 182, 212; }
-      .section-card[data-section-card='graphic'] { --card-rgb: 168, 85, 247; }
-      .section-card[data-section-card='teaching'] { --card-rgb: 99, 102, 241; }
-      .section-card[data-section-card='certificates'] { --card-rgb: 245, 158, 11; }
-      .section-card[data-section-card='experience'] { --card-rgb: 14, 165, 233; }
-      .section-card[data-section-card='contact'] { --card-rgb: 20, 184, 166; }
-
-      .section-card:hover {
-        border-color: rgba(var(--card-rgb), 0.55);
-        box-shadow: 0 12px 30px -10px rgba(var(--card-rgb), 0.24);
-      }
-
-      .section-card.is-active {
-        border-color: rgba(var(--card-rgb), 0.78);
-        box-shadow:
-          0 0 0 2px rgba(var(--card-rgb), 0.22),
-          0 14px 32px -10px rgba(var(--card-rgb), 0.28);
-      }
-
-      .card-icon-wrap {
-        position: relative;
-        transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .card-icon-halo {
-        position: absolute;
-        inset: -5px;
-        border-radius: 1.25rem;
-        background: radial-gradient(circle, rgba(var(--card-rgb), 0.38) 0%, rgba(var(--card-rgb), 0) 72%);
-        opacity: 0;
-        filter: blur(8px);
-        transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-        pointer-events: none;
-      }
-
-      .card-icon-box {
-        position: relative;
-        z-index: 1;
-        transition:
-          transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
-          border-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .card-icon-svg {
-        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .section-card:hover .card-icon-wrap,
-      .section-card.is-active .card-icon-wrap {
-        transform: translateY(-2px) scale(1.1);
-      }
-
-      .section-card:hover .card-icon-halo,
-      .section-card.is-active .card-icon-halo {
-        opacity: 1;
-        transform: scale(1.08);
-      }
-
-      .section-card:hover .card-icon-box,
-      .section-card.is-active .card-icon-box {
-        box-shadow: 0 8px 20px -6px rgba(var(--card-rgb), 0.38);
-      }
-
-      @keyframes iconSoftBounce {
-        0%, 100% { transform: translateY(0); }
-        45% { transform: translateY(-3px) scale(1.04); }
-      }
-
-      @keyframes iconSoftPulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.09); }
-      }
-
-      .section-card:hover .icon-anim-tilt-right,
-      .section-card.is-active .icon-anim-tilt-right {
-        transform: rotate(7deg) scale(1.05);
-      }
-
-      .section-card:hover .icon-anim-tilt-left,
-      .section-card.is-active .icon-anim-tilt-left {
-        transform: rotate(-8deg) scale(1.06);
-      }
-
-      .section-card:hover .icon-anim-bounce {
-        animation: iconSoftBounce 340ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .section-card:hover .icon-anim-pulse {
-        animation: iconSoftPulse 320ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .section-card:hover .icon-anim-glide,
-      .section-card.is-active .icon-anim-glide {
-        transform: translateY(-1.5px) scale(1.05);
-      }
-
-      .filter-item.is-hidden {
-        display: none;
-      }
-
-      .audience-emphasis {
-        border-color: rgba(16, 185, 129, 0.45) !important;
-      }
-
-      .audience-dimmed {
-        opacity: 0.58;
-      }
-
-      :focus-visible {
-        outline: 2px solid #3b82f6;
-        outline-offset: 2px;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-      }
-
-      /* Clean Printable CV View */
-      @media print {
-        body > *:not(#cv-modal) {
-          display: none !important;
-        }
-        #cv-modal {
-          position: static !important;
-          display: block !important;
-          background: #ffffff !important;
-          padding: 0 !important;
-        }
-        #cv-modal-card {
-          max-height: none !important;
-          max-width: 100% !important;
-          border: none !important;
-          box-shadow: none !important;
-          background: #ffffff !important;
-          color: #0f172a !important;
-          padding: 0 !important;
-        }
-        #cv-modal-card * {
-          color: #0f172a !important;
-          border-color: #cbd5e1 !important;
-        }
-        .cv-no-print {
-          display: none !important;
-        }
-      }
-    </style>
   </head>
 
-  <body id="top" class="relative min-h-screen overflow-x-hidden text-slate-900 dark:text-slate-200 selection:bg-blue-500/25">
+  <body id="top" class="home-viewport-shell relative flex flex-col justify-between overflow-x-hidden text-slate-900 dark:text-slate-200 selection:bg-blue-500/25">
     <!-- DYNAMIC SKY ATMOSPHERE (STARRY NIGHT IN DARK MODE / SUNLIT DAY SKY IN LIGHT MODE) -->
     <div id="sky-atmosphere" aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <!-- Dark Mode: Deep Starry Night Sky + Subtle Nebula / Aurora Depth -->
@@ -651,33 +177,20 @@
       </div>
     </div>
 
-    <!-- NON-OVERLAPPING TOP CONTROL BAR -->
-    <header class="relative z-30 mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-4 pb-2 sm:px-6 lg:px-8">
-      <div class="min-w-0">
-        <button
-          id="top-back-overview-btn"
-          type="button"
-          class="hidden glass-surface inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-        >
-          <svg class="h-3.5 w-3.5 shrink-0 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-          </svg>
-          <span data-i18n="nav.backOverview">Back to Overview</span>
-        </button>
-      </div>
-
-      <div class="glass-surface inline-flex items-center gap-2 rounded-2xl px-2.5 py-1.5 shrink-0">
+    <!-- NON-OVERLAPPING COMPACT TOP CONTROL BAR (EN/KU/AR + Dark/Light Toggle) -->
+    <header class="relative z-30 mx-auto flex w-full max-w-6xl shrink-0 items-center justify-end px-3 pt-3 pb-1.5 sm:px-6 sm:pt-4 sm:pb-2 lg:px-8">
+      <div class="glass-surface inline-flex items-center gap-1.5 rounded-2xl px-2.5 py-1.5 shrink-0">
         <div role="group" aria-label="Language switcher" class="inline-flex items-center gap-0.5">
-          <button type="button" data-lang="en" class="lang-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 bg-blue-600 text-white">EN</button>
-          <button type="button" data-lang="ku" class="lang-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">KU</button>
-          <button type="button" data-lang="ar" class="lang-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">AR</button>
+          <button type="button" data-lang="en" class="lang-btn rounded-xl px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 bg-blue-600 text-white">EN</button>
+          <button type="button" data-lang="ku" class="lang-btn rounded-xl px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">KU</button>
+          <button type="button" data-lang="ar" class="lang-btn rounded-xl px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">AR</button>
         </div>
-        <span class="h-5 w-px bg-slate-300/80 dark:bg-slate-700/80" aria-hidden="true"></span>
+        <span class="h-4 w-px bg-slate-300/80 dark:bg-slate-700/80" aria-hidden="true"></span>
         <button
           id="theme-toggle-btn"
           type="button"
           aria-label="Switch to light mode"
-          class="inline-flex h-8 w-8 items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800/80 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0"
+          class="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800/80 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0"
         >
           <svg id="icon-sun" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
@@ -689,34 +202,34 @@
       </div>
     </header>
 
-    <main class="pt-4 sm:pt-8 pb-14">
-      <!-- OVERVIEW HUB (Initial View: Bold Header + 8 Interactive Square Section Cards) -->
-      <section id="overview-hub" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <main class="flex flex-1 flex-col justify-center min-h-0 py-1 sm:py-2">
+      <!-- OVERVIEW HUB (Single-Screen 100dvh Fit: Compact Header + 9 Interactive Glassmorphic Tiles) -->
+      <section id="overview-hub" class="mx-auto flex w-full max-w-5xl flex-col justify-center px-3 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-4xl text-center">
           <h1
             data-i18n="hero.welcomeBadge"
-            class="font-display text-4xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-6xl lg:text-[4rem] lg:leading-[1.06] text-balance"
+            class="font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08] text-balance"
           >
             WELCOME TO MY PORTFOLIO
           </h1>
 
-          <p class="mt-5 font-display text-xl sm:text-2xl font-semibold text-blue-600 dark:text-blue-400">
+          <p class="mt-1.5 sm:mt-2 font-display text-sm sm:text-lg font-semibold text-blue-600 dark:text-blue-400 leading-snug">
             <span data-i18n="hero.name">Kasrawan Mohammed Askander</span>
-            <span class="mx-2 text-slate-400 dark:text-slate-600" aria-hidden="true">·</span>
+            <span class="mx-1.5 text-slate-400 dark:text-slate-600" aria-hidden="true">·</span>
             <span dir="rtl" lang="ckb" class="font-arabic text-emerald-700 dark:text-emerald-400">كەسرەوان محمد اسكندەر</span>
           </p>
 
-          <p data-i18n="hero.rolesShort" class="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 text-balance">
+          <p data-i18n="hero.rolesShort" class="mx-auto mt-1 max-w-2xl text-[11px] sm:text-xs leading-snug text-slate-700 dark:text-slate-300 text-balance">
             Science &amp; Physics Educator · Web &amp; App Builder · Motion Graphics &amp; Graphic Designer · EdTech &amp; AI Innovator
           </p>
         </div>
 
-        <!-- 8 CLICKABLE SQUARE SECTION CARDS -->
+        <!-- 8 CLICKABLE COMPACT GLASSMORPHIC TILES (2x4 Mobile / 4x2 Desktop Single-Screen Grid) -->
         <div
           id="section-cards-grid"
           role="tablist"
           aria-label="Portfolio sections"
-          class="mt-10 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-5"
+          class="mt-3 sm:mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3"
         >
           <!-- 1. Home (Sapphire / Blue) -->
           <button
@@ -724,18 +237,18 @@
             role="tab"
             aria-selected="true"
             data-section-card="home"
-            class="section-card is-active group glass-surface interactive-card relative flex aspect-square flex-col items-center justify-center rounded-2xl p-4 text-center"
+            class="section-card is-active group glass-surface interactive-card relative flex flex-col items-center justify-center rounded-2xl px-2.5 py-2.5 sm:px-4 sm:py-4 text-center"
           >
             <div class="card-icon-wrap">
               <span class="card-icon-halo" aria-hidden="true"></span>
-              <div class="card-icon-box flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-500/30 bg-gradient-to-br from-blue-500/20 via-blue-600/10 to-indigo-500/20 text-blue-600 dark:border-blue-400/30 dark:from-blue-500/25 dark:via-blue-600/15 dark:to-indigo-500/25 dark:text-blue-300 shadow-inner">
-                <svg class="card-icon-svg icon-anim-glide h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <div class="card-icon-box flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-blue-500/30 bg-gradient-to-br from-blue-500/20 via-blue-600/10 to-indigo-500/20 text-blue-600 dark:border-blue-400/30 dark:from-blue-500/25 dark:via-blue-600/15 dark:to-indigo-500/25 dark:text-blue-300 shadow-inner">
+                <svg class="card-icon-svg icon-anim-glide h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
                   <path fill="currentColor" fill-opacity="0.18" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 01-1.5 1.5H15v-5.75a1.5 1.5 0 00-1.5-1.5h-3a1.5 1.5 0 00-1.5 1.5V21.5H4.5A1.5 1.5 0 013 20v-9.5z" />
                 </svg>
               </div>
             </div>
-            <span data-i18n="card.homeTitle" class="mt-4 font-display text-sm sm:text-base font-semibold text-slate-950 dark:text-slate-50">Home</span>
-            <span data-i18n="card.homeSub" class="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">Overview &amp; Profile</span>
+            <span data-i18n="card.homeTitle" class="mt-2 font-display text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-50 leading-tight">Home</span>
+            <span data-i18n="card.homeSub" class="mt-0.5 hidden sm:block text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1">Overview &amp; Profile</span>
           </button>
 
           <!-- 2. Projects (Emerald / Teal) -->
@@ -744,77 +257,100 @@
             role="tab"
             aria-selected="false"
             data-section-card="projects"
-            class="section-card group glass-surface interactive-card relative flex aspect-square flex-col items-center justify-center rounded-2xl p-4 text-center"
+            class="section-card group glass-surface interactive-card relative flex flex-col items-center justify-center rounded-2xl px-2.5 py-2.5 sm:px-4 sm:py-4 text-center"
           >
             <div class="card-icon-wrap">
               <span class="card-icon-halo" aria-hidden="true"></span>
-              <div class="card-icon-box flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/20 via-emerald-600/10 to-teal-500/20 text-emerald-600 dark:border-emerald-400/30 dark:from-emerald-500/25 dark:via-emerald-600/15 dark:to-teal-500/25 dark:text-emerald-300 shadow-inner">
-                <svg class="card-icon-svg icon-anim-pulse h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <div class="card-icon-box flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/20 via-emerald-600/10 to-teal-500/20 text-emerald-600 dark:border-emerald-400/30 dark:from-emerald-500/25 dark:via-emerald-600/15 dark:to-teal-500/25 dark:text-emerald-300 shadow-inner">
+                <svg class="card-icon-svg icon-anim-pulse h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="16" rx="3" fill="currentColor" fill-opacity="0.16" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 10L6 12l2.5 2M15.5 10L18 12l-2.5 2M13 8.5l-2 7" />
                 </svg>
               </div>
             </div>
-            <span data-i18n="card.projectsTitle" class="mt-4 font-display text-sm sm:text-base font-semibold text-slate-950 dark:text-slate-50">Projects</span>
-            <span data-i18n="card.projectsSub" class="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">Grade 9 Hub · Renma AI · Zanxwazi</span>
+            <span data-i18n="card.projectsTitle" class="mt-2 font-display text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-50 leading-tight">Projects</span>
+            <span data-i18n="card.projectsSub" class="mt-0.5 hidden sm:block text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1">Grade 9 Hub · Renma AI · Zanxwazi</span>
           </button>
 
-          <!-- 3. Motion Graphics (Cyan / Sky) -->
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            data-section-card="motion"
-            class="section-card group glass-surface interactive-card relative flex aspect-square flex-col items-center justify-center rounded-2xl p-4 text-center"
-          >
-            <div class="card-icon-wrap">
-              <span class="card-icon-halo" aria-hidden="true"></span>
-              <div class="card-icon-box flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/20 via-sky-500/10 to-blue-500/20 text-cyan-600 dark:border-cyan-400/30 dark:from-cyan-500/25 dark:via-sky-500/15 dark:to-blue-500/25 dark:text-cyan-300 shadow-inner">
-                <svg class="card-icon-svg icon-anim-tilt-right h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
-                  <rect x="2.75" y="4.5" width="18.5" height="15" rx="3" fill="currentColor" fill-opacity="0.16" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 4.5v15M16.5 4.5v15M2.75 9.5h4.75M2.75 14.5h4.75M16.5 9.5h4.75M16.5 14.5h4.75" />
-                  <path fill="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M10.5 9.6l4 2.4-4 2.4V9.6z" />
-                </svg>
-              </div>
-            </div>
-            <span data-i18n="card.motionTitle" class="mt-4 font-display text-sm sm:text-base font-semibold text-slate-950 dark:text-slate-50">Motion Graphics</span>
-            <span data-i18n="card.motionSub" class="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">Video Editing &amp; Animation</span>
-          </button>
-
-          <!-- 4. Graphic Design (Violet / Rose) -->
+          <!-- 3. Graphic Design (Violet / Rose) -->
           <button
             type="button"
             role="tab"
             aria-selected="false"
             data-section-card="graphic"
-            class="section-card group glass-surface interactive-card relative flex aspect-square flex-col items-center justify-center rounded-2xl p-4 text-center"
+            class="section-card group glass-surface interactive-card relative flex flex-col items-center justify-center rounded-2xl px-2.5 py-2.5 sm:px-4 sm:py-4 text-center"
           >
             <div class="card-icon-wrap">
               <span class="card-icon-halo" aria-hidden="true"></span>
-              <div class="card-icon-box flex h-14 w-14 items-center justify-center rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-500/20 via-fuchsia-500/10 to-rose-500/20 text-purple-600 dark:border-purple-400/30 dark:from-purple-500/25 dark:via-fuchsia-500/15 dark:to-rose-500/25 dark:text-purple-300 shadow-inner">
-                <svg class="card-icon-svg icon-anim-tilt-left h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <div class="card-icon-box flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-gradient-to-br from-purple-500/20 via-fuchsia-500/10 to-rose-500/20 text-purple-600 dark:border-purple-400/30 dark:from-purple-500/25 dark:via-fuchsia-500/15 dark:to-rose-500/25 dark:text-purple-300 shadow-inner">
+                <svg class="card-icon-svg icon-anim-tilt-left h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
                   <path fill="currentColor" fill-opacity="0.18" stroke-linecap="round" stroke-linejoin="round" d="M12 3l6.5 6.5-3.25 7.25H8.75L5.5 9.5 12 3z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v7.5M7.5 16.75h9v3.25a1 1 0 01-1 1h-7a1 1 0 01-1-1v-3.25z" />
                   <circle cx="12" cy="11.5" r="1.25" fill="currentColor" />
                 </svg>
               </div>
             </div>
-            <span data-i18n="card.graphicTitle" class="mt-4 font-display text-sm sm:text-base font-semibold text-slate-950 dark:text-slate-50">Graphic Design</span>
-            <span data-i18n="card.graphicSub" class="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">Brand Identity &amp; Visuals</span>
+            <span data-i18n="card.graphicTitle" class="mt-2 font-display text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-50 leading-tight">Graphic Design</span>
+            <span data-i18n="card.graphicSub" class="mt-0.5 hidden sm:block text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1">Kurdistan Posters &amp; Branding</span>
           </button>
 
-          <!-- 5. Teaching & Science (Indigo / Sapphire) -->
+          <!-- 4. Infographics (Orange / Coral) -->
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-section-card="infographics"
+            class="section-card group glass-surface interactive-card relative flex flex-col items-center justify-center rounded-2xl px-2.5 py-2.5 sm:px-4 sm:py-4 text-center"
+          >
+            <div class="card-icon-wrap">
+              <span class="card-icon-halo" aria-hidden="true"></span>
+              <div class="card-icon-box flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-orange-500/30 bg-gradient-to-br from-orange-500/20 via-amber-500/10 to-rose-500/20 text-orange-600 dark:border-orange-400/30 dark:from-orange-500/25 dark:via-amber-500/15 dark:to-rose-500/25 dark:text-orange-300 shadow-inner">
+                <svg class="card-icon-svg icon-anim-bounce h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                  <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" fill-opacity="0.18" />
+                  <rect x="13" y="3" width="8" height="5" rx="1.5" />
+                  <rect x="13" y="10" width="8" height="11" rx="2" fill="currentColor" fill-opacity="0.18" />
+                  <rect x="3" y="13" width="8" height="8" rx="2" />
+                </svg>
+              </div>
+            </div>
+            <span data-i18n="card.infographicsTitle" class="mt-2 font-display text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-50 leading-tight">Infographics</span>
+            <span data-i18n="card.infographicsSub" class="mt-0.5 hidden sm:block text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1">6 Visual Career &amp; Tech Cards</span>
+          </button>
+
+          <!-- 5. Motion Graphics (Cyan / Sky) -->
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-section-card="motion"
+            class="section-card group glass-surface interactive-card relative flex flex-col items-center justify-center rounded-2xl px-2.5 py-2.5 sm:px-4 sm:py-4 text-center"
+          >
+            <div class="card-icon-wrap">
+              <span class="card-icon-halo" aria-hidden="true"></span>
+              <div class="card-icon-box flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/20 via-sky-500/10 to-blue-500/20 text-cyan-600 dark:border-cyan-400/30 dark:from-cyan-500/25 dark:via-sky-500/15 dark:to-blue-500/25 dark:text-cyan-300 shadow-inner">
+                <svg class="card-icon-svg icon-anim-tilt-right h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                  <rect x="2.75" y="4.5" width="18.5" height="15" rx="3" fill="currentColor" fill-opacity="0.16" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 4.5v15M16.5 4.5v15M2.75 9.5h4.75M2.75 14.5h4.75M16.5 9.5h4.75M16.5 14.5h4.75" />
+                  <path fill="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M10.5 9.6l4 2.4-4 2.4V9.6z" />
+                </svg>
+              </div>
+            </div>
+            <span data-i18n="card.motionTitle" class="mt-2 font-display text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-50 leading-tight">Motion Graphics</span>
+            <span data-i18n="card.motionSub" class="mt-0.5 hidden sm:block text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1">Video Editing &amp; Animation</span>
+          </button>
+
+          <!-- 6. Teaching & Science (Indigo / Sapphire) -->
           <button
             type="button"
             role="tab"
             aria-selected="false"
             data-section-card="teaching"
-            class="section-card group glass-surface interactive-card relative flex aspect-square flex-col items-center justify-center rounded-2xl p-4 text-center"
+            class="section-card group glass-surface interactive-card relative flex flex-col items-center justify-center rounded-2xl px-2.5 py-2.5 sm:px-4 sm:py-4 text-center"
           >
             <div class="card-icon-wrap">
               <span class="card-icon-halo" aria-hidden="true"></span>
-              <div class="card-icon-box flex h-14 w-14 items-center justify-center rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/20 via-blue-500/10 to-indigo-600/20 text-indigo-600 dark:border-indigo-400/30 dark:from-indigo-500/25 dark:via-blue-500/15 dark:to-indigo-600/25 dark:text-indigo-300 shadow-inner">
-                <svg class="card-icon-svg icon-anim-bounce h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <div class="card-icon-box flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/20 via-blue-500/10 to-indigo-600/20 text-indigo-600 dark:border-indigo-400/30 dark:from-indigo-500/25 dark:via-blue-500/15 dark:to-indigo-600/25 dark:text-indigo-300 shadow-inner">
+                <svg class="card-icon-svg icon-anim-bounce h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)" fill="currentColor" fill-opacity="0.12" />
                   <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)" fill="currentColor" fill-opacity="0.12" />
                   <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(90 12 12)" />
@@ -822,52 +358,30 @@
                 </svg>
               </div>
             </div>
-            <span data-i18n="card.teachingTitle" class="mt-4 font-display text-sm sm:text-base font-semibold text-slate-950 dark:text-slate-50">Teaching &amp; Science</span>
-            <span data-i18n="card.teachingSub" class="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">Smartboard &amp; Physics Lab</span>
+            <span data-i18n="card.teachingTitle" class="mt-2 font-display text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-50 leading-tight">Teaching &amp; Science</span>
+            <span data-i18n="card.teachingSub" class="mt-0.5 hidden sm:block text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1">Smartboard &amp; Physics Lab</span>
           </button>
 
-          <!-- 6. Certificates (Amber / Gold) -->
+          <!-- 7. Certificates & Experience (Amber / Gold) -->
           <button
             type="button"
             role="tab"
             aria-selected="false"
             data-section-card="certificates"
-            class="section-card group glass-surface interactive-card relative flex aspect-square flex-col items-center justify-center rounded-2xl p-4 text-center"
+            class="section-card group glass-surface interactive-card relative flex flex-col items-center justify-center rounded-2xl px-2.5 py-2.5 sm:px-4 sm:py-4 text-center"
           >
             <div class="card-icon-wrap">
               <span class="card-icon-halo" aria-hidden="true"></span>
-              <div class="card-icon-box flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-500/20 via-yellow-500/10 to-orange-500/20 text-amber-600 dark:border-amber-400/35 dark:from-amber-500/25 dark:via-yellow-500/15 dark:to-orange-500/25 dark:text-amber-300 shadow-inner">
-                <svg class="card-icon-svg icon-anim-bounce h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <div class="card-icon-box flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-amber-500/35 bg-gradient-to-br from-amber-500/20 via-yellow-500/10 to-orange-500/20 text-amber-600 dark:border-amber-400/35 dark:from-amber-500/25 dark:via-yellow-500/15 dark:to-orange-500/25 dark:text-amber-300 shadow-inner">
+                <svg class="card-icon-svg icon-anim-bounce h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
                   <circle cx="12" cy="9" r="6" fill="currentColor" fill-opacity="0.18" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14.2L7 21l5-2.5L17 21l-1.5-6.8" />
                   <path fill="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M12 6.4l.8 1.6 1.75.25-1.27 1.24.3 1.76L12 10.42l-1.58.83.3-1.76-1.27-1.24 1.75-.25L12 6.4z" />
                 </svg>
               </div>
             </div>
-            <span data-i18n="card.certsTitle" class="mt-4 font-display text-sm sm:text-base font-semibold text-slate-950 dark:text-slate-50">Certificates</span>
-            <span data-i18n="card.certsSub" class="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">Majesty · Nova · Nirozh</span>
-          </button>
-
-          <!-- 7. Experience & Skills (Sky / Indigo) -->
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            data-section-card="experience"
-            class="section-card group glass-surface interactive-card relative flex aspect-square flex-col items-center justify-center rounded-2xl p-4 text-center"
-          >
-            <div class="card-icon-wrap">
-              <span class="card-icon-halo" aria-hidden="true"></span>
-              <div class="card-icon-box flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-500/30 bg-gradient-to-br from-sky-500/20 via-blue-500/10 to-indigo-500/20 text-sky-600 dark:border-sky-400/30 dark:from-sky-500/25 dark:via-blue-500/15 dark:to-indigo-500/25 dark:text-sky-300 shadow-inner">
-                <svg class="card-icon-svg icon-anim-glide h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
-                  <rect x="3" y="7" width="18" height="13" rx="2.5" fill="currentColor" fill-opacity="0.18" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 7V5a1.5 1.5 0 011.5-1.5h4A1.5 1.5 0 0115.5 5v2M3 12.5h18" />
-                  <circle cx="12" cy="12.5" r="1.25" fill="currentColor" />
-                </svg>
-              </div>
-            </div>
-            <span data-i18n="card.expTitle" class="mt-4 font-display text-sm sm:text-base font-semibold text-slate-950 dark:text-slate-50">Experience &amp; Skills</span>
-            <span data-i18n="card.expSub" class="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">Roles, Tech &amp; Languages</span>
+            <span data-i18n="card.certsTitle" class="mt-2 font-display text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-50 leading-tight">Certificates &amp; Experience</span>
+            <span data-i18n="card.certsSub" class="mt-0.5 hidden sm:block text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1">Majesty · Nova · Nirozh · Roles</span>
           </button>
 
           <!-- 8. Contact (Teal / Emerald) -->
@@ -876,12 +390,12 @@
             role="tab"
             aria-selected="false"
             data-section-card="contact"
-            class="section-card group glass-surface interactive-card relative flex aspect-square flex-col items-center justify-center rounded-2xl p-4 text-center"
+            class="section-card group glass-surface interactive-card relative flex flex-col items-center justify-center rounded-2xl px-2.5 py-2.5 sm:px-4 sm:py-4 text-center"
           >
             <div class="card-icon-wrap">
               <span class="card-icon-halo" aria-hidden="true"></span>
-              <div class="card-icon-box flex h-14 w-14 items-center justify-center rounded-2xl border border-teal-500/30 bg-gradient-to-br from-teal-500/20 via-emerald-500/10 to-cyan-500/20 text-teal-600 dark:border-teal-400/30 dark:from-teal-500/25 dark:via-emerald-500/15 dark:to-cyan-500/25 dark:text-teal-300 shadow-inner">
-                <svg class="card-icon-svg icon-anim-pulse h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <div class="card-icon-box flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-teal-500/30 bg-gradient-to-br from-teal-500/20 via-emerald-500/10 to-cyan-500/20 text-teal-600 dark:border-teal-400/30 dark:from-teal-500/25 dark:via-emerald-500/15 dark:to-cyan-500/25 dark:text-teal-300 shadow-inner">
+                <svg class="card-icon-svg icon-anim-pulse h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
                   <path fill="currentColor" fill-opacity="0.18" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
                   <circle cx="9.25" cy="11.75" r="0.9" fill="currentColor" />
                   <circle cx="12.25" cy="11.75" r="0.9" fill="currentColor" />
@@ -889,44 +403,62 @@
                 </svg>
               </div>
             </div>
-            <span data-i18n="card.contactTitle" class="mt-4 font-display text-sm sm:text-base font-semibold text-slate-950 dark:text-slate-50">Contact</span>
-            <span data-i18n="card.contactSub" class="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">Phone, Email &amp; Socials</span>
+            <span data-i18n="card.contactTitle" class="mt-2 font-display text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-50 leading-tight">Contact</span>
+            <span data-i18n="card.contactSub" class="mt-0.5 hidden sm:block text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1">WhatsApp · Telegram · Viber</span>
           </button>
         </div>
       </section>
 
-      <!-- DEDICATED TAB VIEW (Shows Quick-Switcher Bar + Active Section Only) -->
-      <div id="section-tab-view" class="hidden mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <!-- Quick-Switcher Bar -->
-        <div class="glass-surface mb-8 flex flex-col gap-3 rounded-2xl p-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <button
-            id="tab-back-overview-btn"
-            type="button"
-            class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300/80 dark:border-slate-700/80 bg-white/75 dark:bg-slate-900/75 px-3.5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap shrink-0"
-          >
-            <svg class="h-3.5 w-3.5 shrink-0 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-            </svg>
-            <span data-i18n="nav.backOverview">Back to Overview</span>
-          </button>
+      <!-- DEDICATED SECTION MODAL OVERLAY (Opens Active Section Without Page Scroll) -->
+      <div
+        id="section-tab-view"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Portfolio section viewer"
+        class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/65 p-2 sm:p-4 lg:p-6 backdrop-blur-md"
+      >
+        <div class="glass-surface flex max-h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl shadow-2xl">
+          <!-- Sticky Quick-Switcher & Close Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b hairline-divider px-3 py-2.5 sm:px-5 sm:py-3 shrink-0 bg-white/40 dark:bg-slate-950/40">
+            <button
+              id="tab-back-overview-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300/80 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/80 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap shrink-0"
+            >
+              <svg class="h-3.5 w-3.5 shrink-0 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+              </svg>
+              <span data-i18n="nav.backOverview">Back to Overview</span>
+            </button>
 
-          <div
-            role="tablist"
-            aria-label="Quick section switcher"
-            class="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5"
-          >
-            <button type="button" data-quick-tab="home" data-i18n="card.homeTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Home</button>
-            <button type="button" data-quick-tab="projects" data-i18n="card.projectsTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Projects</button>
-            <button type="button" data-quick-tab="motion" data-i18n="card.motionTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Motion Graphics</button>
-            <button type="button" data-quick-tab="graphic" data-i18n="card.graphicTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Graphic Design</button>
-            <button type="button" data-quick-tab="teaching" data-i18n="card.teachingTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Teaching &amp; Science</button>
-            <button type="button" data-quick-tab="certificates" data-i18n="card.certsTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Certificates</button>
-            <button type="button" data-quick-tab="experience" data-i18n="card.expTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Experience &amp; Skills</button>
-            <button type="button" data-quick-tab="contact" data-i18n="card.contactTitle" class="quick-tab-btn rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Contact</button>
+            <div
+              role="tablist"
+              aria-label="Quick section switcher"
+              class="no-scrollbar flex flex-1 items-center gap-1 overflow-x-auto py-0.5 px-1"
+            >
+              <button type="button" data-quick-tab="home" data-i18n="card.homeTitle" class="quick-tab-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Home</button>
+              <button type="button" data-quick-tab="projects" data-i18n="card.projectsTitle" class="quick-tab-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Projects</button>
+              <button type="button" data-quick-tab="graphic" data-i18n="card.graphicTitle" class="quick-tab-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Graphic Design</button>
+              <button type="button" data-quick-tab="infographics" data-i18n="card.infographicsTitle" class="quick-tab-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Infographics</button>
+              <button type="button" data-quick-tab="motion" data-i18n="card.motionTitle" class="quick-tab-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Motion Graphics</button>
+              <button type="button" data-quick-tab="teaching" data-i18n="card.teachingTitle" class="quick-tab-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Teaching &amp; Science</button>
+              <button type="button" data-quick-tab="certificates" data-i18n="card.certsTitle" class="quick-tab-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Certificates &amp; Experience</button>
+              <button type="button" data-quick-tab="contact" data-i18n="card.contactTitle" class="quick-tab-btn rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0">Contact</button>
+            </div>
+
+            <button
+              id="section-modal-close-btn"
+              type="button"
+              aria-label="Close section modal"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-300/80 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-blue-500 transition-colors shrink-0"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
           </div>
-        </div>
 
-        <div id="active-section-stage">
+          <div id="active-section-stage" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           <!-- PANEL 1: HOME (Overview & Profile) -->
           <section id="panel-home" data-section-panel="home" class="section-panel pt-1">
           <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -1111,7 +643,7 @@
         </section>
 
         <!-- PANEL 2: PROJECTS -->
-        <section id="panel-projects" data-section-panel="projects" class="section-panel hidden border-t hairline-divider pt-10">
+        <section id="panel-projects" data-section-panel="projects" class="section-panel hidden pt-1">
           <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p data-i18n="projects.kicker" class="text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400">Featured Projects &amp; Interactive Showcases</p>
@@ -1428,8 +960,25 @@
           </div>
         </section>
 
+        <!-- PANEL: INFOGRAPHICS (6 Structured Infographic Cards Gallery) -->
+        <section id="panel-infographics" data-section-panel="infographics" class="section-panel hidden pt-1">
+          <div class="max-w-3xl">
+            <p id="infographics-kicker" class="text-xs font-semibold tracking-wider text-orange-600 dark:text-orange-400">
+              Visual Career &amp; Systems Gallery
+            </p>
+            <h2 id="infographics-heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
+              6 Structured Infographics Across Education, EdTech, AI &amp; Media
+            </h2>
+            <p id="infographics-sub" class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+              A cohesive visual overview of my teaching path, Grade 9 Hub platform, Renma AI workflows, Zanxwazi media, school web systems, and core toolkit. Click any card to enlarge.
+            </p>
+          </div>
+
+          <div id="infographics-grid" class="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
         <!-- PANEL 3: MOTION GRAPHICS -->
-        <section id="panel-motion" data-section-panel="motion" class="section-panel hidden border-t hairline-divider pt-10">
+        <section id="panel-motion" data-section-panel="motion" class="section-panel hidden pt-1">
           <div class="max-w-2xl">
             <p data-i18n="motion.kicker" class="text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400">Motion Graphics &amp; Video Production</p>
             <h2 data-i18n="motion.heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
@@ -1514,8 +1063,8 @@
           </div>
         </section>
 
-        <!-- PANEL 4: GRAPHIC DESIGN -->
-        <section id="panel-graphic" data-section-panel="graphic" class="section-panel hidden border-t hairline-divider pt-10">
+        <!-- PANEL 4: GRAPHIC DESIGN (Kurdistan Market Ready Showcase + Brand Deliverables) -->
+        <section id="panel-graphic" data-section-panel="graphic" class="section-panel hidden pt-1">
           <div class="max-w-2xl">
             <p data-i18n="graphic.kicker" class="text-xs font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">Graphic Design &amp; Brand Systems</p>
             <h2 data-i18n="graphic.heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
@@ -1526,7 +1075,31 @@
             </p>
           </div>
 
-          <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <!-- Categorized Kurdistan-Market Showcase -->
+          <div class="mt-8 border-t hairline-divider pt-7">
+            <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div class="max-w-2xl">
+                <h3 id="kurdistan-graphic-heading" class="font-display text-lg sm:text-xl font-bold text-slate-950 dark:text-slate-50">
+                  Kurdistan Commercial, Brand &amp; Educational Design Showcase
+                </h3>
+                <p id="kurdistan-graphic-sub" class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Categorized visual mockups tailored for Erbil and Kurdistan Region institutions, tech events, tourism, and hospitality brands. Click any design to enlarge.
+                </p>
+              </div>
+
+              <div
+                id="graphic-filter-bar"
+                role="group"
+                aria-label="Filter graphic design works"
+                class="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-1 shrink-0"
+              ></div>
+            </div>
+
+            <div id="kurdistan-graphic-grid" class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+          </div>
+
+          <!-- Studio Identity & Deliverables -->
+          <div class="mt-10 border-t hairline-divider pt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <article class="glass-surface interactive-card overflow-hidden rounded-2xl lg:col-span-7">
               <button type="button" data-gallery-index="14" class="lightbox-trigger group relative aspect-video w-full overflow-hidden border-b hairline-divider bg-slate-900">
                 <img
@@ -1580,7 +1153,7 @@
         </section>
 
         <!-- PANEL 5: TEACHING & SCIENCE -->
-        <section id="panel-teaching" data-section-panel="teaching" class="section-panel hidden border-t hairline-divider pt-10">
+        <section id="panel-teaching" data-section-panel="teaching" class="section-panel hidden pt-1">
           <div class="max-w-2xl">
             <p data-i18n="teaching.kicker" class="text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400">Science &amp; Physics Education</p>
             <h2 data-i18n="teaching.heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
@@ -1702,7 +1275,7 @@
         </section>
 
         <!-- PANEL 6: CERTIFICATES -->
-        <section id="panel-certificates" data-section-panel="certificates" class="section-panel hidden border-t hairline-divider pt-10">
+        <section id="panel-certificates" data-section-panel="certificates" class="section-panel hidden pt-1">
           <div class="max-w-2xl">
             <p data-i18n="certs.kicker" class="text-xs font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">Certificates &amp; Official Appreciations</p>
             <h2 data-i18n="certs.heading" class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50 text-balance">
@@ -1822,10 +1395,9 @@
               </div>
             </article>
           </div>
-        </section>
 
-        <!-- PANEL 7: EXPERIENCE & SKILLS -->
-        <section id="panel-experience" data-section-panel="experience" class="section-panel hidden border-t hairline-divider pt-10">
+          <!-- Experience & Work History Subsection inside Certificates & Experience -->
+          <div class="mt-14 border-t hairline-divider pt-10">
           <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p data-i18n="exp.kicker" class="text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400">Experience &amp; Work History</p>
@@ -2005,10 +1577,11 @@
             </div>
           </div>
           </div>
+          </div>
         </section>
 
         <!-- PANEL 8: CONTACT -->
-        <section id="panel-contact" data-section-panel="contact" class="section-panel hidden border-t hairline-divider pt-10">
+        <section id="panel-contact" data-section-panel="contact" class="section-panel hidden pt-1">
           <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div class="lg:col-span-5">
               <p data-i18n="contact.kicker" class="text-xs font-semibold tracking-wider text-blue-600 dark:text-blue-400">Contact &amp; Direct Links</p>
@@ -2208,14 +1781,15 @@
             </div>
           </div>
         </section>
+          </div>
         </div>
       </div>
     </main>
 
     <!-- Minimal Footer -->
-    <footer class="border-t hairline-divider py-6">
-      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6 lg:px-8">
-        <p data-i18n="footer.copy" class="text-xs text-slate-700 dark:text-slate-400">
+    <footer class="border-t hairline-divider py-2 sm:py-2.5 shrink-0">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-1 px-4 sm:flex-row sm:px-6 lg:px-8">
+        <p data-i18n="footer.copy" class="text-[11px] sm:text-xs text-slate-700 dark:text-slate-400 text-center">
           &copy; 2026 Kasrawan Mohammed Askander · Lawan City, Erbil, Kurdistan Region
         </p>
         <a
@@ -2223,7 +1797,7 @@
           target="_blank"
           rel="noopener noreferrer"
           dir="ltr"
-          class="text-xs font-mono-tabular text-blue-600 dark:text-blue-400 hover:underline"
+          class="text-[11px] sm:text-xs font-mono-tabular text-blue-600 dark:text-blue-400 hover:underline"
         >
           grade9hub.vercel.app
         </a>
@@ -2351,6 +1925,170 @@
           <div>
             <h4 data-i18n="cv.secLang" class="font-display text-sm font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Languages</h4>
             <p class="mt-1.5">Kurdish (Native / C2) · English (Upper Intermediate / B1–B2) · Arabic (Elementary / A1)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infographic Enlarge Preview Modal -->
+    <div
+      id="infographic-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="infographic-modal-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-3 sm:p-5 backdrop-blur-md"
+    >
+      <div class="glass-surface relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl shadow-2xl">
+        <div class="flex items-start justify-between gap-4 border-b hairline-divider px-5 py-4 bg-white/40 dark:bg-slate-950/50">
+          <div class="flex items-start gap-3.5 min-w-0">
+            <div id="infographic-modal-icon" class="flex h-12 w-12 items-center justify-center rounded-2xl border shadow-inner shrink-0"></div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="infographic-modal-number" class="font-mono-tabular text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+                <span class="text-slate-400 dark:text-slate-600" aria-hidden="true">·</span>
+                <p id="infographic-modal-category" class="text-xs font-semibold tracking-wider"></p>
+              </div>
+              <h3 id="infographic-modal-title" class="mt-1 font-display text-lg sm:text-xl font-bold text-slate-950 dark:text-slate-50"></h3>
+              <p id="infographic-modal-subtitle" class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              id="infographic-prev-btn"
+              type="button"
+              aria-label="Previous infographic"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-colors"
+            >
+              <svg class="h-4 w-4 rtl:scale-x-[-1]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              id="infographic-next-btn"
+              type="button"
+              aria-label="Next infographic"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-colors"
+            >
+              <svg class="h-4 w-4 rtl:scale-x-[-1]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button
+              id="infographic-close-btn"
+              type="button"
+              aria-label="Close infographic preview"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-colors"
+            >
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+          <div>
+            <p id="infographic-modal-highlights-label" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Key Highlights</p>
+            <div id="infographic-modal-metrics" class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3"></div>
+          </div>
+
+          <div class="border-t hairline-divider pt-4">
+            <p id="infographic-modal-points-label" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Structured Breakdown</p>
+            <div id="infographic-modal-points" class="mt-3 space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div
+          id="infographic-modal-footer"
+          class="hidden flex-wrap items-center justify-between gap-3 border-t hairline-divider bg-white/40 dark:bg-slate-950/50 px-5 py-3.5"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Graphic Design Enlarge Preview Modal (Studio Mockup + Vector Grid & Brand Style Sheet) -->
+    <div
+      id="graphic-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="graphic-modal-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/88 p-3 sm:p-5 backdrop-blur-md"
+    >
+      <div class="glass-surface relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl shadow-2xl">
+        <div class="flex items-center justify-between gap-4 border-b hairline-divider px-5 py-3.5 bg-white/40 dark:bg-slate-950/50">
+          <div class="min-w-0">
+            <p id="graphic-modal-meta" class="text-xs font-semibold"></p>
+            <h3 id="graphic-modal-title" class="mt-0.5 truncate font-display text-base sm:text-lg font-bold text-slate-950 dark:text-slate-50"></h3>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              id="graphic-prev-btn"
+              type="button"
+              aria-label="Previous design"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-colors"
+            >
+              <svg class="h-4 w-4 rtl:scale-x-[-1]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              id="graphic-next-btn"
+              type="button"
+              aria-label="Next design"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-colors"
+            >
+              <svg class="h-4 w-4 rtl:scale-x-[-1]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button
+              id="graphic-close-btn"
+              type="button"
+              aria-label="Close design preview"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-colors"
+            >
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div
+                  id="graphic-modal-view-toggle"
+                  role="group"
+                  aria-label="Design inspection mode"
+                  class="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/75 p-1"
+                ></div>
+              </div>
+              <div
+                id="graphic-modal-stage"
+                class="aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-900 shadow-inner"
+              ></div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <p id="graphic-modal-desc" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></p>
+
+              <div class="border-t hairline-divider pt-3.5">
+                <p id="graphic-modal-palette-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Brand Color Palette</p>
+                <div id="graphic-modal-palette" class="mt-2 grid grid-cols-3 gap-2"></div>
+              </div>
+
+              <div class="border-t hairline-divider pt-3.5">
+                <p id="graphic-modal-format-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Typography &amp; Print Spec</p>
+                <div id="graphic-modal-format-text" class="mt-1.5"></div>
+              </div>
+
+              <div class="border-t hairline-divider pt-3.5">
+                <p id="graphic-modal-spec-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Production Deliverables</p>
+                <div id="graphic-modal-specs" class="mt-2 space-y-2"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2485,14 +2223,16 @@
             'card.homeSub': 'Overview & Profile',
             'card.projectsTitle': 'Projects',
             'card.projectsSub': 'Grade 9 Hub · Renma AI · Zanxwazi',
+            'card.infographicsTitle': 'Infographics',
+            'card.infographicsSub': '6 Visual Career & Tech Cards',
             'card.motionTitle': 'Motion Graphics',
             'card.motionSub': 'Video Editing & Animation',
             'card.graphicTitle': 'Graphic Design',
-            'card.graphicSub': 'Brand Identity & Visuals',
+            'card.graphicSub': 'Kurdistan Posters & Branding',
             'card.teachingTitle': 'Teaching & Science',
             'card.teachingSub': 'Smartboard & Physics Lab',
-            'card.certsTitle': 'Certificates',
-            'card.certsSub': 'Majesty · Nova · Nirozh',
+            'card.certsTitle': 'Certificates & Experience',
+            'card.certsSub': 'Majesty · Nova · Nirozh · Roles',
             'card.expTitle': 'Experience & Skills',
             'card.expSub': 'Roles, Tech & Languages',
             'card.contactTitle': 'Contact',
@@ -2734,14 +2474,16 @@
             'card.homeSub': 'پوختە و پڕۆفایل',
             'card.projectsTitle': 'پڕۆژەکان',
             'card.projectsSub': 'Grade 9 Hub · Renma AI · زانخوازی',
+            'card.infographicsTitle': 'ئینفۆگرافیک',
+            'card.infographicsSub': '٦ کارتی بینراوی پیشە و تەکنیک',
             'card.motionTitle': 'مۆشن گرافیک',
             'card.motionSub': 'مۆنتاژی ڤیدیۆ و ئەنیمەیشن',
             'card.graphicTitle': 'گرافیک دیزاین',
-            'card.graphicSub': 'ناسنامەی براند و پۆستەر',
+            'card.graphicSub': 'پۆستەری کوردستان و براندینگ',
             'card.teachingTitle': 'وانەوتنەوە و زانست',
             'card.teachingSub': 'سمارتبۆرد و تاقیگەی فیزیا',
-            'card.certsTitle': 'بڕوانامەکان',
-            'card.certsSub': 'ماجستی · نۆڤا · نیرۆژ',
+            'card.certsTitle': 'بڕوانامە و ئەزموون',
+            'card.certsSub': 'ماجستی · نۆڤا · نیرۆژ · کارەکان',
             'card.expTitle': 'ئەزموون و لێهاتوویی',
             'card.expSub': 'کارەکان، تەکنیک و زمانەکان',
             'card.contactTitle': 'پەیوەندی',
@@ -2983,14 +2725,16 @@
             'card.homeSub': 'نظرة عامة والملف الشخصي',
             'card.projectsTitle': 'المشاريع',
             'card.projectsSub': 'Grade 9 Hub · Renma AI · زانخوازي',
+            'card.infographicsTitle': 'الإنفوجرافيك',
+            'card.infographicsSub': '٦ بطاقات بصرية للمسيرة والتقنية',
             'card.motionTitle': 'الموشن جرافيك',
             'card.motionSub': 'مونتاج الفيديو والرسوم المتحركة',
             'card.graphicTitle': 'التصميم الجرافيكي',
-            'card.graphicSub': 'الهوية البصرية والملصقات',
+            'card.graphicSub': 'ملصقات وهويات كردستان',
             'card.teachingTitle': 'التدريس والعلوم',
             'card.teachingSub': 'السبورة الذكية ومختبر الفيزياء',
-            'card.certsTitle': 'الشهادات',
-            'card.certsSub': 'ماجستي · نوفا · نيروز',
+            'card.certsTitle': 'الشهادات والخبرات',
+            'card.certsSub': 'ماجستي · نوفا · نيروز · المسيرة',
             'card.expTitle': 'الخبرات والمهارات',
             'card.expSub': 'الوظائف، التقنية واللغات',
             'card.contactTitle': 'التواصل',
@@ -3343,7 +3087,7 @@
               if (selectEl && selectEl.options[pack.inquiryIndex]) {
                 selectEl.selectedIndex = pack.inquiryIndex;
               }
-              activateSection('contact', true);
+              activateSection('contact');
             };
           }
 
@@ -3420,6 +3164,12 @@
           });
 
           renderAudienceBox();
+          if (typeof window.__renderInfographics === 'function') {
+            window.__renderInfographics(lang);
+          }
+          if (typeof window.__renderGraphicDesign === 'function') {
+            window.__renderGraphicDesign(lang);
+          }
         }
 
         document.querySelectorAll('.lang-btn').forEach(function (btn) {
@@ -3452,40 +3202,43 @@
         }
         syncThemeIcons();
 
-        // 4. Dedicated Tab / View Switching (No Long Stacked Scroll)
+        // 4. Dedicated Modal / Tab View Switching (Keeps Home Locked in Single Viewport)
         var overviewHub = document.getElementById('overview-hub');
         var sectionTabView = document.getElementById('section-tab-view');
+        var activeSectionStage = document.getElementById('active-section-stage');
         var topBackOverviewBtn = document.getElementById('top-back-overview-btn');
         var tabBackOverviewBtn = document.getElementById('tab-back-overview-btn');
+        var sectionModalCloseBtn = document.getElementById('section-modal-close-btn');
         var sectionCards = document.querySelectorAll('[data-section-card]');
         var quickTabs = document.querySelectorAll('[data-quick-tab]');
         var sectionPanels = document.querySelectorAll('[data-section-panel]');
 
-        function showOverview(shouldScroll) {
+        function showOverview() {
           if (overviewHub) {
-            overviewHub.classList.remove('hidden', 'tab-panel-enter');
-            void overviewHub.offsetWidth;
-            overviewHub.classList.add('tab-panel-enter');
+            overviewHub.classList.remove('hidden');
           }
-          if (sectionTabView) sectionTabView.classList.add('hidden');
+          if (sectionTabView) {
+            sectionTabView.classList.add('hidden');
+            sectionTabView.classList.remove('flex');
+          }
           if (topBackOverviewBtn) topBackOverviewBtn.classList.add('hidden');
+          document.body.style.overflow = '';
 
           sectionCards.forEach(function (card) {
             var isHome = card.getAttribute('data-section-card') === 'home';
             card.setAttribute('aria-selected', String(isHome));
             card.classList.toggle('is-active', isHome);
           });
-
-          if (shouldScroll) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
         }
 
-        function activateSection(sectionKey, shouldScroll) {
+        function activateSection(sectionKey) {
           var targetKey = sectionKey || 'home';
-          if (overviewHub) overviewHub.classList.add('hidden');
-          if (sectionTabView) sectionTabView.classList.remove('hidden');
+          if (sectionTabView) {
+            sectionTabView.classList.remove('hidden');
+            sectionTabView.classList.add('flex');
+          }
           if (topBackOverviewBtn) topBackOverviewBtn.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
 
           sectionPanels.forEach(function (panel) {
             var isMatch = panel.getAttribute('data-section-panel') === targetKey;
@@ -3496,6 +3249,10 @@
               panel.classList.add('tab-panel-enter');
             }
           });
+
+          if (activeSectionStage) {
+            activeSectionStage.scrollTop = 0;
+          }
 
           sectionCards.forEach(function (card) {
             var isActive = card.getAttribute('data-section-card') === targetKey;
@@ -3514,38 +3271,38 @@
             tab.classList.toggle('hover:bg-slate-200/70', !isActive);
             tab.classList.toggle('dark:hover:bg-slate-800/70', !isActive);
           });
-
-          if (shouldScroll) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
         }
 
         sectionCards.forEach(function (card) {
           card.addEventListener('click', function () {
-            activateSection(card.getAttribute('data-section-card'), true);
+            activateSection(card.getAttribute('data-section-card'));
           });
         });
 
         quickTabs.forEach(function (tab) {
           tab.addEventListener('click', function () {
-            activateSection(tab.getAttribute('data-quick-tab'), true);
+            activateSection(tab.getAttribute('data-quick-tab'));
           });
         });
 
         if (topBackOverviewBtn) {
-          topBackOverviewBtn.addEventListener('click', function () {
-            showOverview(true);
-          });
+          topBackOverviewBtn.addEventListener('click', showOverview);
         }
         if (tabBackOverviewBtn) {
-          tabBackOverviewBtn.addEventListener('click', function () {
-            showOverview(true);
+          tabBackOverviewBtn.addEventListener('click', showOverview);
+        }
+        if (sectionModalCloseBtn) {
+          sectionModalCloseBtn.addEventListener('click', showOverview);
+        }
+        if (sectionTabView) {
+          sectionTabView.addEventListener('click', function (e) {
+            if (e.target === sectionTabView) showOverview();
           });
         }
 
         document.querySelectorAll('[data-jump-section]').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            activateSection(btn.getAttribute('data-jump-section'), true);
+            activateSection(btn.getAttribute('data-jump-section'));
           });
         });
 
@@ -3636,7 +3393,7 @@
           if (!lightbox) return;
           lightbox.classList.add('hidden');
           lightbox.classList.remove('flex');
-          document.body.style.overflow = '';
+          document.body.style.overflow = (sectionTabView && !sectionTabView.classList.contains('hidden')) ? 'hidden' : '';
         }
 
         document.querySelectorAll('.lightbox-trigger').forEach(function (btn) {
@@ -3674,7 +3431,7 @@
           if (!cvModal) return;
           cvModal.classList.add('hidden');
           cvModal.classList.remove('flex');
-          document.body.style.overflow = '';
+          document.body.style.overflow = (sectionTabView && !sectionTabView.classList.contains('hidden')) ? 'hidden' : '';
         }
 
         if (openCvBtn) openCvBtn.addEventListener('click', openCvModal);
@@ -3840,7 +3597,7 @@
           if (!modal) return;
           modal.classList.add('hidden');
           modal.classList.remove('flex');
-          document.body.style.overflow = '';
+          document.body.style.overflow = (sectionTabView && !sectionTabView.classList.contains('hidden')) ? 'hidden' : '';
         }
 
         function openProjectModal(key) {
@@ -3885,7 +3642,7 @@
           contactBtn.textContent = dict['nav.cta'];
           contactBtn.addEventListener('click', function () {
             closeProjectModal();
-            activateSection('contact', true);
+            activateSection('contact');
           });
           modalActions.appendChild(contactBtn);
 
@@ -3919,11 +3676,23 @@
         }
 
         // Keyboard shortcuts for Lightbox & Modals
+        var infographicModal = document.getElementById('infographic-modal');
+        var graphicModal = document.getElementById('graphic-modal');
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
-            closeProjectModal();
-            closeLightbox();
-            closeCvModal();
+            var hasSubModal =
+              (modal && !modal.classList.contains('hidden')) ||
+              (lightbox && !lightbox.classList.contains('hidden')) ||
+              (cvModal && !cvModal.classList.contains('hidden')) ||
+              (infographicModal && !infographicModal.classList.contains('hidden')) ||
+              (graphicModal && !graphicModal.classList.contains('hidden'));
+            if (hasSubModal) {
+              closeProjectModal();
+              closeLightbox();
+              closeCvModal();
+            } else if (sectionTabView && !sectionTabView.classList.contains('hidden')) {
+              showOverview();
+            }
           } else if (lightbox && !lightbox.classList.contains('hidden')) {
             if (e.key === 'ArrowLeft') renderLightboxSlide(currentGalleryIndex - 1);
             if (e.key === 'ArrowRight') renderLightboxSlide(currentGalleryIndex + 1);
@@ -4110,7 +3879,7 @@
 
         // Initialize Starry Night Sky, Overview Hub, Audience Box & Default Language
         initStarrySky();
-        showOverview(false);
+        showOverview();
         applyLanguage('en');
       })();
     </script>
