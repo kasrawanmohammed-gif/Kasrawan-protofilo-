@@ -23,6 +23,61 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Auto-Sync Light (Sunlit Day) & Dark (Starry Night) Mode to Kurdistan Region of Iraq Time (Asia/Baghdad, UTC+3) -->
+    <script>
+      (function () {
+        var ERBIL_SUN_TIMES = [
+          [428, 1038], // Jan: 07:08 - 17:18
+          [405, 1068], // Feb: 06:45 - 17:48
+          [369, 1094], // Mar: 06:09 - 18:14
+          [328, 1119], // Apr: 05:28 - 18:39
+          [296, 1143], // May: 04:56 - 19:03
+          [287, 1160], // Jun: 04:47 - 19:20
+          [300, 1156], // Jul: 05:00 - 19:16
+          [323, 1128], // Aug: 05:23 - 18:48
+          [347, 1087], // Sep: 05:47 - 18:07
+          [372, 1047], // Oct: 06:12 - 17:27
+          [400, 1021], // Nov: 06:40 - 17:01
+          [423, 1020]  // Dec: 07:03 - 17:00
+        ];
+
+        window.__getKurdistanTime = function () {
+          var now = new Date();
+          var month = 1;
+          var hour = 12;
+          var minute = 0;
+          try {
+            var parts = new Intl.DateTimeFormat('en-US', {
+              timeZone: 'Asia/Baghdad',
+              month: 'numeric',
+              hour: 'numeric',
+              minute: 'numeric',
+              hour12: false
+            }).formatToParts(now);
+            for (var i = 0; i < parts.length; i++) {
+              if (parts[i].type === 'month') month = parseInt(parts[i].value, 10);
+              if (parts[i].type === 'hour') hour = parseInt(parts[i].value, 10) % 24;
+              if (parts[i].type === 'minute') minute = parseInt(parts[i].value, 10);
+            }
+          } catch (e) {
+            var utcPlus3 = new Date(now.getTime() + 3 * 60 * 60 * 1000);
+            month = utcPlus3.getUTCMonth() + 1;
+            hour = utcPlus3.getUTCHours();
+            minute = utcPlus3.getUTCMinutes();
+          }
+          var mins = hour * 60 + minute;
+          var sunWindow = ERBIL_SUN_TIMES[Math.max(0, Math.min(11, month - 1))];
+          return {
+            isDaytime: mins >= sunWindow[0] && mins < sunWindow[1],
+            formatted: (hour < 10 ? '0' : '') + hour + ':' + (minute < 10 ? '0' : '') + minute
+          };
+        };
+
+        var krd = window.__getKurdistanTime();
+        document.documentElement.classList.toggle('dark', !krd.isDaytime);
+      })();
+    </script>
   </head>
 
   <body id="top" class="home-viewport-shell relative flex flex-col justify-between overflow-x-hidden text-slate-900 dark:text-slate-200 selection:bg-blue-500/25">
@@ -215,8 +270,6 @@
 
           <p class="mt-1.5 sm:mt-2 font-display text-sm sm:text-lg font-semibold text-blue-600 dark:text-blue-400 leading-snug">
             <span data-i18n="hero.name">Kasrawan Mohammed Askander</span>
-            <span class="mx-1.5 text-slate-400 dark:text-slate-600" aria-hidden="true">·</span>
-            <span dir="rtl" lang="ckb" class="font-arabic text-emerald-700 dark:text-emerald-400">كەسرەوان محمد اسكندەر</span>
           </p>
 
           <p data-i18n="hero.rolesShort" class="mx-auto mt-1 max-w-2xl text-[11px] sm:text-xs leading-snug text-slate-700 dark:text-slate-300 text-balance">
@@ -989,7 +1042,30 @@
             </p>
           </div>
 
-          <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <!-- Interactive Motion Showcase & Storyboard Gallery -->
+          <div class="mt-8 border-t hairline-divider pt-7">
+            <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div class="max-w-2xl">
+                <h3 id="motion-showcase-heading" class="font-display text-lg sm:text-xl font-bold text-slate-950 dark:text-slate-50">
+                  Motion Design, Storyboards &amp; Video Editing Showcase
+                </h3>
+                <p id="motion-showcase-sub" class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Interactive motion reels engineered for schools, tech startups, and Kurdistan commercial brands—featuring structured hooks, visual scene pacing, and synchronized audio storytelling. Click any reel to preview live motion &amp; storyboards.
+                </p>
+              </div>
+
+              <div
+                id="motion-filter-bar"
+                role="group"
+                aria-label="Filter motion graphics reels"
+                class="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-1 shrink-0"
+              ></div>
+            </div>
+
+            <div id="motion-showcase-grid" class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+          </div>
+
+          <div class="mt-10 border-t hairline-divider pt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <article class="glass-surface interactive-card overflow-hidden rounded-2xl lg:col-span-7">
               <button type="button" data-gallery-index="13" class="lightbox-trigger group relative aspect-video w-full overflow-hidden border-b hairline-divider bg-slate-950">
                 <img
@@ -2094,6 +2170,111 @@
       </div>
     </div>
 
+    <!-- Motion Graphics Live Preview & Storyboard Modal -->
+    <div
+      id="motion-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="motion-modal-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/88 p-3 sm:p-5 backdrop-blur-md"
+    >
+      <div class="glass-surface relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl shadow-2xl">
+        <div class="flex items-center justify-between gap-4 border-b hairline-divider px-5 py-3.5 bg-white/40 dark:bg-slate-950/50">
+          <div class="min-w-0">
+            <p id="motion-modal-meta" class="font-mono-tabular text-xs font-semibold"></p>
+            <h3 id="motion-modal-title" class="mt-0.5 truncate font-display text-base sm:text-lg font-bold text-slate-950 dark:text-slate-50"></h3>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              id="motion-prev-btn"
+              type="button"
+              aria-label="Previous reel"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-colors"
+            >
+              <svg class="h-4 w-4 rtl:scale-x-[-1]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              id="motion-next-btn"
+              type="button"
+              aria-label="Next reel"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-colors"
+            >
+              <svg class="h-4 w-4 rtl:scale-x-[-1]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button
+              id="motion-close-btn"
+              type="button"
+              aria-label="Close motion preview"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200 hover:border-blue-500 transition-colors"
+            >
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div
+              id="motion-modal-view-toggle"
+              role="group"
+              aria-label="Motion preview mode"
+              class="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/75 p-1"
+            ></div>
+            <button
+              id="motion-modal-play-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-500 transition-colors"
+            ></button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+            <div class="lg:col-span-7 space-y-3">
+              <div id="motion-modal-stage-wrap" class="space-y-3">
+                <div
+                  id="motion-modal-stage"
+                  class="motion-stage aspect-video w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-950 shadow-inner"
+                ></div>
+                <div id="motion-modal-beat-bar" class="grid grid-cols-1 gap-2 sm:grid-cols-3"></div>
+              </div>
+
+              <div id="motion-modal-storyboard" class="hidden grid grid-cols-1 gap-3 sm:grid-cols-3"></div>
+
+              <p id="motion-modal-summary" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 pt-1"></p>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div>
+                <p id="motion-modal-breakdown-title" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Motion Storytelling Breakdown</p>
+                <div id="motion-modal-breakdown" class="mt-2 space-y-2"></div>
+              </div>
+
+              <div class="border-t hairline-divider pt-3.5">
+                <p id="motion-modal-specs-title" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Production Specifications</p>
+                <div id="motion-modal-specs" class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1"></div>
+              </div>
+
+              <div class="border-t hairline-divider pt-3.5">
+                <button
+                  id="motion-modal-cta"
+                  type="button"
+                  data-jump-section="contact"
+                  class="w-full inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-blue-500 transition-colors min-h-[42px]"
+                >
+                  Request Similar Motion Project
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Fullscreen Gallery Lightbox Modal (with Prev/Next Navigation) -->
     <div
       id="lightbox-modal"
@@ -3170,6 +3351,9 @@
           if (typeof window.__renderGraphicDesign === 'function') {
             window.__renderGraphicDesign(lang);
           }
+          if (typeof window.__renderMotionGraphics === 'function') {
+            window.__renderMotionGraphics(lang);
+          }
         }
 
         document.querySelectorAll('.lang-btn').forEach(function (btn) {
@@ -3178,10 +3362,11 @@
           });
         });
 
-        // 3. Dark / Light Mode Toggle
+        // 3. Dark / Light Mode (Synced to Kurdistan Region of Iraq Timezone, with Manual Toggle)
         var themeBtn = document.getElementById('theme-toggle-btn');
         var iconSun = document.getElementById('icon-sun');
         var iconMoon = document.getElementById('icon-moon');
+        var manualThemeOverride = false;
 
         function syncThemeIcons() {
           var isDark = document.documentElement.classList.contains('dark');
@@ -3190,17 +3375,35 @@
             iconMoon.classList.toggle('hidden', isDark);
           }
           if (themeBtn) {
-            themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            var krdNow = typeof window.__getKurdistanTime === 'function' ? window.__getKurdistanTime() : null;
+            var krdTimeStr = krdNow ? ' · Kurdistan ' + krdNow.formatted : '';
+            var label = (isDark ? 'Switch to light mode' : 'Switch to dark mode') + krdTimeStr;
+            themeBtn.setAttribute('aria-label', label);
+            themeBtn.setAttribute('title', label);
           }
+        }
+
+        function applyKurdistanTheme() {
+          if (typeof window.__getKurdistanTime === 'function') {
+            var krdNow = window.__getKurdistanTime();
+            document.documentElement.classList.toggle('dark', !krdNow.isDaytime);
+          }
+          syncThemeIcons();
         }
 
         if (themeBtn) {
           themeBtn.addEventListener('click', function () {
+            manualThemeOverride = true;
             document.documentElement.classList.toggle('dark');
             syncThemeIcons();
           });
         }
-        syncThemeIcons();
+        applyKurdistanTheme();
+        setInterval(function () {
+          if (!manualThemeOverride) {
+            applyKurdistanTheme();
+          }
+        }, 60000);
 
         // 4. Dedicated Modal / Tab View Switching (Keeps Home Locked in Single Viewport)
         var overviewHub = document.getElementById('overview-hub');
@@ -3678,6 +3881,7 @@
         // Keyboard shortcuts for Lightbox & Modals
         var infographicModal = document.getElementById('infographic-modal');
         var graphicModal = document.getElementById('graphic-modal');
+        var motionModal = document.getElementById('motion-modal');
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
             var hasSubModal =
@@ -3685,7 +3889,8 @@
               (lightbox && !lightbox.classList.contains('hidden')) ||
               (cvModal && !cvModal.classList.contains('hidden')) ||
               (infographicModal && !infographicModal.classList.contains('hidden')) ||
-              (graphicModal && !graphicModal.classList.contains('hidden'));
+              (graphicModal && !graphicModal.classList.contains('hidden')) ||
+              (motionModal && !motionModal.classList.contains('hidden'));
             if (hasSubModal) {
               closeProjectModal();
               closeLightbox();

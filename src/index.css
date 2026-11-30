@@ -411,6 +411,82 @@ html.dark .sky-day-layer {
   opacity: 0.58;
 }
 
+/* Interactive Motion Graphics Stage Animations */
+.motion-stage.is-paused *,
+.motion-stage.is-paused *::before,
+.motion-stage.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes mgFloatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes mgOrbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes mgDashFlow {
+  0% { stroke-dashoffset: 36; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes mgWavePulse {
+  0%, 100% { transform: scaleY(var(--wave-min, 0.32)); opacity: 0.68; }
+  50% { transform: scaleY(var(--wave-max, 1)); opacity: 1; }
+}
+
+@keyframes mgPlayheadSweep {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes mgSlideFade {
+  0%, 100% { opacity: 0.72; transform: translate3d(0, 2px, 0); }
+  50% { opacity: 1; transform: translate3d(0, -3px, 0); }
+}
+
+.mg-float-slow {
+  animation: mgFloatSlow 4.2s ease-in-out infinite;
+}
+
+.mg-float-delayed {
+  animation: mgFloatSlow 4.2s ease-in-out -2.1s infinite;
+}
+
+.mg-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mgOrbit 16s linear infinite;
+}
+
+.mg-orbit-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mgOrbit 22s linear infinite reverse;
+}
+
+.mg-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: mgDashFlow 1.8s linear infinite;
+}
+
+.mg-wave-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: mgWavePulse var(--wave-dur, 1.3s) ease-in-out var(--wave-delay, 0s) infinite;
+}
+
+.mg-slide-fade {
+  animation: mgSlideFade 3.4s ease-in-out infinite;
+}
+
+.mg-playhead {
+  animation: mgPlayheadSweep 6s linear infinite;
+}
+
 :focus-visible {
   outline: 2px solid #3b82f6;
   outline-offset: 2px;
